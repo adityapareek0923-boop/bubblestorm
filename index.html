@@ -284,17 +284,53 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
   .bub .tag{font-size:8px;line-height:12px;padding:0 5px;bottom:-7px}
   #toast{bottom:68px}
 }
-.gate .sform{order:0;flex:none;display:flex;align-items:stretch;flex-direction:column;gap:12px;width:min(360px,100%)}
-.gate .sform[hidden]{display:none}
-.gate .sform input{min-height:52px;box-sizing:border-box;font:16px var(--ui);padding:0 20px;border:1px solid var(--graphite);border-radius:999px;background:#000;color:var(--ink);text-align:center}
-#sCode{font:600 22px var(--ui);letter-spacing:.3em}
-.gate .sform input:focus{outline:none;border-color:var(--ink)}
 .gate .linkbtn{background:none;border:0;color:var(--soft);font:13px var(--ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 8px}
-#sMsg[data-err]{color:var(--red)}
+#sMsg[data-err],#aMsg[data-err]{color:var(--red)}
+.gate .atabs{display:flex;gap:4px;padding:4px;border:1px solid var(--rule);border-radius:999px}
+.gate .atabs button{all:unset;cursor:pointer;font:700 14px var(--ui);padding:10px 20px;border-radius:999px;color:var(--soft)}
+.gate .atabs button[aria-selected="true"]{background:var(--ink);color:var(--board)}
+.gate .atabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.gate .aform{display:flex;flex-direction:column;align-items:stretch;gap:14px;width:min(400px,100%);flex:none !important;order:0 !important;text-align:left}
+.gate .aform[hidden]{display:none}
+.gate .aform input{min-height:48px;box-sizing:border-box;font:16px var(--ui);padding:0 16px;border:1px solid var(--graphite);border-radius:12px;background:#000;color:var(--ink);width:100%}
+.gate .aform input:focus{outline:none;border-color:var(--ink)}
+.gate .aform input[readonly]{color:var(--soft);border-style:dashed}
+.gate .aform select{min-height:48px;border-radius:12px;font-size:15px;width:100%}
+.gate .aform>*{align-self:stretch;width:100%;box-sizing:border-box}
+.gate .aform select{appearance:none;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--ink);border:1px solid var(--graphite);padding:0 40px 0 16px;font-family:var(--ui);box-sizing:border-box}
+.gate .aform select:focus{outline:none;border-color:var(--ink)}
+.gate .aform .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gate .aform .btn{width:100%;margin-top:4px}
+.gate .aform small{font:12px/1.5 var(--ui);color:var(--soft);text-align:center}
+.gate .pw{position:relative}
+.gate .pw input{padding-right:72px}
+.gate .pw button{all:unset;position:absolute;right:8px;top:50%;translate:0 -50%;font:700 12px var(--ui);color:var(--soft);cursor:pointer;padding:8px}
+.gate .pw button:focus-visible{outline:2px solid var(--ink)}
+.gate .aform label{gap:6px}
+.gate .aform .ferr{color:var(--red);font:12px/1.4 var(--ui);text-align:left}
+.gate .aform [aria-invalid="true"],.gate .aform [aria-invalid="true"]:focus{border-color:var(--red)}
+.gate .aseg{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gate .aseg legend{font:700 12px var(--ui);color:var(--soft);margin-bottom:6px;padding:0}
+.gate .aseg label{flex-direction:row;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--graphite);border-radius:12px;color:var(--ink);font-size:14px;cursor:pointer}
+.gate .aseg label:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--board)}
+.gate .aseg input{accent-color:var(--board);margin:0}
+.gate .aseg label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.gate .aseg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;margin:0;border:0}
+.gate .aseg label{position:relative}
+.gate .aform .lhint,.gate .aform .tzline{text-align:left;max-width:none;text-wrap:pretty}
+.gate .lhint,.gate .tzline{margin:-6px 0 0;font:12px/1.5 var(--ui);color:var(--soft);text-align:left}
+.gate .tzline{margin:0}
+#signin,#acctPage{justify-content:safe center;overflow-y:auto;padding-block:40px}
+#signin .wmark{font-size:clamp(36px,6vw,64px)}
+.gate .gtitle{margin:0;font:900 clamp(32px,6vw,52px)/1 var(--script)}
+.gate .arow{display:flex;gap:12px;align-items:center;justify-content:center;width:min(400px,100%)}
+.gate .arow .btn{flex:1;margin:0}
+@media (max-width:420px){.gate .aform .two{grid-template-columns:1fr}.gate{justify-content:flex-start;overflow-y:auto;padding-top:40px}.gate .wmark{font-size:44px}}
 </style>
 
-<div id="welcome" class="gate" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="wTitle">Bubblestorm</h1></div><p>Type one idea. Watch it branch into a board you can grow, question, and stress-test.</p><div class="wloc"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><button class="btn primary" id="wGo" type="button">Start brainstorming</button></div>
-<div id="signin" class="gate" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="sTitle">Bubblestorm</h1></div><p id="sMsg" aria-live="polite"></p><form id="sForm" class="sform"><input id="sEmail" type="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email"><button class="btn primary" type="submit" id="sGo">Email me a sign-in code</button></form><form id="sSent" class="sform" hidden><input id="sCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" maxlength="8" placeholder="123456" required aria-label="Sign-in code"><button class="btn primary" type="submit" id="sVerify">Sign in</button><button class="btn" id="sAgain" type="button">Use a different email</button></form><button type="button" class="linkbtn" id="sSkip">Not now</button></div>
+<div id="welcome" class="gate" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="wTitle">Bubblestorm</h1></div><p>Type one idea. Watch it branch into a board you can grow, question, and stress-test.</p><button class="btn primary" id="wGo" type="button">Get started</button></div>
+<div id="signin" class="gate" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="sTitle">Bubblestorm</h1></div><div class="atabs" id="sTabs" role="tablist"><button type="button" role="tab" id="tUp" aria-selected="true">Create account</button><button type="button" role="tab" id="tIn" aria-selected="false">Sign in</button></div><p id="sMsg" aria-live="polite"></p><form id="upForm" class="aform"><label>Full name<input id="uName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="uEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="uPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="uPass" aria-label="Show password">Show</button></div></label><label>What do you brainstorm for?<select id="uPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="uRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><button class="btn primary" type="submit" id="uGo">Create account</button><small>You can change any of this later in Settings.</small></form><form id="inForm" class="aform" hidden><label>Email<input id="iEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="iPass" type="password" autocomplete="current-password" maxlength="72" required><button type="button" data-show="iPass" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="iGo">Sign in</button><button type="button" class="linkbtn" id="iForgot">Forgot password?</button></form><form id="pwForm" class="aform" hidden><label>New password<div class="pw"><input id="pNew" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="pNew" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="pGo">Save password</button></form><button type="button" class="linkbtn" id="sSkip">Not now</button></div>
+<div id="acctPage" class="gate" role="dialog" aria-modal="true" aria-labelledby="aTitle" hidden><h2 id="aTitle" class="gtitle">Settings</h2><p id="aMsg" aria-live="polite"></p><form id="aForm" class="aform"><label>Full name<input id="aName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="aEmail" type="email" readonly></label><label>What do you brainstorm for?<select id="aPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="aRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><fieldset class="aseg"><legend>Idea style</legend><label><input type="radio" name="aStyle" value="short" checked>Short</label><label><input type="radio" name="aStyle" value="detailed">Detailed</label></fieldset><small class="lhint">How long plans and site prompts are. Bubble ideas stay 2 to 4 words.</small><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><label>New password (optional)<div class="pw"><input id="aPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Leave blank to keep it"><button type="button" data-show="aPass" aria-label="Show password">Show</button></div></label><p class="tzline" id="aTz"></p><button class="btn primary" type="submit" id="aSave">Save changes</button></form><div class="arow"><button class="btn" type="button" id="aOut">Sign out</button><button class="btn" type="button" id="aClose">Done</button></div></div>
 <div class="app">
   <header>
     <div class="brand"><span class="sr">Bubblestorm</span><svg class="dotb" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><span aria-hidden="true">Bubblestorm</span></div>
@@ -309,9 +345,9 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
       <hr class="set-sep">
       <h3>Your boards</h3>
       <p class="acct" id="acct">Saved on this device.</p>
-      <form id="signForm" hidden><input id="signEmail" type="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email"><button class="btn" type="submit">Sign in</button></form>
+      <div id="signForm" hidden><button class="btn primary" id="pUp" type="button">Create account</button><button class="btn" id="pIn" type="button">Sign in</button></div>
       <ul id="boardList"></ul>
-      <div style="display:flex;gap:8px"><button class="btn" id="newBoard" type="button">New board</button><button class="btn" id="signOut" type="button" hidden>Sign out</button></div>
+      <div style="display:flex;gap:8px"><button class="btn" id="newBoard" type="button">New board</button><button class="btn" id="acctBtn" type="button" hidden>Account settings</button></div>
       <hr class="set-sep">
       <div class="set-row"><label for="fadeOn">Fade unused ideas</label><input type="checkbox" id="fadeOn" class="switch" checked></div>
     </div>
@@ -501,7 +537,9 @@ function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTim
 const ERR={not_granted:"Claude access wasn't allowed for this page, so new bubbles can't be generated.",sampling_disabled:"Claude isn't available on this account.",rate_limited:"Too many requests right now. Wait a moment, then tap again.",session_expired:"Sign in to Claude again to keep generating.",invalid_json:"The ideas came back garbled. Tap the bubble again.",refused:"The AI declined that one. Try a different bubble.",not_signed_in:"Sign in with your email to use the AI. It saves your boards too.",daily_limit:"You've used today's AI allowance. It resets at midnight UTC.",unavailable:"The AI is offline for a moment. Tap again shortly."};
 // every AI call writes in the chosen language and fits the chosen region
 const LN=new Intl.DisplayNames(["en"],{type:"language"}),RN=new Intl.DisplayNames(["en"],{type:"region"});
-const locNote=()=>`Write everything you produce in ${LN.of(CFG.lang)}. The person is in ${RN.of(CFG.region)}: fit the local market, currency, prices, laws, culture and the apps and platforms people there actually use. Keep JSON keys, angle names and any section labels you are told to use exactly as written.\n\n`;
+const PURPOSE={work:"their work",study:"their studies",business:"their own business",personal:"personal projects"};
+const aboutMe=()=>{const p=PROFILE;if(!p)return"";const bits=[p.purpose&&`They brainstorm for ${PURPOSE[p.purpose]}.`,p.role&&`Their role: ${String(p.role).replace(/[\r\n]+/g," ").slice(0,80)}. Fit ideas to someone in that role.`].filter(Boolean);return bits.length?"\n"+bits.join(" "):""};
+const locNote=()=>`Write everything you produce in ${LN.of(CFG.lang)}. The person is in ${RN.of(CFG.region)}: fit the local market, currency, prices, laws, culture and the apps and platforms people there actually use. Keep JSON keys, angle names and any section labels you are told to use exactly as written.${aboutMe()}\n\n`;
 const withLoc=p=>typeof p==="string"?locNote()+p:p.map((m,i)=>i===0&&m.role==="user"?{...m,content:locNote()+m.content}:m);
 // visible progress on every AI wait: an estimated percent that eases toward 90% and jumps to 100% when the reply lands
 function waitUI(host,label,b){const el=document.createElement("div");el.className="pct";el.setAttribute("role","progressbar");el.setAttribute("aria-valuemin","0");el.setAttribute("aria-valuemax","100");el.setAttribute("aria-label",label);
@@ -837,7 +875,7 @@ Write in plain, direct language. Use exactly these headings, each on its own lin
 (5 bullets starting with "- ", in order, each doable within two weeks)
 # Biggest risk
 (one or two sentences, plus how to test it cheaply)
-No markdown other than "# " headings and "- " bullets. Keep the whole thing under 300 words so it fits on one page.`;
+No markdown other than "# " headings and "- " bullets. ${CFG.style==="detailed"?"Be specific and thorough: keep the whole thing under 700 words.":"Keep the whole thing under 300 words so it fits on one page."}`;
   const w=waitUI($("sheetTitle"),"Writing…");
   try{await sample(prompt,{signal:simCtl.signal,cache:false,onText:({text})=>{S.plan=text;renderSim(text,gold)}});w.done();askPrompt()}
   catch(e){if(e?.text){S.plan=e.text;renderSim(e.text,gold)}w.fail(e?.code==="cancelled"?"Stopped":"Didn't finish. Tap Simulate again.");if(e?.code!=="cancelled")toast(ERR[e?.code]||"The simulation was interrupted. Tap Simulate to try again.")}
@@ -868,7 +906,7 @@ Pages: (a "- " bullet per page with what is on it)
 Features: (a "- " bullet each)
 Style: (look, colors, tone)
 Data: (what the site stores, and sign-in if needed)
-Keep it under 250 words. No markdown symbols other than "- " bullets. Reply with the prompt only.`;
+${CFG.style==="detailed"?"Keep it under 600 words, with concrete detail.":"Keep it under 250 words."} No markdown symbols other than "- " bullets. Reply with the prompt only.`;
   const w=waitUI($("sheetTitle"),"Writing…");
   try{await sample(prompt,{signal:my.signal,cache:false,onText:({text})=>pre.textContent=text});w.done()}
   catch(e){if(e?.text)pre.textContent=e.text;w.fail(e?.code==="cancelled"?"Stopped":"Didn't finish. Tap Yes again.");if(e?.code!=="cancelled")toast(ERR[e?.code]||"The prompt was interrupted. Run Simulate idea again.")}
@@ -889,7 +927,7 @@ $("fadeOn").checked=CFG.fade;
   regs.sort((x,y)=>x[1].localeCompare(y[1]));
   const fill=sel=>{const k=sel.dataset.loc,list=k==="lang"?langs.map(c=>{const own=new Intl.DisplayNames([c],{type:"language"}).of(c),en=LN.of(c);return [c,own&&own!==en?`${en} (${own})`:en]}):regs;
     for(const [c,n] of list){const o=document.createElement("option");o.value=c;o.textContent=n;sel.append(o)}sel.value=CFG[k];
-    sel.onchange=()=>{CFG[k]=sel.value;CFG.locSet=true;saveCfg();for(const o of document.querySelectorAll(`select[data-loc="${k}"]`))o.value=sel.value}};
+    sel.onchange=()=>{CFG[k]=sel.value;CFG.locSet=true;saveCfg();for(const o of document.querySelectorAll(`select[data-loc="${k}"]`))o.value=sel.value;if(user)saveProfile({lang:CFG.lang,region:CFG.region})}};
   document.querySelectorAll("select[data-loc]").forEach(fill);
   // first open: language and region come before anything else
   if(!CFG.locSeen){$("welcome").hidden=false;$("wGo").focus()}
@@ -956,6 +994,7 @@ $("slidesBtn").onclick=slides;$("slides2").onclick=slides;
 
 // ---------- Boards: always saved on this device; also saved to the cloud once signed in ----------
 const SB_URL="https://vjhuzpharcpxajvagjpg.supabase.co",SB_KEY="sb_publishable_Ug6Zchr3bLItgBBlHNeddw_MRWZjPgs"; // publishable key: safe in the page, RLS limits each user to their own boards
+const ADMIN_EMAIL="adityapareek0934@gmail.com"; // dashboard-only account; the database also keeps it off boards
 const sb=SB_URL&&window.supabase?supabase.createClient(SB_URL,SB_KEY):null;
 let user=null,boardId=null,savedKey="",savedAt=0;
 const newId=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -991,8 +1030,8 @@ async function listBoards(){
   return loc.sort((a,b)=>b.updated.localeCompare(a.updated));
 }
 async function paintBoards(){
-  $("acct").textContent=!sb?"Saved on this device.":user?`Signed in as ${user.email}. Boards save to your account.`:"Saved on this device. Sign in with your email to use the AI and keep boards on every device.";
-  $("signForm").hidden=!sb||!!user;$("signOut").hidden=!user;
+  $("acct").textContent=!sb?"Saved on this device.":user?`Signed in as ${PROFILE?.name||user.user_metadata?.name||user.email}. Boards save to your account.`:"Saved on this device. Create a free account to use the AI and keep boards on every device.";
+  $("signForm").hidden=!sb||!!user;$("acctBtn").hidden=!user;
   const ul=$("boardList");ul.innerHTML="";const list=await listBoards();
   if(!list.length){const li=document.createElement("li");li.className="acct";li.textContent="No boards yet. Write a sentence and press Start.";ul.append(li)}
   for(const b of list){const li=document.createElement("li"),bt=document.createElement("button"),t=document.createElement("span"),d=document.createElement("small");
@@ -1005,26 +1044,67 @@ function togBoards(on){bP.hidden=!on;bBtn.setAttribute("aria-expanded",String(on
 bBtn.onclick=e=>{e.stopPropagation();togBoards(bP.hidden)};
 document.addEventListener("pointerdown",e=>{if(!bP.hidden&&!bP.contains(e.target)&&!bBtn.contains(e.target))togBoards(false)});
 $("newBoard").onclick=()=>{saveBoard(true);togBoards(false);$("seed").value="";$("seed").focus();toast("Write a sentence and press Start. This board stays saved.")};
-$("signForm").onsubmit=e=>{e.preventDefault();if(!showSignin())return;$("sEmail").value=$("signEmail").value.trim();$("sForm").requestSubmit()}; // same code flow as the sign-in screen
-$("signOut").onclick=async()=>{await sb?.auth.signOut();user=null;paintBoards()};
-const sP=$("signin"),S_HI="Sign in with your email to use the AI and keep your boards on every device. No password.";
+$("pUp").onclick=()=>{togBoards(false);showSignin()};$("pIn").onclick=()=>{togBoards(false);showSignin("",false,true)};
+const sP=$("signin"),aP=$("acctPage"),S_HI="Create a free account to use the AI and keep your boards on every device.";
+const isAdmin=em=>(em||"").trim().toLowerCase()===ADMIN_EMAIL,ADMIN_MSG="That email is for the admin dashboard, not this site. Use another email.";
+const busy=(b,on,t)=>{b.disabled=on;b.textContent=t};
+const authErr=e=>{const t=(e.code||"")+" "+(e.message||"");return e.status===429?"Too many tries. Wait a minute, then try again.":/already|exists/i.test(t)?"That email already has an account. Sign in instead.":/invalid_credentials|invalid login/i.test(t)?"Wrong email or password.":/not_confirmed|not confirmed/i.test(t)?"Confirm your email first, then sign in.":/weak|password/i.test(t)?"Pick a stronger password: at least 8 characters.":"Something went wrong. Check your details and try again."};
+const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch{return ""}})();
+let PROFILE=null;
+function fieldErr(el,msg){const lab=el.closest("label")||el.closest("fieldset");let m=lab.querySelector(":scope > .ferr");
+  if(!m){m=document.createElement("small");m.className="ferr";m.id=(el.id||el.name)+"Err";m.setAttribute("aria-live","polite");lab.append(m)}
+  m.textContent=msg;m.hidden=!msg;if(msg){el.setAttribute("aria-invalid","true");el.setAttribute("aria-describedby",m.id)}else el.removeAttribute("aria-invalid")}
+function check(f){let first=null;
+  for(const el of f.querySelectorAll("input:not([readonly]):not([type=radio]),select[required]")){const v=el.validity;
+    const msg=v.valid?"":v.valueMissing?(el.tagName==="SELECT"?"Choose one.":"This is required."):v.typeMismatch?"Enter a valid email, like name@example.com.":v.tooShort?`Use at least ${el.minLength} characters.`:v.patternMismatch?"This can't be blank.":"Check this field.";
+    fieldErr(el,msg);if(msg&&!first)first=el}
+  if(first)first.focus();return !first}
+document.querySelectorAll(".aform").forEach(f=>{f.noValidate=true;f.addEventListener("input",e=>{if(e.target.hasAttribute("aria-invalid")&&e.target.validity.valid)fieldErr(e.target,"")})});
+async function loadProfile(u){let {data,error}=await sb.from("profiles").select("*").eq("id",u.id).maybeSingle();
+  if(!error&&!data){const m=u.user_metadata||{};({data,error}=await sb.from("profiles").insert({id:u.id,name:(m.name||u.email.split("@")[0]).slice(0,80),lang:CFG.lang,region:CFG.region,time_zone:TZ||null}).select().single())} // older accounts made before profiles
+  if(error){console.warn(error);return}
+  PROFILE=data;if(TZ&&data.time_zone!==TZ)saveProfile({time_zone:TZ});
+  CFG.style=data.idea_style;let ch=false;for(const k of ["lang","region"])if(data[k]&&data[k]!==CFG[k]){CFG[k]=data[k];ch=true}
+  saveCfg();if(ch)document.querySelectorAll("select[data-loc]").forEach(x=>{if(![...x.options].some(o=>o.value===CFG[x.dataset.loc]))x.add(new Option(CFG[x.dataset.loc],CFG[x.dataset.loc]));x.value=CFG[x.dataset.loc]});
+  if(!bP.hidden)paintBoards()}
+async function saveProfile(ch){if(!user)return {error:null};const {data,error}=await sb.from("profiles").update(ch).eq("id",user.id).select().single();if(!error)PROFILE=data;else console.warn(error);return {error}}
 function sNote(t,err){const m=$("sMsg");m.textContent=t;m.toggleAttribute("data-err",!!err)}
-function showSignin(msg,err){if(!sb||user)return false;sNote(msg||S_HI,err);$("sForm").hidden=false;$("sSent").hidden=true;sP.hidden=false;$("sEmail").focus();return true}
-$("sForm").onsubmit=async e=>{e.preventDefault();const em=$("sEmail").value.trim(),b=$("sGo");b.disabled=true;b.textContent="Sending…";
-  const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
-  b.disabled=false;b.textContent="Email me a sign-in code";
-  if(error)return sNote(error.status===429?"Too many codes sent. Wait a minute, then try again.":"Couldn't send the code. Check the address and try again.",true);
-  sNote(`Code sent to ${em}. Type it here to sign in.`);$("sForm").hidden=true;$("sSent").hidden=false;$("sCode").value="";$("sCode").focus()};
-$("sSent").onsubmit=async e=>{e.preventDefault();const b=$("sVerify");b.disabled=true;b.textContent="Checking…";
-  const {error}=await sb.auth.verifyOtp({email:$("sEmail").value.trim(),token:$("sCode").value.trim(),type:"email"});
-  b.disabled=false;b.textContent="Sign in";
-  if(error)sNote(error.status===429?"Too many tries. Wait a minute, then try again.":"That code didn't work or has expired. Check it, or send a new one.",true)}; // success: onAuthStateChange closes the screen
-$("sAgain").onclick=()=>showSignin();
+function aNote(t,err){const m=$("aMsg");m.textContent=t;m.toggleAttribute("data-err",!!err)}
+function sTab(up){$("tUp").setAttribute("aria-selected",String(up));$("tIn").setAttribute("aria-selected",String(!up));$("sTabs").hidden=false;$("upForm").hidden=!up;$("inForm").hidden=up;$("pwForm").hidden=true}
+function showSignin(msg,err,signIn){if(!sb||user)return false;sNote(msg||S_HI,err);sTab(!signIn);sP.hidden=false;(signIn?$("iEmail"):$("uName")).focus();return true}
+$("tUp").onclick=()=>{sTab(true);sNote(S_HI);$("uName").focus()};$("tIn").onclick=()=>{sTab(false);sNote("Welcome back.");$("iEmail").focus()};
+document.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{const i=$(b.dataset.show),on=i.type==="password";i.type=on?"text":"password";b.textContent=on?"Hide":"Show";b.setAttribute("aria-label",on?"Hide password":"Show password")});
+$("upForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const em=$("uEmail").value.trim(),b=$("uGo");if(isAdmin(em))return sNote(ADMIN_MSG,true);busy(b,true,"Creating account…");
+  const {data,error}=await sb.auth.signUp({email:em,password:$("uPass").value,options:{data:{name:$("uName").value.trim(),purpose:$("uPurpose").value,role:$("uRole").value.trim(),lang:CFG.lang,region:CFG.region,tz:TZ},emailRedirectTo:location.origin+location.pathname}});
+  busy(b,false,"Create account");
+  if(error)return sNote(authErr(error),true);
+  if(!data.session)sNote("Account created. Confirm it from the email we sent, then sign in.")}; // only while Supabase still requires email confirmation; success otherwise: onAuthStateChange closes the screen
+$("inForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const em=$("iEmail").value.trim(),b=$("iGo");if(isAdmin(em))return sNote(ADMIN_MSG,true);busy(b,true,"Signing in…");
+  const {error}=await sb.auth.signInWithPassword({email:em,password:$("iPass").value});
+  busy(b,false,"Sign in");if(error)sNote(authErr(error),true)};
+$("iForgot").onclick=async()=>{const em=$("iEmail").value.trim();if(!em)return sNote("Type your email above, then tap Forgot password.",true);if(isAdmin(em))return sNote(ADMIN_MSG,true);
+  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+  error?sNote(authErr(error),true):sNote(`If ${em} has an account, a link to set a new password is on its way.`)};
+function showNewPw(){sNote("Choose a new password for your account.");$("sTabs").hidden=$("upForm").hidden=$("inForm").hidden=true;$("pwForm").hidden=false;sP.hidden=false;$("pNew").focus()}
+$("pwForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const b=$("pGo");busy(b,true,"Saving…");const {error}=await sb.auth.updateUser({password:$("pNew").value});busy(b,false,"Save password");
+  if(error)return sNote(authErr(error),true);sP.hidden=true;toast("Password saved. You're signed in.")};
+$("acctBtn").onclick=()=>{if(!user)return;togBoards(false);const p=PROFILE||{};$("aName").value=p.name||user.user_metadata?.name||"";$("aEmail").value=user.email;$("aPurpose").value=p.purpose||"";$("aRole").value=p.role||"";
+  document.querySelector(`input[name=aStyle][value=${p.idea_style==="detailed"?"detailed":"short"}]`).checked=true;$("aPass").value="";$("aTz").textContent=TZ?`Time zone: ${TZ.replace(/_/g," ")}, set from this device.`:"";
+  $("aForm").querySelectorAll("[aria-invalid]").forEach(x=>fieldErr(x,""));aNote(PROFILE?"":"Couldn't load your details. Check your connection.",!PROFILE);aP.hidden=false;$("aName").focus()};
+$("aForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const b=$("aSave"),pw=$("aPass").value,style=document.querySelector("input[name=aStyle]:checked").value;busy(b,true,"Saving…");
+  let {error}=await saveProfile({name:$("aName").value.trim(),purpose:$("aPurpose").value,role:$("aRole").value.trim(),idea_style:style,lang:CFG.lang,region:CFG.region,time_zone:TZ||null});
+  if(!error){CFG.style=style;saveCfg();if(pw)({error}=await sb.auth.updateUser({password:pw}))}
+  busy(b,false,"Save changes");if(error)return aNote(error.code==="23514"?"One of the fields isn't valid. Check it and try again.":authErr(error),true);$("aPass").value="";aNote("Saved.");paintBoards()};
+$("aOut").onclick=async()=>{await sb?.auth.signOut();user=null;aP.hidden=true;toast("Signed out. Your boards stay on this device.")};
+$("aClose").onclick=()=>{aP.hidden=true;$("seed").focus()};
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!aP.hidden)$("aClose").click();else if(!sP.hidden&&!$("sSkip").hidden&&$("pwForm").hidden)$("sSkip").click()});
 $("sSkip").onclick=()=>{sP.hidden=true;$("seed").focus()};
 {// a sign-in link that failed comes back with error_code in the hash or query
  const q=new URLSearchParams(location.hash.slice(1)+"&"+location.search.slice(1)),code=q.get("error_code");
- if(code){history.replaceState(null,"",location.pathname);showSignin(code==="otp_expired"?"That sign-in link expired or was already used. Send yourself a new one.":"That sign-in link didn't work. Send yourself a new one.",true)}}
-sb?.auth.onAuthStateChange((e,s)=>{user=s?.user||null;if(user&&!sP.hidden){sP.hidden=true;$("seed").focus()}if(!bP.hidden)paintBoards()});
+ if(code){history.replaceState(null,"",location.pathname);showSignin(code==="otp_expired"?"That link expired or was already used. Sign in, or tap Forgot password for a new one.":"That link didn't work. Sign in, or tap Forgot password for a new one.",true)}}
+sb?.auth.onAuthStateChange((e,s)=>{if(isAdmin(s?.user?.email)){setTimeout(()=>sb.auth.signOut());return}/* later tick: auth calls inside this callback can deadlock */user=s?.user||null;
+  if(e==="PASSWORD_RECOVERY")setTimeout(showNewPw);else if(user&&!sP.hidden){sP.hidden=true;$("seed").focus()}
+  if(user&&(e==="SIGNED_IN"||e==="INITIAL_SESSION"))setTimeout(()=>loadProfile(user));if(!user){PROFILE=null;aP.hidden=true}if(!bP.hidden)paintBoards()});
 {const last=(()=>{try{return localStorage.getItem("bs-last")}catch{return null}})(),d=last&&localBoards()[last];if(d)restore(last,d.data)} // reopen the last board
 
 // ---------- Neural map: the same ideas drawn as a layered neural network ----------
