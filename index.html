@@ -287,13 +287,14 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
 .gate .sform{order:0;flex:none;display:flex;align-items:stretch;flex-direction:column;gap:12px;width:min(360px,100%)}
 .gate .sform[hidden]{display:none}
 .gate .sform input{min-height:52px;box-sizing:border-box;font:16px var(--ui);padding:0 20px;border:1px solid var(--graphite);border-radius:999px;background:#000;color:var(--ink);text-align:center}
+#sCode{font:600 22px var(--ui);letter-spacing:.3em}
 .gate .sform input:focus{outline:none;border-color:var(--ink)}
 .gate .linkbtn{background:none;border:0;color:var(--soft);font:13px var(--ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 8px}
 #sMsg[data-err]{color:var(--red)}
 </style>
 
 <div id="welcome" class="gate" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="wTitle">Bubblestorm</h1></div><p>Type one idea. Watch it branch into a board you can grow, question, and stress-test.</p><div class="wloc"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><button class="btn primary" id="wGo" type="button">Start brainstorming</button></div>
-<div id="signin" class="gate" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="sTitle">Bubblestorm</h1></div><p id="sMsg" aria-live="polite"></p><form id="sForm" class="sform"><input id="sEmail" type="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email"><button class="btn primary" type="submit" id="sGo">Email me a sign-in link</button></form><form id="sSent" class="sform" hidden><button class="btn" id="sAgain" type="button">Use a different email</button></form><button type="button" class="linkbtn" id="sSkip">Not now</button></div>
+<div id="signin" class="gate" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="sTitle">Bubblestorm</h1></div><p id="sMsg" aria-live="polite"></p><form id="sForm" class="sform"><input id="sEmail" type="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email"><button class="btn primary" type="submit" id="sGo">Email me a sign-in code</button></form><form id="sSent" class="sform" hidden><input id="sCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" maxlength="8" placeholder="123456" required aria-label="Sign-in code"><button class="btn primary" type="submit" id="sVerify">Sign in</button><button class="btn" id="sAgain" type="button">Use a different email</button></form><button type="button" class="linkbtn" id="sSkip">Not now</button></div>
 <div class="app">
   <header>
     <div class="brand"><span class="sr">Bubblestorm</span><svg class="dotb" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><span aria-hidden="true">Bubblestorm</span></div>
@@ -1004,18 +1005,20 @@ function togBoards(on){bP.hidden=!on;bBtn.setAttribute("aria-expanded",String(on
 bBtn.onclick=e=>{e.stopPropagation();togBoards(bP.hidden)};
 document.addEventListener("pointerdown",e=>{if(!bP.hidden&&!bP.contains(e.target)&&!bBtn.contains(e.target))togBoards(false)});
 $("newBoard").onclick=()=>{saveBoard(true);togBoards(false);$("seed").value="";$("seed").focus();toast("Write a sentence and press Start. This board stays saved.")};
-$("signForm").onsubmit=async e=>{e.preventDefault();if(!sb)return;
-  const {error}=await sb.auth.signInWithOtp({email:$("signEmail").value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
-  toast(error?"Couldn't send the sign-in link. Check the address and try again.":"Check your email for the sign-in link.")};
+$("signForm").onsubmit=e=>{e.preventDefault();if(!showSignin())return;$("sEmail").value=$("signEmail").value.trim();$("sForm").requestSubmit()}; // same code flow as the sign-in screen
 $("signOut").onclick=async()=>{await sb?.auth.signOut();user=null;paintBoards()};
 const sP=$("signin"),S_HI="Sign in with your email to use the AI and keep your boards on every device. No password.";
 function sNote(t,err){const m=$("sMsg");m.textContent=t;m.toggleAttribute("data-err",!!err)}
 function showSignin(msg,err){if(!sb||user)return false;sNote(msg||S_HI,err);$("sForm").hidden=false;$("sSent").hidden=true;sP.hidden=false;$("sEmail").focus();return true}
 $("sForm").onsubmit=async e=>{e.preventDefault();const em=$("sEmail").value.trim(),b=$("sGo");b.disabled=true;b.textContent="Sending…";
   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
-  b.disabled=false;b.textContent="Email me a sign-in link";
-  if(error)return sNote(error.status===429?"Too many links sent. Wait a minute, then try again.":"Couldn't send the link. Check the address and try again.",true);
-  sNote(`Link sent to ${em}. Open it on this device and you'll land here signed in.`);$("sForm").hidden=true;$("sSent").hidden=false};
+  b.disabled=false;b.textContent="Email me a sign-in code";
+  if(error)return sNote(error.status===429?"Too many codes sent. Wait a minute, then try again.":"Couldn't send the code. Check the address and try again.",true);
+  sNote(`Code sent to ${em}. Type it here to sign in.`);$("sForm").hidden=true;$("sSent").hidden=false;$("sCode").value="";$("sCode").focus()};
+$("sSent").onsubmit=async e=>{e.preventDefault();const b=$("sVerify");b.disabled=true;b.textContent="Checking…";
+  const {error}=await sb.auth.verifyOtp({email:$("sEmail").value.trim(),token:$("sCode").value.trim(),type:"email"});
+  b.disabled=false;b.textContent="Sign in";
+  if(error)sNote(error.status===429?"Too many tries. Wait a minute, then try again.":"That code didn't work or has expired. Check it, or send a new one.",true)}; // success: onAuthStateChange closes the screen
 $("sAgain").onclick=()=>showSignin();
 $("sSkip").onclick=()=>{sP.hidden=true;$("seed").focus()};
 {// a sign-in link that failed comes back with error_code in the hash or query
