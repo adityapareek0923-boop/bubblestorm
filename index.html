@@ -26,7 +26,7 @@ body{background:var(--wall);color:var(--ink);font-family:var(--book);font-style:
 header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-block:12px 4px;font-family:var(--ui);
   padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .brand{font-family:var(--script);font-weight:900;font-size:28px;line-height:1.2;display:flex;align-items:baseline;gap:.05em}
-.brand .dotb{height:.6em;width:.6em;flex:none;margin-right:.25em;align-self:center}
+.brand .dotb{height:.77em;width:.77em;flex:none;margin:0 0 -.036em .25em;align-self:baseline;order:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 form{flex:1 1 220px;display:flex;gap:12px;align-items:center;min-width:0}
 #seed{flex:1;min-width:0;font:inherit;font-size:17px;min-height:44px;box-sizing:border-box;padding:6px 2px;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:0}
@@ -59,8 +59,8 @@ select[data-loc]{font:13px var(--ui);color:var(--ink);background:#000;border:1px
 #seedForm{flex-wrap:wrap;row-gap:0}
 .gate{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:24px;box-sizing:border-box;background:radial-gradient(circle,#1d1d1d 1px,transparent 1.6px) 0 0/22px 22px,#000;color:var(--ink);text-align:center}
 .gate[hidden]{display:none}
-.gate .wmark{display:flex;align-items:center;gap:.28em;font-size:clamp(40px,10vw,104px)}
-.gate .wdots{height:.5em;width:.5em;flex:none}
+.gate .wmark{display:flex;align-items:baseline;gap:.28em;font-size:clamp(40px,10vw,104px)}
+.gate .wdots{height:.77em;width:.77em;flex:none;margin-bottom:-.036em;order:1}
 .gate h1{margin:0;font:900 1em/1 var(--script)}
 .gate p{margin:0;font:clamp(15px,1.6vw,19px)/1.65 var(--ui);color:var(--soft);max-width:30ch;text-wrap:balance}
 .gate .wloc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:min(420px,100%)}
