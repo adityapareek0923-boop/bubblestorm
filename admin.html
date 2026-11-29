@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://vjhuzpharcpxajvagjpg.supabase.co wss://vjhuzpharcpxajvagjpg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bubblestorm admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#000;--ink:#f2f2f2;--soft:#9a9a9a;--rule:#262626;--panel:#0d0d0d;--warn:oklch(0.80 0.16 80);--bad:#ff5c82;
+  --g:oklch(0.70 0.20 250);--q:oklch(0.70 0.20 130);--a:oklch(0.70 0.20 10);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Space Mono",ui-monospace,Menlo,monospace;padding:16px max(16px,env(safe-area-inset-left))}
+main{max-width:1100px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h1{font:900 28px "Doto","Space Mono",monospace;margin:0;flex:1}
+h2{font:900 20px "Doto","Space Mono",monospace;margin:32px 0 10px}
+.btn{font-family:inherit;font-weight:700;font-size:13px;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.soft{color:var(--soft);font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.tile{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font:900 30px "Doto","Space Mono",monospace;line-height:1.2}
+.tile span{color:var(--soft);font-size:12px}
+.bar{height:6px;border-radius:3px;background:var(--rule);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{color:var(--soft);font-weight:400}td.n,th.n{text-align:right}
+tr:last-child td{border-bottom:0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.msg{margin-top:40px;font-size:16px}.msg a{color:var(--ink)}
+.warn{color:var(--warn)}
+input,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:8px;min-height:36px;padding:0 10px}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.row input{flex:1;min-width:160px}
+.btn.sm{min-height:30px;padding:0 12px;font-size:12px}
+.signin{max-width:420px;margin-top:40px}.bad{color:var(--bad)}
+</style>
+</head><body><main>
+<header><h1>Bubblestorm admin</h1><span class="soft" id="stamp"></span><button class="btn" id="reload">Refresh</button><button class="btn" id="out-btn" hidden>Sign out</button></header>
+<div id="out"><p class="soft">Loading…</p></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script>
+const SB_URL="https://vjhuzpharcpxajvagjpg.supabase.co",SB_KEY="sb_publishable_Ug6Zchr3bLItgBBlHNeddw_MRWZjPgs";
+const EMAIL_CAP=100; // Resend free plan, emails per day
+const out=document.getElementById("out");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const when=t=>t?new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"–";
+const PROV={gemini:"var(--g)",groq:"var(--q)",anthropic:"var(--a)"};
+const prov=p=>Object.keys(p||{}).length?Object.entries(p).map(([k,v])=>`<span class="dot" style="background:${PROV[k]}"></span>${esc(k)} ${v.calls}${v.fails?` <span class="bad">(${v.fails} failed)</span>`:""}`).join("  "):'<span class="soft">–</span>';
+const table=(head,rows)=>`<div class="wrap"><table><tr>${head.map(h=>`<th${h[1]?' class=n':''}>${h[0]}</th>`).join("")}</tr>${rows.join("")||`<tr><td class="soft" colspan="${head.length}">Nothing yet</td></tr>`}</table></div>`;
+const tile=(n,label,extra="")=>`<div class="tile"><b>${n}</b><span>${label}</span>${extra}</div>`;
+
+function render(s){
+  const t=s.totals,today=s.days[0],sent=today.emails,pct=Math.min(100,sent/EMAIL_CAP*100);
+  document.getElementById("stamp").textContent="Updated "+when(s.now)+" · days are UTC";
+  out.innerHTML=
+   `<div class="tiles">
+      ${tile(t.users,"people signed up",`<div class="soft">${today.signups} today</div>`)}
+      ${tile(today.active,"active today")}
+      ${tile(today.ai,"AI requests today",`<div class="soft">${t.ai_calls} all time</div>`)}
+      ${tile(`${sent}<small class="soft">/${EMAIL_CAP}</small>`,"sign-in emails today (at least)",`<div class="bar"><i style="width:${pct}%;${pct>=80?"background:var(--warn)":""}"></i></div>`)}
+      ${tile(t.boards,"boards saved",`<div class="soft">${today.boards} changed today</div>`)}
+      ${tile(t.ideas,"ideas on saved boards")}
+    </div>
+    <p class="soft">AI today by provider: ${prov(today.providers)}</p>
+    <h2>Last 14 days</h2>
+    ${table([["Day"],["Sign-ups",1],["Active",1],["AI",1],["By provider"],["Boards changed",1],["Emails",1]],
+      s.days.map(d=>`<tr><td>${esc(d.day)}</td><td class=n>${d.signups}</td><td class=n>${d.active}</td><td class=n>${d.ai}</td><td>${prov(d.providers)}</td><td class=n>${d.boards}</td><td class=n>${d.emails}</td></tr>`))}
+    <h2>People</h2>
+    ${table([["Email"],["Joined"],["Last sign-in"],["Boards",1],["Ideas",1],["AI today",1],["AI total",1]],
+      s.users.map(u=>`<tr><td>${esc(u.email)}</td><td>${when(u.joined)}</td><td>${when(u.last)}</td><td class=n>${u.boards}</td><td class=n>${u.ideas}</td><td class=n>${u.ai_today}</td><td class=n>${u.ai_total}</td></tr>`))}
+    <h2>Recent boards</h2>
+    ${table([["Board"],["Owner"],["Ideas",1],["Updated"]],
+      s.recent_boards.map(b=>`<tr><td>${esc(b.title)}</td><td>${esc(b.email)}</td><td class=n>${b.ideas}</td><td>${when(b.updated)}</td></tr>`))}
+    <p class="soft">Emails counts each person's latest send only, so the real number can be higher. Active means signed in, used AI or saved a board that day.</p>`;
+}
+
+const ADMIN="adityapareek0934@gmail.com"; // the only admin; the server checks this too (is_admin)
+const sb=window.supabase?supabase.createClient(SB_URL,SB_KEY):null;
+function signIn(note=""){
+  out.innerHTML=`<div class="signin"><p>Sign in with a code sent to <b>${ADMIN}</b>.</p>
+    <div class="row"><button class="btn" id="send">Send code</button></div>
+    <div class="row" id="codeRow" hidden><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" aria-label="Sign-in code"><button class="btn" id="verify">Sign in</button></div>
+    <p class="soft" id="sMsg">${esc(note)}</p></div>`;
+  const msg=t=>document.getElementById("sMsg").textContent=t;
+  document.getElementById("send").onclick=async()=>{
+    const {error}=await sb.auth.signInWithOtp({email:ADMIN});
+    if(error)return msg("Could not send the code: "+error.message);
+    document.getElementById("codeRow").hidden=false;document.getElementById("code").focus();
+    msg("Code sent. Lost it or it expired? Press Send code again.");
+  };
+  document.getElementById("verify").onclick=async()=>{
+    const {error}=await sb.auth.verifyOtp({email:ADMIN,token:document.getElementById("code").value.trim(),type:"email"});
+    if(error)return msg("That code didn't work. Check it or send a new one.");
+    load();
+  };
+}
+
+const KEYS_HTML=`<h2>AI keys</h2>
+  <p class="soft">Paste a key and it is used on the next AI request. Keys are never shown again, only their last 4 characters.</p>
+  <form class="row" id="addKey"><select id="kProv" aria-label="Provider"><option value="groq">Groq</option><option value="gemini">Gemini</option><option value="anthropic">Anthropic</option></select>
+    <input id="kLabel" maxlength="60" placeholder="Label (optional)" aria-label="Label">
+    <input id="kVal" type="password" autocomplete="off" placeholder="Paste key" aria-label="Key" required minlength="10" maxlength="500">
+    <button class="btn">Add key</button></form>
+  <p class="soft" id="kMsg"></p><div id="keyList"></div>`;
+async function loadKeys(){
+  const {data,error}=await sb.rpc("admin_list_keys");
+  const box=document.getElementById("keyList");if(!box)return;
+  if(error){box.innerHTML=`<p class="bad">Could not load keys: ${esc(error.message)}</p>`;return}
+  box.innerHTML=table([["Provider"],["Label"],["Key"],["Added"],["Status"],[""]],
+    data.map(k=>`<tr><td><span class="dot" style="background:${PROV[k.provider]}"></span>${esc(k.provider)}</td><td>${esc(k.label)||'<span class="soft">–</span>'}</td><td>…${esc(k.last4)}</td><td>${when(k.created_at)}</td>
+      <td>${k.enabled?"On":'<span class="soft">Off</span>'}</td>
+      <td><button class="btn sm" data-t="${k.id}" data-on="${!k.enabled}">${k.enabled?"Turn off":"Turn on"}</button> <button class="btn sm" data-d="${k.id}">Delete</button></td></tr>`));
+  box.querySelectorAll("[data-t]").forEach(b=>b.onclick=async()=>{await sb.rpc("admin_set_key",{key_id:+b.dataset.t,on_:b.dataset.on==="true"});loadKeys()});
+  box.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{if(confirm("Delete this key?")){await sb.rpc("admin_delete_key",{key_id:+b.dataset.d});loadKeys()}});
+}
+function wireKeys(){
+  document.getElementById("addKey").onsubmit=async e=>{
+    e.preventDefault();const v=document.getElementById("kVal"),m=document.getElementById("kMsg");
+    const {error}=await sb.rpc("admin_add_key",{p:document.getElementById("kProv").value,k:v.value,l:document.getElementById("kLabel").value});
+    v.value="";m.textContent=error?"Could not save the key: "+error.message:"Key saved.";loadKeys();
+  };
+}
+
+async function load(){
+  if(!sb){out.innerHTML='<p class="msg bad">Could not load Supabase. Check your connection and refresh.</p>';return}
+  const {data:{session}}=await sb.auth.getSession();
+  document.getElementById("out-btn").hidden=!session;
+  if(!session)return signIn();
+  const {data,error}=await sb.rpc("admin_stats");
+  if(error){
+    if(error.code!=="42501")return out.innerHTML=`<p class="msg bad">Could not load stats: ${esc(error.message)}</p>`;
+    await sb.auth.signOut();return signIn("That account isn't the admin. Sign in with the code instead.");
+  }
+  render(data);out.insertAdjacentHTML("beforeend",KEYS_HTML);wireKeys();loadKeys();
+}
+document.getElementById("reload").onclick=load;
+document.getElementById("out-btn").onclick=async()=>{await sb.auth.signOut();load()};
+load();
+</script>
+</body></html>
