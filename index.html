@@ -1,0 +1,1130 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Bubblestorm</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Space+Mono:wght@400;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23080808'/><circle cx='8' cy='8' r='3' fill='%23ff5c82'/><circle cx='16' cy='8' r='3' fill='%2373b500'/><circle cx='24' cy='8' r='3' fill='%2300a1ff'/><circle cx='8' cy='16' r='3' fill='%2373b500'/><circle cx='16' cy='16' r='3' fill='%2300a1ff'/><circle cx='24' cy='16' r='3' fill='%23ff5c82'/><circle cx='8' cy='24' r='3' fill='%2300a1ff'/><circle cx='16' cy='24' r='3' fill='%23ff5c82'/><circle cx='24' cy='24' r='3' fill='%2373b500'/></svg>">
+<style>
+/* Layout: a black dot-matrix board. Ideas are dotted rings in three laser colors; the ring itself is the fade timer. Doto for the wordmark and headings, Space Mono for everything else. */
+:root{
+  --wall:#000; --board:#000; --ink:#f2f2f2; --graphite:#3d3d3d; --soft:#9a9a9a; --rule:#262626;
+  --frame-hi:#262626; --frame:#1a1a1a; --frame-lo:#111;
+  --gold:#f2f2f2; --gold-wash:#f2f2f2; --red:#ff5c82;
+  --script:"Doto","Space Mono",monospace;
+  --book:"Space Mono",ui-monospace,Menlo,monospace;
+  --ui:"Space Mono",ui-monospace,Menlo,monospace;
+  --synapse:oklch(0.70 0.20 250); --placeholder:#777; --shade:rgba(0,0,0,.7); --frame-text:#b5b5b5;
+  --p-ln:oklch(0.70 0.20 10); --w-ln:oklch(0.70 0.20 130); --c-ln:oklch(0.70 0.20 250);--k-ln:oklch(0.80 0.16 80);
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--wall);color:var(--ink);font-family:var(--book);font-style:normal;font-weight:400;overflow:hidden}
+@media (min-width:700px){body{padding:14px;box-sizing:border-box}}
+.app{height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:var(--board);
+  border:6px solid var(--frame);border-image:linear-gradient(160deg,var(--frame-hi),var(--frame) 40%,var(--frame-lo)) 1;
+  box-shadow:0 18px 40px -26px rgba(30,40,60,.45)}
+header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-block:12px 4px;font-family:var(--ui);
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.brand{font-family:var(--script);font-weight:900;font-size:28px;line-height:1.2;display:flex;align-items:baseline;gap:.05em}
+.brand .dotb{height:.6em;width:.6em;flex:none;margin-right:.25em;align-self:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+form{flex:1 1 220px;display:flex;gap:12px;align-items:center;min-width:0}
+#seed{flex:1;min-width:0;font:inherit;font-size:17px;min-height:44px;box-sizing:border-box;padding:6px 2px;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:0}
+#seed::placeholder{color:var(--placeholder)}
+#seed:focus{outline:none;border-bottom-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn{font-family:var(--ui);font-weight:600;font-size:15px;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover:not(:disabled){background:var(--ink);color:var(--board)}
+.btn.gold{border-color:var(--gold);color:var(--gold)}
+.btn.gold:hover:not(:disabled){background:var(--gold);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn.primary:not(:disabled){background:var(--ink);color:var(--board)}
+.btn.primary:hover:not(:disabled){opacity:.88}
+@media (pointer:coarse){.btn{min-height:44px}}
+.stats{margin-left:auto}
+header{position:relative}
+.iconbtn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--soft);cursor:pointer;padding:0;order:3}
+.iconbtn svg{width:18px;height:18px}
+.iconbtn:hover,.iconbtn[aria-expanded="true"]{color:var(--ink);border-color:var(--ink)}
+@media (pointer:coarse){.iconbtn{width:44px;height:44px}}
+.stats{order:1}#addBtn,#slidesBtn,#simBtn{order:2}
+#addForm{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:calc(100% + 6px);z-index:8;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:12px;border-radius:14px;background:var(--board);border:1px solid var(--rule);box-shadow:0 18px 40px -16px var(--shade);flex:none}
+#addText{flex:1;min-width:0;font:15px var(--ui);padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--board);color:var(--ink)}
+@media (max-width:720px){.stats{margin-left:0}}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);padding:2px;border-radius:9px;background:var(--rule)}
+.seg button{font:500 13px var(--ui);min-height:30px;border:0;border-radius:7px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-checked="true"]{background:var(--board);box-shadow:0 1px 3px var(--shade);font-weight:700}
+select[data-loc]{font:13px var(--ui);color:var(--ink);background:#000;border:1px solid var(--rule);border-radius:8px;min-height:32px;padding:0 6px;max-width:190px}
+#seedForm{flex-wrap:wrap;row-gap:0}
+.gate{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:24px;box-sizing:border-box;background:radial-gradient(circle,#1d1d1d 1px,transparent 1.6px) 0 0/22px 22px,#000;color:var(--ink);text-align:center}
+.gate[hidden]{display:none}
+.gate .wmark{display:flex;align-items:center;gap:.28em;font-size:clamp(40px,10vw,104px)}
+.gate .wdots{height:.5em;width:.5em;flex:none}
+.gate h1{margin:0;font:900 1em/1 var(--script)}
+.gate p{margin:0;font:clamp(15px,1.6vw,19px)/1.65 var(--ui);color:var(--soft);max-width:30ch;text-wrap:balance}
+.gate .wloc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:min(420px,100%)}
+.gate label{display:flex;flex-direction:column;gap:6px;font:700 12px var(--ui);color:var(--soft);text-align:left;min-width:0}
+.gate select{max-width:none;min-height:40px;font-size:14px}
+.gate .btn{min-height:54px;padding:0 32px;font-size:17px;font-weight:700;margin-top:6px}
+.pct{position:absolute;left:50%;top:calc(100% + 6px);translate:-50% 0;white-space:nowrap;font:700 11px/16px var(--ui);color:#000;background:var(--a-ln,var(--ink));padding:1px 8px;border-radius:999px;z-index:3;pointer-events:none}
+.pct.bad{background:var(--red);color:#fff}
+#sheetTitle .pct{position:static;translate:none;display:inline-block;margin-left:10px;vertical-align:middle;font-size:12px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;font-weight:700}
+.set-sep{border:0;border-top:1px solid var(--rule);margin:2px 0;width:100%}
+.switch{appearance:none;width:44px;height:26px;border-radius:13px;background:var(--rule);position:relative;cursor:pointer;margin:0;transition:background .2s;flex:none}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:translate .2s}
+.switch:checked{background:#34c759}
+.switch:checked::after{translate:18px 0}
+.switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.stats{display:flex;gap:16px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink);font-weight:600}
+main{position:relative;flex:1;min-height:0;overflow:hidden}
+#board{position:absolute;inset:0}
+#links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#links line{stroke:#555;stroke-width:2;stroke-dasharray:0 6;stroke-linecap:round}
+main{background:radial-gradient(circle,#1d1d1d 1px,transparent 1.6px) 0 0/22px 22px}
+.note{position:absolute;left:0;right:0;top:40%;text-align:center;font-family:var(--script);font-style:normal;font-weight:900;font-size:22px;color:var(--soft);pointer-events:none;padding-inline:16px}
+.note b{font-weight:400}
+.note.hint{top:auto;bottom:26px;left:max(20px,env(safe-area-inset-left,0px));right:120px;text-align:left;font-family:var(--ui);font-size:13px;color:var(--soft);padding:0}
+.note.hint b{font-weight:400}
+#sentence{all:unset;position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:3;max-width:min(90%,38ch);text-align:center;cursor:pointer;font-family:var(--script);font-weight:900;font-size:clamp(20px,2.6vw,30px);line-height:1.55;color:var(--ink);padding:0 12px;text-wrap:balance;background:var(--board)}
+#sentence:focus-visible{outline:2px solid var(--ink)}
+#sentence.loading{animation:breathe 1s ease-in-out infinite}
+.bub,.pop,.seedchip{--tint:var(--ink)}
+.bub{position:absolute;left:50%;top:50%;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--board);will-change:transform}
+.bub .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.bub .ring circle{fill:none;stroke:var(--a-ln,var(--ink));stroke-width:2.8;stroke-linecap:round}
+.bub:hover .ring{filter:brightness(1.35)}
+.bub.blink .ring{animation:blink .7s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.15}}
+.px{position:absolute;left:50%;top:50%;pointer-events:none;z-index:3}
+.bub.root{visibility:hidden;pointer-events:none}
+.bub.gold{background:radial-gradient(circle,color-mix(in oklch,var(--a-ln,var(--ink)) 60%,transparent) 1.3px,transparent 1.8px) center/7px 7px,var(--board)}
+.bub.gold .txt span{color:var(--ink);font-weight:700;text-shadow:0 0 3px #000,0 0 6px #000}
+.bub .txt{all:unset;cursor:pointer;overflow:hidden;border-radius:50%;width:100%;height:100%;display:grid;place-items:center}
+.bub .txt span{display:block;font-family:var(--book);font-style:normal;font-weight:400;line-height:1.15;color:var(--ink);text-wrap:balance;padding-inline:1px}
+.bub .txt:focus-visible{outline:2px solid var(--ink)}
+.bub.a-practical{--a-ln:var(--p-ln)}.bub.a-wild{--a-ln:var(--w-ln)}.bub.a-contrarian{--a-ln:var(--c-ln)}.bub.mine{--a-ln:var(--ink)}
+/* item 38: colour shows the type (idea, question, task, risk), set by the AI and changeable in the open view */
+.bub.t-idea,.k-idea{--a-ln:var(--w-ln)}.bub.t-question,.k-question{--a-ln:var(--c-ln)}.bub.t-task,.k-task{--a-ln:var(--k-ln)}.bub.t-risk,.k-risk{--a-ln:var(--p-ln)}
+#typeKey{position:absolute;right:96px;bottom:30px;z-index:3;display:flex;gap:14px;font:500 12px var(--ui);color:var(--soft);pointer-events:none}
+#typeKey span{display:flex;align-items:center;gap:6px}#typeKey i{width:10px;height:10px;border-radius:50%;border:2px dotted var(--a-ln)}
+@media (max-width:640px){#typeKey{right:auto;left:50%;translate:-50% 0;bottom:70px;gap:10px;font-size:11px}#tbar:not(:empty)~#typeKey{visibility:hidden}}
+body.neural-view #typeKey{visibility:hidden}
+#dropAsk{position:absolute;z-index:9;display:flex;gap:6px;padding:6px;translate:-50% calc(-100% - 14px);background:#000;border:1px solid var(--rule);border-radius:999px}
+#dropAsk button{font:700 14px var(--ui);color:var(--ink);background:#000;border:1.5px solid var(--ink);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+#dropAsk button:hover,#dropAsk button:focus-visible{background:var(--ink);color:#000;outline:none}
+#tapMenu .types{width:min(1100px,100%);margin:12px auto 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 13px var(--ui);color:var(--soft)}
+#tapMenu .types button{font:700 13px var(--ui);color:var(--ink);background:#000;border:1.5px dotted var(--a-ln);border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer}
+#tapMenu .types button[aria-pressed="true"]{background:var(--a-ln);color:#000;border-style:solid}
+#focusKids{width:min(1100px,100%);margin:10px auto 0;font:500 14px var(--ui);color:var(--soft)}
+.bub .tag{position:absolute;left:50%;bottom:-9px;translate:-50% 0;padding:1px 7px;border-radius:999px;border:1px solid var(--a-ln,var(--rule));background:var(--board);color:var(--a-ln,var(--soft));font:700 10px/14px var(--ui);letter-spacing:.02em;text-transform:capitalize;white-space:nowrap;pointer-events:none}
+.bub .tag{width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}/* item 26: color alone shows the type; word kept for screen readers */
+.bub .lockb{display:none;position:absolute;top:3%;right:3%;width:22px;height:22px;border-radius:50%;background:var(--board);color:var(--ink);border:1.25px solid var(--ink);place-items:center;pointer-events:none}
+.bub .lockb svg{width:11px;height:11px}
+.bub.gold .lockb{display:grid}
+.bub{touch-action:none}
+.bub.mergeto{box-shadow:0 0 0 6px var(--board),0 0 0 8px var(--ink)}
+.bub.mergeto::before{content:"Merge";position:absolute;top:-34px;left:50%;translate:-50% 0;font:600 12px var(--ui);background:var(--ink);color:var(--board);padding:4px 10px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.bub.lifted{z-index:4;transition:none;box-shadow:0 14px 28px -12px var(--shade)}
+.drop{position:absolute;left:50%;top:50%;border-radius:50%;background:var(--ink);pointer-events:none;z-index:3}
+.bub.tremble{animation:tremble .18s linear infinite}
+@keyframes tremble{0%,100%{rotate:0deg}25%{rotate:-2deg}75%{rotate:2deg}}
+.bub .x{display:grid;top:-2px;right:2%;opacity:0;transition:opacity .15s;color:var(--soft)}
+.bub .x:hover{color:var(--red);border-color:var(--red)}
+.bub:hover .x,.bub:focus-within .x{opacity:1}
+.bub.gold .x{display:none}
+body.dragging .bub .x{opacity:0}
+.bub.lifted.over{scale:.6;opacity:.85!important;transition:scale .18s}
+#trash .lid{transform-box:fill-box;transform-origin:100% 100%;transition:rotate .2s cubic-bezier(.3,1.6,.5,1),translate .2s}
+body.dragging #trash .lid{rotate:22deg}
+#trash.hot .lid,#trash.open .lid{rotate:58deg;translate:0 -2px}
+#trash{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:4;display:flex;align-items:center;gap:8px;height:48px;padding:0 13px;border-radius:24px;border:1px solid var(--rule);background:var(--board);color:var(--soft);font:500 14px var(--ui);cursor:default;transition:transform .15s,background .15s,color .15s,border-color .15s}
+#trash svg{width:22px;height:22px}
+#trash span{display:none}
+body.dragging #trash{border-color:var(--ink);color:var(--ink)}
+body.dragging #trash span{display:inline}
+#trash.hot{background:var(--red);border-color:var(--red);color:var(--board);transform:scale(1.08)}
+#trash.ate{animation:thud .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes thud{0%{transform:translateY(0) scale(1)}25%{transform:translateY(3px) scale(1.12,.9)}55%{transform:translateY(-2px) scale(.96,1.05) rotate(-4deg)}80%{transform:rotate(2deg)}100%{transform:none}}
+body.dragging #trash{transform:scale(1.06)}
+.bub .lock::after,.bub .x::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.bub .txt:active{scale:.98}
+.bub .lock,.bub .x{position:absolute;width:28px;height:28px;border-radius:50%;border:1px solid var(--rule);background:var(--board);color:var(--soft);cursor:pointer;place-items:center;padding:0}
+.bub .lock svg,.bub .x svg{width:12px;height:12px}
+.bub .lock{display:grid;bottom:-2px;right:2%;opacity:0;transition:opacity .15s}
+.bub:hover .lock,.bub:focus-within .lock,.bub.gold .lock{opacity:1}
+@media (hover:none){.bub .lock{opacity:1}}
+.bub.gold .lock{border-color:var(--ink);background:var(--board);color:var(--ink)}
+.bub .hov{position:absolute;left:100%;top:50%;translate:0 -50%;padding-left:8px;display:flex;flex-direction:column;gap:6px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5}
+.bub.side-l .hov{left:auto;right:100%;padding:0 8px 0 0}
+.bub.side-t .hov,.bub.side-b .hov{left:50%;translate:-50% 0;flex-direction:row}
+.bub.side-t .hov{top:auto;bottom:100%;padding:0 0 8px}
+.bub.side-b .hov{top:100%;padding:8px 0 0}
+.bub:hover .hov,.bub:focus-within .hov,.bub.show .hov{opacity:1;pointer-events:auto}
+.bub:hover,.bub:focus-within,.bub.show{z-index:6}
+body.dragging .bub .hov{opacity:0;pointer-events:none}
+.hov button{all:unset;box-sizing:border-box;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#000;color:var(--ink);border:1.5px solid var(--a-ln,var(--ink))}
+.hov button svg{width:16px;height:16px}
+.hov button:hover,.hov button:focus-visible{background:var(--a-ln,var(--ink));color:#000}
+.hov [data-a="trash"]:hover,.hov [data-a="trash"]:focus-visible{background:var(--red);border-color:var(--red)}
+.hov [aria-pressed="true"]{background:var(--a-ln,var(--ink));color:#000}
+@media (pointer:coarse){.hov button{width:40px;height:40px}}
+/* phone: the tapped circle's icons sit in one bar at the bottom, so they never cover the crowded board */
+#tbar{position:absolute;left:50%;bottom:64px;translate:-50% 0;z-index:8}
+#tbar .hov{display:flex;gap:8px;position:static;translate:none;flex-direction:row;padding:6px;opacity:1;pointer-events:auto;background:#000;border:1px solid var(--rule);border-radius:999px}
+#tbar .hov button{width:44px;height:44px}
+@media (hover:none){.bub.show .ring{filter:brightness(1.6)}}
+.bub.loading .txt{animation:breathe 1s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.4}}
+.pop{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid var(--ink);pointer-events:none;animation:pop .45s ease-out forwards}
+@keyframes pop{from{opacity:.6;scale:1}to{opacity:0;scale:1.3}}
+footer{padding-block:8px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;gap:14px;align-items:center;min-height:44px;
+  background:linear-gradient(var(--frame-hi),var(--frame) 70%,var(--frame-lo));border-top:1px solid var(--frame-lo)}
+.ftitle{font:600 13px var(--ui);color:var(--frame-text);white-space:nowrap}
+#compost{display:flex;gap:8px;overflow-x:auto;flex:1;min-width:0;padding-block:2px}
+#compost:empty::after{content:"Faded ideas land here. Tap one to bring it back.";color:var(--frame-text);opacity:.8;font:13px var(--ui);white-space:nowrap}
+.seedchip{font:13px var(--ui);min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--frame-lo);background:var(--board);color:var(--ink);cursor:pointer;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;flex:none}
+#sheet{position:absolute;top:0;right:0;bottom:0;width:min(500px,100%);background:var(--board);border-left:1px solid var(--rule);z-index:5;display:flex;flex-direction:column;box-shadow:-24px 0 40px -30px rgba(30,40,60,.5)}
+.sheet-head{display:flex;gap:8px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.sheet-head h2{font-family:var(--script);font-weight:900;font-style:normal;font-size:22px;margin:0;flex:1}
+.sheet-head .btn{font-size:13px;min-height:32px;padding:0 12px}
+#simOut{overflow-y:auto;padding:16px 22px 28px;line-height:1.55;font-size:17px;font-style:normal;font-weight:400}
+#simOut h3{font-weight:500;font-size:19px;color:var(--ink);margin:22px 0 4px}
+#simOut h3:first-child{margin-top:0}
+#simOut p{margin:0 0 6px;max-width:60ch}
+#simOut ul{margin:0 0 6px;padding-left:20px}
+.ingredients{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.ingredients span{font-size:15px;padding:2px 10px 3px;border-radius:999px;background:var(--ink);color:var(--board)}
+#toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--board);padding:6px 6px 6px 16px;min-height:32px;border-radius:999px;font:500 14px/1.3 var(--ui);z-index:6;max-width:90%;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px -10px var(--shade)}
+#toast:not(:has(button)){padding-right:16px}
+#toast button{font:600 14px var(--ui);color:var(--board);background:transparent;border:0;border-left:1px solid color-mix(in srgb,var(--board) 30%,transparent);padding:4px 12px;min-height:32px;cursor:pointer}
+@media (max-width:560px){.brand{font-size:23px}.stats{width:100%}}
+@media (prefers-reduced-motion:reduce){.bub.blink .ring,.bub.loading .txt,.pop,#sentence.loading,.bub.tremble,#trash.ate{animation:none}#trash .lid{transition:none}}
+
+/* view tabs + neural map */
+.tabs{position:absolute;top:10px;left:max(20px,env(safe-area-inset-left,0px));z-index:6;display:inline-grid;grid-template-columns:auto auto;width:auto}
+.tabs button{padding:0 14px}
+.tabs button[aria-selected="true"]{background:var(--board);box-shadow:0 1px 3px var(--shade);font-weight:600}
+#neuralWrap{position:absolute;inset:0;z-index:5;background:var(--board)}
+#neural{position:absolute;inset:56px 0 0 0;width:100%;height:calc(100% - 56px)}
+body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibility:hidden}
+.nm-empty{position:absolute;left:0;right:0;top:45%;text-align:center;font:15px var(--ui);color:var(--soft);margin:0}
+.nm-legend{position:absolute;top:16px;right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:6px 16px;font:12px var(--ui);color:var(--soft)}
+.nm-legend span{display:flex;align-items:center;gap:6px}
+.lg{display:inline-block;width:22px;height:0;border-top:1.5px solid var(--graphite)}
+.lg.cross{border-top:1.5px dashed var(--synapse)}
+.lg.dot{width:10px;height:10px;border:0;border-radius:50%;background:var(--ink)}
+#nmBar{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);box-sizing:border-box;padding:8px 8px 8px 16px;border-radius:999px;background:var(--board);border:1px solid var(--rule);box-shadow:0 10px 30px -12px var(--shade);font:14px var(--ui)}
+#nmMsg{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){.nm-legend{top:auto;bottom:76px;left:20px;right:20px}}
+
+/* tap menu: tap a circle for Grow / Lock / Trash */
+.btn#addBtn{width:40px;min-width:40px;padding:0;font-size:22px;line-height:1;justify-content:center}
+#tapMenu{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;gap:22px;box-sizing:border-box;padding:max(18px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:radial-gradient(circle,#1d1d1d 1px,transparent 1.6px) 0 0/22px 22px,#000;color:var(--ink);overflow:auto}
+#tapMenu[hidden]{display:none}
+#tapMenu .fback{align-self:flex-start;font:700 14px var(--ui);color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+#tapMenu .fhead{width:min(1100px,100%);margin:auto auto 0;border-top:4px dotted var(--a-ln,var(--ink));padding-top:22px}
+#focusTxt{margin:0;font-family:var(--script);font-weight:900;line-height:1.08;color:var(--ink);overflow-wrap:break-word;hyphens:auto}
+#focusFrom{margin:0 0 14px;font:13px var(--ui);color:var(--soft)}
+#focusFull{margin:14px 0 0;font:16px/1.55 var(--ui);color:var(--soft);max-width:70ch;overflow-wrap:anywhere}
+#tapMenu .facts{width:min(1100px,100%);margin:0 auto auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#tapMenu .facts button{font:700 15px var(--ui);color:var(--ink);background:#000;border:1.5px solid var(--a-ln,var(--ink));border-radius:14px;min-height:56px;padding:0 16px;cursor:pointer;text-align:left}
+#tapMenu .facts button:hover,#tapMenu .facts button:focus-visible{background:var(--a-ln,var(--ink));color:#000;outline:none}
+.fask{width:min(1100px,100%);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px;box-sizing:border-box;border:1.5px dotted var(--a-ln,var(--ink));border-radius:14px}
+.fask[hidden]{display:none}
+.fask p{flex:1 1 220px;margin:0;font:700 15px var(--ui)}
+.fask button{font:700 15px var(--ui);min-height:44px;min-width:72px;border-radius:999px;cursor:pointer;border:1.5px solid var(--ink);background:#000;color:var(--ink)}
+.fask [data-a="gen"]{background:var(--ink);color:#000}
+#tapMenu .facts [data-a="trash"]{border-color:var(--rule);color:var(--soft)}
+.bub.menu{box-shadow:0 0 0 4px var(--board),0 0 0 5.5px var(--a-ln,var(--ink))}
+/* boards popover */
+#boards{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:calc(100% + 6px);z-index:8;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:14px;border-radius:14px;background:var(--board);border:1px solid var(--rule);box-shadow:0 18px 40px -16px var(--shade);font:14px var(--ui);color:var(--ink);display:flex;flex-direction:column;gap:10px}
+#boards h3{font:600 15px var(--ui);margin:0}
+.acct{font-size:13px;color:var(--soft);margin:0}
+#boardList{display:flex;flex-direction:column;gap:2px;max-height:260px;overflow-y:auto;margin:0;padding:0;list-style:none}
+#boardList button{all:unset;display:flex;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;cursor:pointer}
+#boardList button:hover,#boardList button:focus-visible{background:var(--rule)}
+#boardList button[aria-current="true"]{font-weight:600}
+#boardList span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#boardList small{color:var(--soft);white-space:nowrap}
+#signForm{display:flex;gap:6px}
+#signForm input{flex:1;min-width:0;font:14px var(--ui);padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--board);color:var(--ink)}
+/* one-page plan card */
+#sheet[data-mode="site"] #slides2{display:none}
+.siteout{white-space:pre-wrap;font:14px/1.6 var(--ui);margin:0;padding:14px;border:1px solid var(--rule);border-radius:12px}
+#simOut .plan{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#simOut .plan section{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;min-width:0}
+#simOut .plan section.wide{grid-column:1/-1}
+#simOut .plan h3{margin:0 0 6px;font:600 12px var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+#simOut .plan section.lead{border-color:var(--ink)}
+#simOut .plan section.lead p:first-of-type{font-size:22px;font-weight:600;margin-bottom:2px}
+#simOut .plan p,#simOut .plan ul{font-size:16px}
+@media (max-width:520px){#simOut .plan{grid-template-columns:1fr}}
+/* auto layout: tablets get a tighter header, big monitors get bigger type */
+@media (min-width:601px) and (max-width:1100px){header{gap:10px 12px}.brand{font-size:24px}.btn{padding:0 12px}#seedForm{order:5;flex:1 1 100%}.stats{margin-left:auto}}
+@media (min-width:1500px){body{padding:20px}.brand{font-size:34px}.btn{font-size:16px;min-height:40px}#seed{font-size:19px}.stats{font-size:14px}}
+/* phone layout: compact header, tabs and trash along the bottom, smaller circles */
+@media (max-width:600px){
+  header{gap:8px;padding-block:8px 2px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .brand{font-size:20px;padding-bottom:2px;order:0;flex:1}
+  .iconbtn{order:1}
+  form{order:4;flex:1 1 100%}
+  #seed{font-size:16px;min-height:40px}
+  .stats{display:none}
+  #addBtn,#slidesBtn,#simBtn{order:5;font-size:13px;padding:0 10px;min-height:38px}
+  #simBtn{flex:1}
+  .tabs{top:auto;bottom:14px;left:max(12px,env(safe-area-inset-left,0px))}
+  #trash{right:max(12px,env(safe-area-inset-right,0px));bottom:14px;height:44px}
+  #sentence{font-size:18px;max-width:94%;top:2px}
+  .note.hint{display:none}
+  footer{min-height:40px;gap:8px}.ftitle{display:none}
+  #boards,#addForm{right:12px}
+  .bub .tag{font-size:8px;line-height:12px;padding:0 5px;bottom:-7px}
+  #toast{bottom:68px}
+}
+.gate .sform{order:0;flex:none;display:flex;align-items:stretch;flex-direction:column;gap:12px;width:min(360px,100%)}
+.gate .sform[hidden]{display:none}
+.gate .sform input{min-height:52px;box-sizing:border-box;font:16px var(--ui);padding:0 20px;border:1px solid var(--graphite);border-radius:999px;background:#000;color:var(--ink);text-align:center}
+.gate .sform input:focus{outline:none;border-color:var(--ink)}
+.gate .linkbtn{background:none;border:0;color:var(--soft);font:13px var(--ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 8px}
+#sMsg[data-err]{color:var(--red)}
+</style>
+
+<div id="welcome" class="gate" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="wTitle">Bubblestorm</h1></div><p>Type one idea. Watch it branch into a board you can grow, question, and stress-test.</p><div class="wloc"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><button class="btn primary" id="wGo" type="button">Start brainstorming</button></div>
+<div id="signin" class="gate" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="sTitle">Bubblestorm</h1></div><p id="sMsg" aria-live="polite"></p><form id="sForm" class="sform"><input id="sEmail" type="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email"><button class="btn primary" type="submit" id="sGo">Email me a sign-in link</button></form><form id="sSent" class="sform" hidden><button class="btn" id="sAgain" type="button">Use a different email</button></form><button type="button" class="linkbtn" id="sSkip">Not now</button></div>
+<div class="app">
+  <header>
+    <div class="brand"><span class="sr">Bubblestorm</span><svg class="dotb" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><span aria-hidden="true">Bubblestorm</span></div>
+    <form id="seedForm">
+      <input id="seed" maxlength="200" placeholder="your idea in one sentence…" autocomplete="off">
+      <button class="btn primary" id="go" type="submit">Start</button>
+    </form>
+    <button class="iconbtn" id="boardsBtn" type="button" aria-label="Settings" aria-expanded="false" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+    <div id="boards" hidden role="dialog" aria-label="Settings">
+      <div class="set-row"><label>Language</label><select data-loc="lang" aria-label="Language"></select></div>
+      <div class="set-row"><label>Region</label><select data-loc="region" aria-label="Region"></select></div>
+      <hr class="set-sep">
+      <h3>Your boards</h3>
+      <p class="acct" id="acct">Saved on this device.</p>
+      <form id="signForm" hidden><input id="signEmail" type="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email"><button class="btn" type="submit">Sign in</button></form>
+      <ul id="boardList"></ul>
+      <div style="display:flex;gap:8px"><button class="btn" id="newBoard" type="button">New board</button><button class="btn" id="signOut" type="button" hidden>Sign out</button></div>
+      <hr class="set-sep">
+      <div class="set-row"><label for="fadeOn">Fade unused ideas</label><input type="checkbox" id="fadeOn" class="switch" checked></div>
+    </div>
+    <div class="stats"><span><b id="sLive">0</b> open</span><span><b id="sGold">0</b> locked</span><span hidden><b id="sSeed">0</b></span></div>
+    <button class="btn" id="addBtn" type="button" aria-expanded="false" title="Add your own idea" aria-label="Add your own idea">+</button>
+    <form id="addForm" hidden><input id="addText" maxlength="80" placeholder="your own idea…" autocomplete="off" aria-label="Your idea"><button class="btn primary" type="submit">Add</button></form>
+    <button class="btn" id="slidesBtn" type="button" disabled title="Download a slide deck of your locked ideas and plan">Slides</button>
+    <button class="btn primary" id="simBtn" disabled title="Lock at least one idea, then turn it into a one-page plan">Simulate idea</button>
+  </header>
+  <main>
+    <div id="viewTabs" class="seg tabs" role="tablist" aria-label="View">
+      <button type="button" role="tab" data-view="board" aria-selected="true">Board</button><button type="button" role="tab" data-view="neural" aria-selected="false">Neural map</button>
+    </div>
+    <div id="neuralWrap" hidden>
+      <canvas id="neural" aria-label="Neural map of your ideas. Click two ideas to see how they connect."></canvas>
+      <p id="nmEmpty" class="nm-empty">Start with a sentence to grow the network.</p>
+      <div class="nm-legend"><span><i class="lg grow"></i>grew from</span><span><i class="lg cross"></i>crossed or merged with</span><span><i class="lg dot"></i>locked</span></div>
+      <div id="nmBar" hidden><span id="nmMsg"></span><button type="button" class="btn primary" id="nmMerge" hidden>Merge these two</button><button type="button" class="btn" id="nmClear">Clear</button></div>
+    </div>
+    <div class="note" id="note">write one sentence up top to begin</div>
+    <button id="sentence" hidden title="Tap for more ideas"></button>
+    <div id="board"><svg id="links" aria-hidden="true"></svg></div>
+    <div id="tbar"></div>
+    <div id="typeKey" aria-label="Colour key"><span><i class="k-idea"></i>Idea</span><span><i class="k-question"></i>Question</span><span><i class="k-task"></i>Task</span><span><i class="k-risk"></i>Risk</span></div>
+    <div id="dropAsk" hidden role="dialog" aria-label="Attach or merge"><button type="button" data-a="attach">Attach</button><button type="button" data-a="merge">Merge</button></div>
+    <div id="tapMenu" hidden role="dialog" aria-modal="true" aria-labelledby="focusTxt"><button type="button" class="fback" data-a="back">&larr; Board</button><div class="fhead"><p id="focusFrom"></p><h2 id="focusTxt"></h2><p id="focusFull" hidden></p></div><div class="facts"><button type="button" data-a="grow">Grow</button><button type="button" data-a="split">Split</button><button type="button" data-a="lock">Lock</button><button type="button" data-a="trash">Trash</button></div><div class="types" role="group" aria-label="Type">Type<button type="button" data-t="idea" class="k-idea">Idea</button><button type="button" data-t="question" class="k-question">Question</button><button type="button" data-t="task" class="k-task">Task</button><button type="button" data-t="risk" class="k-risk">Risk</button></div><p id="focusKids" hidden></p></div>
+    <aside id="sheet" hidden>
+      <div class="sheet-head"><h2 id="sheetTitle">Plan card</h2>
+        <button class="btn" id="stopBtn" hidden>Stop</button>
+        <button class="btn" id="copyBtn">Copy</button>
+        <button class="btn" id="slides2">Slides</button>
+        <button class="btn" id="closeBtn" >Close</button></div>
+      <div id="simOut"></div>
+    </aside>
+    <div id="toast" hidden></div>
+    <button id="trash" type="button" aria-label="Trash: drag a circle here to delete it" title="Drag a circle here to delete it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class="lid"><path d="M4 7h16M9 7V4.5h6V7"/></g><path d="M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg><span>Drop to delete</span></button>
+  </main>
+  <footer><span class="ftitle">Compost</span><div id="compost"></div></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const TINT={practical:1,wild:1,contrarian:1}; // 3-6-9: every circle opens exactly 3
+const ANGLES=Object.keys(TINT);
+const $=id=>document.getElementById(id);
+const board=$("board");
+const S={all:new Map(),live:new Map(),seq:0,rootId:null,started:false,busy:false,sample:undefined,hover:null,example:true};
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FULL="The board is full. Trash a circle to make room, or let unused ones fade.";
+function openCount(){let n=0;for(const b of S.live.values())if(!b.root&&!b.gold)n++;return n}
+const CFG={fade:true};CFG.lang="en";CFG.region="US";try{const l=new Intl.Locale((navigator.language||"en-US").split("@")[0]),m=l.maximize();CFG.lang=l.language;CFG.region=m.region||"US"}catch{} // defaults from the browser, overridden by saved choice
+try{Object.assign(CFG,JSON.parse(localStorage.getItem("bs-cfg")||"{}"))}catch{} // per-viewer preference
+const DECAY_OF=()=>1/75; // fixed: an untouched idea fades out over about 75 seconds
+
+function scale(){const w=board.clientWidth,h=board.clientHeight,fit=Math.max(.62,Math.min(1.6,Math.min(w/820,h/620)));
+  // shrink everything as the board fills up so bubbles always have room
+  const crowd=Math.min(1,Math.sqrt(w*h*.42/Math.max(1,S.live.size*(2*60*fit)**2+(2*84*fit)**2)));return Math.max(.42,fit*crowd)}
+function gap(){return Math.max(16,Math.min(board.clientWidth,board.clientHeight)*.07)} // spacing grows with the board so the map fills it
+function rFor(n){const ph=board.clientWidth<600;return Math.max(ph?28:42,Math.min(ph?56:110,Math.sqrt(board.clientWidth*board.clientHeight/Math.max(3,n))*.3))}
+function baseR(b){return b.root?30:rFor([...S.live.values()].filter(c=>!c.root).length)}
+// would k more circles fit on this screen without overlapping? hex packing ~1.15/D² per area, kept at .8 of that for the physics
+function fits(k){const n=[...S.live.values()].filter(c=>!c.root).length+k,sen=$("sentence"),top=sen.hidden?0:sen.offsetTop+sen.offsetHeight,r=rFor(n);
+  return n*(2*r+12)**2<=board.clientWidth*Math.max(0,board.clientHeight-top-86)*.92}
+function kidR(b){return Math.max(24,baseR(b)*.55)}
+// attached ideas are small satellites; a circle grows a little with each idea attached (weight), up to five
+function radius(b){if(b.root)return 30*scale();if(b.host!=null)return kidR(b);return (b.gold?baseR(b):baseR(b)*(.6+.4*b.life))*(1+.12*Math.min(5,b.nk||0))}
+function cr(b){return radius(b)+(b.nk?2*kidR(b)+8:0)} // room a circle needs, counting its orbit
+const TYPES=["idea","question","task","risk"];
+// shortcut: word rules only when the AI gave no type; the AI sets it for every new idea
+function guessType(t){return /\?$/.test(t)?"question":/\b(risk|fail|burnout|lawsuit|churn|cost overrun)/i.test(t)?"risk":/^(build|make|write|call|launch|create|film|pick|plan|book|draft|send|set up|hire|test|ask)\b/i.test(t)?"task":"idea"}
+function setType(b,t){b.type=t;for(const T of TYPES)b.el?.classList.toggle("t-"+T,T===t)}
+
+function make(text,angle,parent,o={}){
+  const id=o.id??++S.seq, p=parent!=null?S.all.get(parent):null;
+  const b=S.all.get(id)||{id,text,angle,parent,parent2:o.parent2??null,gold:false,root:!!o.root,life:1,x:0,y:0,vx:0,vy:0,el:null};
+  if(!b.root){b.type=TYPES.includes(o.type)?o.type:b.type||guessType(text);if(o.host!==undefined)b.host=o.host}
+  b.life=1;b.dead=false;b.composted=false;b.born=performance.now();
+  if(b.hue==null&&!b.root){ // each branch off the root gets its own hue; descendants drift a little from their parent
+    const BR=[188,330,262,96,28,212];
+    b.hue=p&&!p.root&&p.hue!=null?(p.hue+Math.random()*30-15+360)%360:BR[[...S.all.values()].filter(c=>c.parent===parent&&c.id!==id).length%BR.length];
+  }
+  if(p){const a=o.a??Math.random()*Math.PI*2,d=radius(p)+baseR(b)+gap();b.x=p.x+Math.cos(a)*d;b.y=p.y+Math.sin(a)*d}
+  const el=document.createElement("div");
+  el.className="bub"+(b.root?" root":"")+(b.gold?" gold":"")+(ANGLES.includes(b.angle)?" a-"+b.angle:b.angle==="mine"?" mine":"")+(b.type?" t-"+b.type:"")+(b.host!=null?" kid":"");
+  if(b.hue!=null)el.style.setProperty("--h",b.hue.toFixed(0));
+  el.innerHTML=(b.root?"":`<svg class="ring" aria-hidden="true"><circle/></svg><span class="tag"></span><span class="lockb" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor" stroke="none"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg></span>`)+`<button class="txt"></button>`;
+  el.querySelector(".txt").append(document.createElement("span"));el.querySelector(".txt span").textContent=b.text;
+  if(!b.root)el.querySelector(".tag").textContent=b.angle;
+  // hover (or one tap on touch) shows Open / Grow / Lock / Trash beside the circle; double click or double tap opens it full screen
+  const txt=el.querySelector(".txt"),hov=document.createElement("div");hov.className="hov";hov.setAttribute("role","toolbar");hov.setAttribute("aria-label","Idea actions");
+  hov.innerHTML=HOV_BTNS(b.root);hov._home=el;el.append(hov);
+  hov.onclick=e=>{const a=e.target.closest("button")?.dataset.a;if(!a||b.dead)return;e.stopPropagation();el.classList.remove("show");hideBar();
+    if(a==="open")openMenu(b);else if(a==="grow")expand(b);else if(a==="lock"){toggleGold(b);syncHov(b)}else trash(b)};
+  let last=0;
+  txt.onclick=e=>{if(b.dragged){b.dragged=false;return}
+    if(e.detail===0){openMenu(b);return} // keyboard Enter opens it
+    const now=performance.now();if(now-last<350){last=0;el.classList.remove("show");hideBar();openMenu(b);return}last=now;
+    if(matchMedia("(hover:none)").matches){for(const o of document.querySelectorAll(".bub.show"))if(o!==el)o.classList.remove("show");syncHov(b);el.classList.add("show");hideBar();$("tbar").style.setProperty("--a-ln",getComputedStyle(el).getPropertyValue("--a-ln"));$("tbar").append(hov)}};
+  if(!b.root)dragify(b,txt);
+  el.querySelector(".lock")?.addEventListener("click",()=>toggleGold(b));
+  el.querySelector(".x")?.addEventListener("click",e=>{e.stopPropagation();if(!b.dead)trash(b)});
+  const revive=()=>{b.life=1;b.cd=null;b.cdEl.hidden=true;b.el?.classList.remove("tremble")};
+  el.addEventListener("pointerdown",revive);
+  el.onpointerenter=()=>{S.hover=b.id;revive();syncHov(b)}; el.onpointerleave=()=>{if(S.hover===b.id)S.hover=null};
+  el.addEventListener("focusin",()=>{S.hover=b.id;syncHov(b)}); el.addEventListener("focusout",()=>{if(S.hover===b.id)S.hover=null});
+  b.cdEl=document.createElement("span");b.cdEl.hidden=true;el.append(b.cdEl);b.cd=null;b.ringEl=el.querySelector(".ring circle");b.ringN=0;b.fitR=0;
+  b.el=el;board.append(el);S.all.set(id,b);S.live.set(id,b);
+  if(b.root)S.rootId=id;
+  stats();return b;
+}
+
+// the ring is the timer: k of N dots stay; they go clockwise from the top as the idea fades
+function ring(b,k){const N=b.ringN,g=b.ringG,c=b.ringEl;c.style.visibility=k<=0?"hidden":"";
+  if(k>=N){c.style.strokeDasharray=`0 ${g}`;c.style.strokeDashoffset=0}
+  else{c.style.strokeDasharray=k<=0?`0 ${N*g}`:Array(k-1).fill(`0 ${g}`).concat(`0 ${N*g-(k-1)*g}`).join(" ");c.style.strokeDashoffset=-(N-k)*g}
+  b.el.classList.toggle("blink",k>0&&k<=6)}
+function liveParent(b){let p=S.all.get(b.parent);while(p&&p.dead)p=S.all.get(p.parent);return p}
+function isAnc(a,b){let p=S.all.get(b.parent);while(p){if(p.id===a.id)return true;p=S.all.get(p.parent)}return false}
+function nearGold(b){for(const g of S.live.values()){if(!g.gold)continue;if(g===b||isAnc(g,b)||isAnc(b,g)||g.parent===b.parent)return true}return false}
+function hasGold(){for(const g of S.live.values())if(g.gold)return true;return false}
+
+function pop(b){
+  b.dead=true;S.live.delete(b.id);
+  const r=radius(b),el=b.el;b.el=null;el.style.pointerEvents="none";
+  if(reduced)el.remove();else{ // break into pixels that drop into the compost
+    const col=getComputedStyle(el).getPropertyValue("--a-ln").trim()||"#f2f2f2",H=board.clientHeight/2;
+    el.animate([{opacity:1,scale:1},{opacity:0,scale:.85}],{duration:280,easing:"ease-in",fill:"forwards"}).finished.then(()=>el.remove(),()=>el.remove());
+    for(let i=0;i<22;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*r*.9,x=b.x+Math.cos(a)*d,y=b.y+Math.sin(a)*d,p=document.createElement("div");
+      p.className="px";Object.assign(p.style,{width:"4px",height:"4px",background:col,transform:`translate(${x-2}px,${y-2}px)`});board.append(p);
+      p.animate([{translate:"0 0",opacity:1},{translate:`${(Math.random()-.5)*40}px ${H-y+20}px`,opacity:.3}],{duration:650+Math.random()*450,delay:Math.random()*220,easing:"cubic-bezier(.5,0,1,1)",fill:"backwards"}).finished.then(()=>p.remove(),()=>p.remove())}}
+  b.composted=true;compostChip(b);
+}
+function oldBurst(b,el,r){if(true)return;{
+    // swell, then burst: the circle snaps out, a ring spreads, droplets fly off, one seed falls to the compost
+    el.animate([{scale:1,opacity:1},{scale:1.14,opacity:1,offset:.4},{scale:.15,opacity:0}],{duration:380,easing:"cubic-bezier(.4,0,.7,1)"}).finished.then(()=>el.remove(),()=>el.remove());
+    const fx=(cls,css)=>{const d=document.createElement("div");d.className=cls;Object.assign(d.style,css);board.append(d);return d};
+    const ring=fx("pop",{width:2*r+"px",height:2*r+"px",transform:`translate(${b.x-r}px,${b.y-r}px)`});
+    setTimeout(()=>ring.remove(),550);
+    for(let i=0;i<10;i++){const a=i/10*Math.PI*2+Math.random()*.4,dist=r*(1.15+Math.random()*.6),s=3+Math.random()*4;
+      const d=fx("drop",{width:s+"px",height:s+"px",transform:`translate(${b.x-s/2}px,${b.y-s/2}px)`});
+      d.animate([{translate:`${Math.cos(a)*r*.7}px ${Math.sin(a)*r*.7}px`,opacity:0},{translate:`${Math.cos(a)*r*.8}px ${Math.sin(a)*r*.8}px`,opacity:1,offset:.15},{translate:`${Math.cos(a)*dist}px ${Math.sin(a)*dist+12}px`,opacity:0}],{duration:520+Math.random()*200,delay:140,easing:"cubic-bezier(.2,.7,.4,1)",fill:"backwards"}).finished.then(()=>d.remove(),()=>d.remove())}
+    const seed=fx("drop",{width:"9px",height:"9px",transform:`translate(${b.x-4.5}px,${b.y-4.5}px)`}),fall=board.clientHeight/2-b.y+30;
+    seed.animate([{translate:"0 0",opacity:0},{translate:"0 0",opacity:1,offset:.2},{translate:`0 ${fall}px`,opacity:.9}],{duration:500+fall*.6,delay:200,easing:"cubic-bezier(.5,0,1,1)",fill:"backwards"}).finished.then(()=>seed.remove(),()=>seed.remove());
+  }
+}
+function compostChip(b){
+  const chip=document.createElement("button");
+  chip.className="seedchip";chip.textContent=b.text;chip.title="Bring back: "+b.text;
+  chip.onclick=()=>{if(!fits(1)){board.classList.add("full");toast(FULL);return}chip.remove();const p=liveParent(b);make(b.text,b.angle,p?.id??S.rootId,{id:b.id});stats()};
+  $("compost").prepend(chip);stats();
+}
+
+const IC={grow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  open:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg>'};
+const HOV_BTNS=root=>(root?["open","grow"]:["open","grow","lock","trash"]).map(a=>`<button type="button" data-a="${a}" aria-label="${a[0].toUpperCase()+a.slice(1)}" title="${a[0].toUpperCase()+a.slice(1)}">${IC[a]}</button>`).join("");
+// lock state, and which side the icons go on: the first of right, left, below, above that stays on the board and covers no other circle
+function syncHov(b){const el=b.el;if(!el)return;const l=el.querySelector('.hov [data-a="lock"]');if(l){l.setAttribute("aria-pressed",b.gold);l.title=l.ariaLabel=b.gold?"Unlock":"Lock"}
+  const r=el.getBoundingClientRect(),br=$("board").getBoundingClientRect(),n=el.querySelectorAll(".hov button").length,
+    z=matchMedia("(pointer:coarse)").matches?40:34,len=n*z+(n-1)*6,th=z+8,cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;
+  const sides={r:[r.right,cy-len/2,r.right+th,cy+len/2],l:[r.left-th,cy-len/2,r.left,cy+len/2],b:[cx-len/2,r.bottom,cx+len/2,r.bottom+th],t:[cx-len/2,r.top-th,cx+len/2,r.top]};
+  const others=[...S.live.values()].filter(o=>o!==b&&o.el).map(o=>o.el.getBoundingClientRect());
+  const hits=([x0,y0,x1,y1])=>others.filter(q=>{const R=q.width/2,qx=q.left+R,qy=q.top+R,dx=qx-Math.max(x0,Math.min(qx,x1)),dy=qy-Math.max(y0,Math.min(qy,y1));return dx*dx+dy*dy<R*R}).length;
+  let best="r",score=1e9;
+  for(const k of ["r","l","b","t"]){const q=sides[k],out=q[0]<br.left||q[2]>br.right||q[1]<br.top||q[3]>br.bottom,v=hits(q)+(out?100:0);if(v<score){score=v;best=k}if(!v)break}
+  for(const k of ["l","t","b"])el.classList.toggle("side-"+k,best===k)}
+function toggleGold(b){
+  b.gold=!b.gold;b.life=1;b.el.classList.toggle("gold",b.gold);if(!b.gold)b.born=performance.now(); // unlocked: free to drift back
+  start();stats();
+}
+
+function stats(){
+  const g=[...S.live.values()].filter(b=>b.gold).length;
+  $("sLive").textContent=openCount();if(fits(3))board.classList.remove("full");$("sGold").textContent=g;$("sSeed").textContent=$("compost").children.length;
+  $("slidesBtn").disabled=g<1;
+  const sb=$("simBtn");sb.disabled=g<1||S.busy;
+}
+
+function start(){if(!S.started){S.started=true;if(S.example)$("note").innerHTML="<b>Evaporation is on.</b> Ideas you leave alone fade and drift into the compost below. Tap one there to bring it back."}}
+
+let toastT;
+function undoable(b){toast("Deleted");const u=document.createElement("button");u.textContent="Undo";
+  u.onclick=()=>{$("toast").hidden=true;if(S.live.has(b.id))return;const p=liveParent(b);const n=make(b.text,b.angle,p?.id??S.rootId,{id:b.id});n.x=b.x;n.y=b.y;stats()};$("toast").append(u)}
+function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4200)}
+const ERR={not_granted:"Claude access wasn't allowed for this page, so new bubbles can't be generated.",sampling_disabled:"Claude isn't available on this account.",rate_limited:"Too many requests right now. Wait a moment, then tap again.",session_expired:"Sign in to Claude again to keep generating.",invalid_json:"The ideas came back garbled. Tap the bubble again.",refused:"The AI declined that one. Try a different bubble.",not_signed_in:"Sign in with your email to use the AI. It saves your boards too.",daily_limit:"You've used today's AI allowance. It resets at midnight UTC.",unavailable:"The AI is offline for a moment. Tap again shortly."};
+// every AI call writes in the chosen language and fits the chosen region
+const LN=new Intl.DisplayNames(["en"],{type:"language"}),RN=new Intl.DisplayNames(["en"],{type:"region"});
+const locNote=()=>`Write everything you produce in ${LN.of(CFG.lang)}. The person is in ${RN.of(CFG.region)}: fit the local market, currency, prices, laws, culture and the apps and platforms people there actually use. Keep JSON keys, angle names and any section labels you are told to use exactly as written.\n\n`;
+const withLoc=p=>typeof p==="string"?locNote()+p:p.map((m,i)=>i===0&&m.role==="user"?{...m,content:locNote()+m.content}:m);
+// visible progress on every AI wait: an estimated percent that eases toward 90% and jumps to 100% when the reply lands
+function waitUI(host,label,b){const el=document.createElement("div");el.className="pct";el.setAttribute("role","progressbar");el.setAttribute("aria-valuemin","0");el.setAttribute("aria-valuemax","100");el.setAttribute("aria-label",label);
+  host?.append(el);let p=0;const t0=performance.now();
+  const paint=()=>{const n=Math.round(p*100);el.textContent=`${label} ${n}%`;el.setAttribute("aria-valuenow",n);if(b)b.prog=p};
+  const iv=setInterval(()=>{p+=(.9-p)*.05;if(performance.now()-t0>40000)label="Still thinking…";paint()},120);paint();
+  return {done(){clearInterval(iv);p=1;paint();setTimeout(()=>{el.remove();if(b)b.prog=null},380)},
+    fail(msg){clearInterval(iv);if(b)b.prog=null;el.textContent=msg||"Didn't work. Tap to try again.";el.classList.add("bad");setTimeout(()=>el.remove(),2800)}}}
+async function getSample(){if(S.sample===undefined){const raw=window.claude?await claude.use("sample").catch(()=>null):null;
+  S.sample=raw?Object.assign((p,o)=>raw(withLoc(p),o),{json:(p,o)=>raw.json(withLoc(p),o),limits:(...a)=>raw.limits?.(...a)}):sb?cloudAI():null}
+  return S.sample===cloud&&!user?null:S.sample}
+// outside Claude the AI runs on our own Supabase function; it needs a signed-in person
+let cloud=null;
+function cloudAI(){const call=async(p,o={},json)=>{const tok=(await sb.auth.getSession()).data.session?.access_token;if(!tok)throw{code:"not_signed_in"};
+    let r,text="";try{r=await fetch(SB_URL+"/functions/v1/ai",{method:"POST",signal:o.signal,headers:{Authorization:"Bearer "+tok,apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({prompt:withLoc(p),json:!!json,tier:o.modelTier||"default"})});
+      if(!r.ok)throw{code:(await r.json().catch(()=>({}))).code||"unavailable"};
+      const rd=r.body.getReader(),dec=new TextDecoder();for(;;){const {done,value}=await rd.read();if(done)break;const d=dec.decode(value,{stream:true});text+=d;o.onText?.({text,delta:d})}}
+    catch(e){if(e?.name==="AbortError")throw{code:"cancelled",text};throw e?.code?{...e,text}:{code:"unavailable",text}}
+    if(!text.trim())throw{code:"refused"};return text};
+  const f=async(p,o)=>({text:await call(p,o),truncated:false});
+  f.json=async(p,o)=>{const t=await call(p,o,true),m=t.match(/[\[{][\s\S]*[\]}]/);try{return JSON.parse(m?m[0]:t)}catch{throw{code:"invalid_json"}}};
+  f.limits=()=>({});return cloud=f}
+function noAI(){if(sb&&!window.claude){showSignin()}else toast("AI isn't available in this view. Open the page in Claude.")}
+
+// shrink a circle's label until it sits fully inside the circle
+function fit(b,r){
+  const sp=b.el.querySelector(".txt span");if(!sp)return;b.fitR=r;
+  if(b.ringEl){const rr=r-2,N=Math.max(12,Math.round(2*Math.PI*rr/7));b.el.querySelector(".ring").setAttribute("viewBox",`0 0 ${2*r} ${2*r}`);
+    for(const [k,v] of [["cx",r],["cy",r],["r",rr],["transform",`rotate(-90 ${r} ${r})`]])b.ringEl.setAttribute(k,v);b.ringN=N;b.ringG=2*Math.PI*rr/N;b.ringK=-1}
+  const box=2*r*.7;sp.style.width=box+"px";let fs=Math.min(26,17*scale()+1);
+  do sp.style.fontSize=fs+"px"; while((sp.scrollWidth>sp.clientWidth+1||sp.offsetHeight>box+1)&&(fs-=.5)>=9);
+}
+// drag a circle; drop it on the trash can to delete it
+const bin=()=>$("trash");
+function overBin(x,y){const r=bin().getBoundingClientRect();return x>r.left-12&&x<r.right+12&&y>r.top-12&&y<r.bottom+12}
+function dragify(b,handle){
+  let sx,sy,on=false;
+  handle.addEventListener("pointerdown",e=>{if(e.button)return;sx=e.clientX;sy=e.clientY;on=false;handle.setPointerCapture(e.pointerId)});
+  handle.addEventListener("pointermove",e=>{if(sx==null)return;
+    if(!on&&Math.hypot(e.clientX-sx,e.clientY-sy)>7){on=true;b.drag=true;document.body.classList.add("dragging");b.el.classList.add("lifted")}
+    if(!on)return;const r=board.getBoundingClientRect();b.x=e.clientX-r.left-r.width/2;b.y=e.clientY-r.top-r.height/2;b.vx=b.vy=0;
+    const hb=overBin(e.clientX,e.clientY);bin().classList.toggle("hot",hb);b.el.classList.toggle("over",hb);
+    const t=b.mt=hb?null:target(b);for(const o of S.live.values())o.el?.classList.toggle("mergeto",o===t)});
+  const end=e=>{if(sx==null)return;sx=null;if(!on)return;b.drag=false;b.dragged=true;setTimeout(()=>b.dragged=false,300);
+    document.body.classList.remove("dragging");b.el?.classList.remove("lifted");bin().classList.remove("hot");
+    const t=b.mt&&S.live.has(b.mt.id)?b.mt:null;b.mt=null;for(const o of S.live.values())o.el?.classList.remove("mergeto"); // use the circle that was highlighted
+    if(overBin(e.clientX,e.clientY))trash(b,.6);else if(t)askDrop(b,t,e.clientX,e.clientY);else if(b.host!=null){const h=S.live.get(b.host);if(h&&Math.hypot(b.x-h.x,b.y-h.y)>radius(h)+radius(b)*4)detach(b)}};
+  handle.addEventListener("pointerup",end);handle.addEventListener("pointercancel",end);
+}
+function target(b){let best=null,bd=1e9;for(const o of S.live.values()){if(o===b||o.root||o.pendingMerge||o.host===b.id||o.id===b.host)continue;const d=Math.hypot(o.x-b.x,o.y-b.y);if(d<radius(o)+radius(b)*.8&&d<bd){bd=d;best=o}}return best} // nearest overlapping circle
+// drop one circle on another: a small choice, Attach (it orbits the other as a satellite) or Merge (the two become one)
+function askDrop(a,c,x,y){const d=$("dropAsk"),r=board.parentElement.getBoundingClientRect();S.drop={a,c};const hold=performance.now()+6e4;a.pin=c.pin=hold;
+  d.hidden=false;const w=d.offsetWidth/2,h=d.offsetHeight; // keep the choice on screen near the drop point
+  d.style.left=Math.max(w+8,Math.min(r.width-w-8,x-r.left))+"px";d.style.top=Math.max(h+22,y-r.top)+"px";d.querySelector("button").focus()}
+function closeDrop(){const d=S.drop;if(!d)return;S.drop=null;$("dropAsk").hidden=true;d.a.pin=d.c.pin=0}
+$("dropAsk").onclick=e=>{const k=e.target.closest("button")?.dataset.a,d=S.drop;if(!k||!d)return;closeDrop();if(d.a.dead||d.c.dead)return;k==="attach"?attach(d.a,d.c):merge(d.a,d.c)};
+function attach(a,c){const h=c.host!=null?S.live.get(c.host):c;if(!h||h===a)return; // one level: dropping on a satellite attaches to its host
+  for(const k of S.live.values())if(k.host===a.id)k.host=h.id; // a's own satellites move over with it
+  a.host=h.id;a.life=1;a.gold=false;a.el.classList.remove("gold");a.el.classList.add("kid");h.life=1;start();stats()}
+function detach(b){b.host=null;b.born=performance.now();b.life=1;b.el?.classList.remove("kid");toast("Detached")}
+function vanish(o){if(S.menu===o)closeMenu();o.dead=true;S.live.delete(o.id);const el=o.el;o.el=null;
+  if(reduced||!el)el?.remove();else{el.style.pointerEvents="none";el.animate([{opacity:1,scale:1},{opacity:0,scale:.6}],{duration:450,easing:"ease-in"}).finished.then(()=>el.remove(),()=>el.remove())}}
+// merge: the AI rewrites the two as one idea; it keeps the bigger one's colour and spot, takes both sets of satellites, and Undo splits them back
+async function merge(a,c){
+  if(c.waiting||a.waiting)return;const sample=await getSample();if(!sample){noAI();return}
+  const big=cr(a)>cr(c)?a:c,small=big===a?c:a;c.waiting=true;c.el?.classList.add("loading");const w=waitUI(c.el,"Merging…",c);let res;
+  try{res=await sample.json(`You power a visual brainstorming app. The person's starting sentence: "${pathOf(c)[0]}"
+Fuse these two ideas into ONE new idea that keeps the heart of both. Idea A: "${big.text}". Idea B: "${small.text}".
+Give a SHORT label of 2 to 4 words, no punctuation, and its "type": "idea", "question", "task" or "risk".
+Reply with only JSON like {"text":"...","type":"idea"}`,{modelTier:"quick"})}catch(e){res=null}
+  c.waiting=false;c.el?.classList.remove("loading");
+  const text=typeof res?.text==="string"&&res.text.trim()?res.text.trim().split(/\s+/).slice(0,5).join(" "):"";
+  if(!text||a.dead||c.dead){w.fail();toast("Couldn't merge those two. Try again.");return}w.done();
+  const pair=new Set([a.id,c.id]);let p=liveParent(big);if(p&&pair.has(p.id))p=liveParent(p);
+  const was={a:{...a},c:{...c},kids:[],sons:[]};
+  const n=make(text,big.angle,p?.id??S.rootId,{type:TYPES.includes(res.type)?res.type:big.type,host:big.host!=null&&!pair.has(big.host)?big.host:null});
+  n.x=big.x;n.y=big.y;n.born=performance.now();if(a.gold||c.gold){n.gold=true;n.el.classList.add("gold")}
+  for(const k of S.live.values()){if(pair.has(k.host)){was.kids.push([k.id,k.host]);k.host=n.id}if(pair.has(k.parent)&&k!==n){was.sons.push([k.id,k.parent]);k.parent=n.id}}
+  if(!reduced)n.el.animate([{scale:.4,opacity:0},{scale:1,opacity:1}],{duration:500,easing:"cubic-bezier(.2,.8,.3,1)"});
+  vanish(a);vanish(c);stats();
+  toast("Merged");const u=document.createElement("button");u.textContent="Undo";$("toast").append(u);
+  u.onclick=()=>{$("toast").hidden=true;if(!S.live.has(n.id))return;vanish(n);
+    for(const o of [was.a,was.c]){const b=make(o.text,o.angle,o.parent,{id:o.id,type:o.type,host:o.host,parent2:o.parent2});Object.assign(b,{x:o.x,y:o.y,born:0});if(o.gold){b.gold=true;b.el.classList.add("gold")}}
+    for(const [id,h] of was.kids){const k=S.live.get(id);if(k)k.host=h}for(const [id,q] of was.sons){const k=S.live.get(id);if(k)k.parent=q}stats()};
+}
+// split: the AI breaks one idea into three smaller parts that orbit it
+async function split(b){
+  if(b.waiting||b.root)return;const sample=await getSample();if(!sample){noAI();return}
+  b.waiting=true;b.el?.classList.add("loading");const w=waitUI(b.el,"Splitting…",b);let res;
+  try{res=await sample.json(`You power a visual brainstorming app. The person's starting sentence: "${pathOf(b)[0]}"
+Break this idea into 3 smaller, concrete parts that together make it up: "${b.text}".
+Each part is a SHORT label of 2 to 4 words, no punctuation, with a "type": "idea", "question", "task" or "risk".
+Reply with only JSON like {"parts":[{"text":"...","type":"task"}]}`,{modelTier:"quick"})}catch(e){res=null}
+  b.waiting=false;b.el?.classList.remove("loading");
+  const parts=(Array.isArray(res?.parts)?res.parts:[]).filter(x=>typeof x?.text==="string"&&x.text.trim()).slice(0,3);
+  if(!parts.length||b.dead){w.fail();toast("Couldn't split that one. Try again.");return}w.done();
+  for(const x of parts){const k=make(x.text.trim().split(/\s+/).slice(0,5).join(" "),b.angle,b.id,{type:x.type,host:b.id});k.x=b.x;k.y=b.y}
+  b.life=1;start();stats();relate(true)}
+// magnet: one quick AI call names related pairs (they drift together) and at most one overlapping pair to suggest merging
+async function relate(force){
+  const t=performance.now();if(S.relBusy||(!force&&t-(S.relAt||0)<25000))return;
+  const list=[...S.live.values()].filter(b=>!b.root&&b.host==null).slice(-40);if(list.length<5)return;
+  const sample=await getSample();if(!sample)return;S.relBusy=true;S.relAt=t;let res;
+  try{res=await sample.json(`You power a visual brainstorming app. These ideas are on the board:
+Board: ${JSON.stringify(list.map(b=>({id:String(b.id),idea:b.text})))}
+Give "related": up to 6 pairs of ids whose ideas are closely related, and "overlap": at most 1 pair so similar they should become one idea (or an empty list).
+Reply with only JSON like {"related":[["1","2"]],"overlap":[["3","4"]]}`,{modelTier:"quick"})}catch(e){res=null}finally{S.relBusy=false}
+  const ok=q=>Array.isArray(q)&&q.length===2&&q.every(id=>S.live.has(+id))&&q[0]!==q[1];
+  S.rel=(Array.isArray(res?.related)?res.related:[]).filter(ok).map(q=>q.map(Number));S.relOf=new Set(S.rel.flat());
+  const ov=(Array.isArray(res?.overlap)?res.overlap:[]).find(ok);if(!ov)return;
+  const [a,c]=ov.map(id=>S.live.get(+id));toast(`“${a.text}” and “${c.text}” overlap.`);const u=document.createElement("button");u.textContent="Merge";
+  u.onclick=()=>{$("toast").hidden=true;if(S.live.has(a.id)&&S.live.has(c.id))merge(a,c)};$("toast").append(u);clearTimeout(toastT);toastT=setTimeout(()=>$("toast").hidden=true,9000)}
+// a full board stays readable: past 25 main circles (14 on phone) the oldest childless ideas tuck into their parent as satellites; drag one out to free it
+function tidy(){if(board.clientWidth<600)return; // phone already stops at "board is full"; orbits need room it lacks
+  const cap=25,L=[...S.live.values()].filter(b=>!b.root&&b.host==null);let n=L.length-cap,done=0;
+  for(const b of L.sort((x,y)=>x.id-y.id)){if(n<=0)break;const p=liveParent(b);
+    if(b.gold||b.angle==="mine"||b.waiting||b.drag||!p||p.root||p.host!=null||[...S.live.values()].some(k=>k.parent===b.id||k.host===b.id))continue;
+    b.host=p.id;b.el?.classList.add("kid");n--;done++}
+  if(done)toast(`Tucked ${done} older idea${done>1?"s":""} into ${done>1?"their":"its"} parent to make room. Drag one out to free it.`)}
+function magnet(b){let fx=0,fy=0;if(!S.relOf?.has(b.id)||b.gold||b.host!=null)return [0,0];
+  for(const [i,j] of S.rel){const o=S.live.get(i===b.id?j:j===b.id?i:-1);if(!o||o.gold||o.host!=null)continue;
+    const dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy)||1,want=cr(b)+cr(o)+gap();if(d>want){fx+=dx/d*(d-want)*4;fy+=dy/d*(d-want)*4}}
+  return [fx,fy]}
+function trash(b,s0=1){
+  b.dead=true;S.live.delete(b.id);const el=b.el;b.el=null;el.style.pointerEvents="none";
+  const t=bin();stats();
+  if(reduced){el.remove();undoable(b);return}
+  // crumple, arc up and over, drop into the bin; then the lid slams and the bin jolts
+  const br=board.getBoundingClientRect(),tr=t.getBoundingClientRect(),r=radius(b);
+  const tx=tr.left+tr.width/2-br.left-br.width/2,ty=tr.top+tr.height/2-br.top-br.height/2;
+  const apexX=(b.x+tx)/2,apexY=Math.min(b.y,ty)-Math.max(60,Math.abs(tx-b.x)*.35);
+  b.el?.classList.remove("over","lifted");const T=(x,y,s,rot)=>`translate(${x-r}px,${y-r}px) scale(${s}) rotate(${rot}deg)`;
+  t.classList.add("open");
+  el.animate([
+    {transform:T(b.x,b.y,s0,0),borderRadius:"50%",opacity:1},
+    {transform:T(b.x,b.y-6,s0*.82,-12),borderRadius:"38% 62% 45% 55% / 55% 40% 60% 45%",opacity:1,offset:.22},
+    {transform:T(apexX,apexY,.5,160),borderRadius:"55% 45% 62% 38% / 40% 58% 42% 60%",opacity:1,offset:.6},
+    {transform:T(tx,ty-14,.18,320),opacity:1,offset:.9},
+    {transform:T(tx,ty,.05,360),opacity:0}
+  ],{duration:620,easing:"cubic-bezier(.45,0,.55,1)",fill:"forwards"}).finished.then(()=>{
+    el.remove();t.classList.remove("open","ate");void t.offsetWidth;t.classList.add("ate");
+    for(let i=0;i<6;i++){const d=document.createElement("div");d.className="drop";Object.assign(d.style,{width:"4px",height:"4px",transform:`translate(${tx-2}px,${ty-22}px)`});board.append(d);
+      const a=-Math.PI/2+(i-2.5)*.35;d.animate([{translate:"0 0",opacity:.8},{translate:`${Math.cos(a)*28}px ${Math.sin(a)*22}px`,opacity:0}],{duration:420,easing:"ease-out"}).finished.then(()=>d.remove(),()=>d.remove())}
+    undoable(b);
+  },()=>el.remove());
+}
+function mobility(b,t){return b.gold?1:(t-(b.born||0)<3500?1:.08)} // circles younger than 3.5s move freely
+function branch(b){let c=b;while(c&&S.all.get(c.parent)&&!S.all.get(c.parent).root)c=S.all.get(c.parent);return c?.id}
+function pathOf(b){const out=[];let p=b;while(p){out.unshift(p.text);p=S.all.get(p.parent)}return out}
+
+// One quick call fills the next level for several bubbles at once, so taps feel instant.
+async function fetchKids(list){
+  const sample=await getSample();
+  if(!sample)throw{code:"no_ai"};
+  const gold=[...S.live.values()].filter(g=>g.gold).map(g=>g.text);
+  // rule: circles under the sentence grow from the sentence; every later idea crosses the tapped circle with a second circle on the board
+  for(const b of list)if(!b.root&&b.partner==null){const used=new Set([...S.all.values()].map(c=>c.partnerOf).filter(Boolean)),br=branch(b);
+    let pool=[...S.live.values()].filter(o=>!o.root&&o!==b&&!used.has(o.id)&&branch(o)!==br);if(!pool.length)pool=[...S.live.values()].filter(o=>!o.root&&o!==b&&o.id!==b.parent&&o.parent!==b.id);
+    const locked=pool.filter(o=>o.gold);const pick=(locked.length&&Math.random()<.5?locked:pool);b.partner=pick.length?pick[Math.floor(Math.random()*pick.length)].id:0;if(b.partner)b.partnerOf=b.partner}
+  const all=[...S.all.values()].filter(c=>!c.root&&!c.pendingMerge).map(c=>c.text).slice(-80); // shortcut: last 80 labels only, raise if long sessions repeat
+  const items=list.map(b=>{const pt=b.partner?S.all.get(b.partner):null;return {id:String(b.id),idea:b.text,...(pt?{crossWith:pt.text}:{}),avoid:all}});
+  const prompt=`You power a visual brainstorming app. The person's starting sentence: "${pathOf(list[0])[0]}"
+${gold.length?`Ideas they locked (stay compatible): ${JSON.stringify(gold)}\n`:""}For EACH item below, give exactly 3 new ideas, one per angle (practical = most buildable; wild = ambitious twist; contrarian = flips an assumption).
+- If the item is the starting sentence itself, the ideas are direct takes on that sentence.
+- If the item has "crossWith", each new idea must be a genuine CROSS of "idea" and "crossWith": something that only exists because the two met. Stay loosely connected to the starting sentence.
+- Otherwise build directly on "idea".
+Every idea is a SHORT label of 2 to 4 words. Concrete, no punctuation. Give each a "type": "idea" (a possibility), "question" (an open question to answer), "task" (a concrete action to do) or "risk" (something that could go wrong). "avoid" lists ideas already on the board: never repeat them or reuse their key words, so the board stays varied.
+Ideas: ${JSON.stringify(items)}
+Reply with only a JSON object mapping each id to its 3 ideas, like {"${items[0].id}":[{"angle":"practical","text":"Hourly desk pods","type":"idea"},{"angle":"wild","text":"...","type":"..."},{"angle":"contrarian","text":"...","type":"..."}]}`;
+  const res=await sample.json(prompt,{modelTier:"quick"});
+  for(const b of list){
+    const arr=Array.isArray(res?.[b.id])?res[b.id]:[];
+    b.next=arr.filter(x=>x&&typeof x.text==="string"&&x.text.trim()).slice(0,3)
+      .map((x,i)=>({text:x.text.trim().split(/\s+/).slice(0,5).join(" "),angle:ANGLES.includes(x.angle)?x.angle:ANGLES[i%3],type:x.type}));
+    if(!b.next.length)b.next=null;
+  }
+}
+function prefetch(list){
+  const need=list.filter(b=>!b.next&&!b.pending);
+  if(!need.length)return;
+  const p=fetchKids(need);
+  for(const b of need)b.pending=p;
+  p.then(()=>{},()=>{}).finally(()=>{for(const b of need)if(b.pending===p)b.pending=null});
+}
+
+async function expand(b,label){
+  if(b.waiting)return;
+  if(!fits(3)){board.classList.add("full");toast(FULL);return}
+  start();b.life=1;b.cd=null;if(b.cdEl)b.cdEl.hidden=true;
+  if(!b.next){
+    b.waiting=true;b.el?.classList.add("loading");if(b.root)$("sentence").classList.add("loading");
+    const w=waitUI(b.root?$("sentence"):b.el,label||(b.root?"Brainstorming…":"Growing…"),b.root?null:b);
+    try{prefetch([b]);await b.pending;b.next?w.done():w.fail()}
+    catch(e){w.fail(e?.code==="no_ai"?"Sign in first":undefined);e?.code==="no_ai"?noAI():toast(ERR[e?.code]||"Couldn't reach the AI. Tap again.")}
+    finally{b.waiting=false;b.el?.classList.remove("loading");$("sentence").classList.remove("loading")}
+    if(!b.next)return;
+  }
+  const items=b.next,p2=b.partner&&S.live.has(b.partner)?b.partner:null;b.next=null;b.partner=null;
+  if(b.dead){const p=liveParent(b);make(b.text,b.angle,p?.id??S.rootId,{id:b.id})}
+  const gp=b.root?null:liveParent(b); // fan new circles out on the far side of the tapped one
+  const base=gp?Math.atan2(b.y-gp.y,b.x-gp.x):0;
+  const kids=items.map((it,i)=>make(it.text,it.angle,b.id,{parent2:p2,a:gp?base+(i-1)*.8:Math.PI/2+(i-1)*1.1,type:it.type}));
+  // the tapped circle holds still while its children grow out of it and drift into place
+  b.pin=performance.now()+1800;
+  if(!b.root&&!reduced)for(const k of kids){const ang=Math.atan2(k.y-b.y,k.x-b.x);k.x=b.x+Math.cos(ang)*radius(b)*.5;k.y=b.y+Math.sin(ang)*radius(b)*.5;
+    k.el.animate([{scale:.2,opacity:0},{scale:1,opacity:1}],{duration:500,easing:"cubic-bezier(.2,.8,.3,1)"})}
+  // drain pulse: choosing a direction speeds up evaporation elsewhere
+  for(const o of S.live.values()){if(o.root||o.gold||o===b||isAnc(o,b)||isAnc(b,o)||nearGold(o))continue;o.life=Math.max(.02,o.life-.12)}
+  let a=S.all.get(b.parent);while(a){if(!a.dead)a.life=Math.max(a.life,.9);a=S.all.get(a.parent)}
+  prefetch(kids); // get the next level ready before the next tap
+  tidy();stats();relate();
+}
+
+function reset(text,id){
+  for(const b of S.live.values())b.el?.remove();
+  S.all.clear();S.live.clear();$("compost").innerHTML="";S.example=false;S.started=false;
+  $("note").innerHTML=(matchMedia("(hover:none)").matches?"Tap a circle for open, grow, lock and trash, or double tap to open it.":"Hover a circle for open, grow, lock and trash, or double click to open it.")+" Drag one onto another to attach or merge.";
+  const sen=$("sentence");sen.textContent=/[.!?]$/.test(text)?text:text+".";sen.hidden=false;$("note").classList.add("hint");
+  const r=make(text,null,null,{root:true,id});return r;
+}
+
+$("seedForm").onsubmit=e=>{e.preventDefault();const v=$("seed").value.trim();if(!v)return;$("sheet").hidden=true;closeMenu();S.plan="";boardId=newId();expand(reset(v))};
+
+// physics + decay
+let last=performance.now();
+function frame(t){
+  const dt=Math.min(.05,(t-last)/1000);last=t;
+  const sen=$("sentence"),top=sen.hidden?0:sen.offsetTop+sen.offsetHeight; // circles stay below the written sentence
+  let gt=0;for(const g of S.live.values())if(g.gold)gt=Math.max(gt,2*radius(g)+14); // band along the top kept for locked ideas
+  const W=board.clientWidth/2,H=board.clientHeight/2,bs=[...S.live.values()],gold=hasGold();
+  const orbit=new Map();for(const b of bs)b.nk=0;for(const b of bs){if(b.host==null)continue;const h=S.live.get(b.host);
+    if(!h||h.host!=null){b.host=null;b.born=t;b.el?.classList.remove("kid");continue} // host gone: it floats free
+    h.nk++;(orbit.get(h)||orbit.set(h,[]).get(h)).push(b)}
+  if(S.started&&$("sheet").hidden)for(const b of bs){ // decay pauses while the simulation sheet is open
+    if(b.root||b.gold||b.host!=null||S.hover===b.id||b.el?.classList.contains("loading"))continue;
+    const f=gold?(nearGold(b)?.35:1.45):1;
+    if(!CFG.fade)continue;
+    b.life-=DECAY_OF()*f*dt*(document.hidden?0:1);
+    // fully faded: it drifts quietly into the compost, one circle at a time, never all at once
+    if(b.life<=0){b.life=0;if(t-(S.lastDrift||0)>1400){S.lastDrift=t;pop(b)}}
+  }
+  const live=[...S.live.values()];
+  if(S.menu&&!S.live.has(S.menu.id))closeMenu();if(S.menu){S.menu.pin=t+400;S.menu.life=1} // the circle holds still while its menu is open
+  const cen={x:0,y:0,cy:(top+gt)/2};{let n=0;const set=live.filter(b=>!b.root&&!b.gold&&b.host==null&&mobility(b,t)<1),use=set.length?set:live.filter(b=>!b.root&&!b.gold&&b.host==null);for(const b of use){cen.x+=b.x;cen.y+=b.y;n++}if(n){cen.x/=n;cen.y/=n}else cen.y=cen.cy}
+  for(const b of live){
+    if(b.root){b.x=0;b.y=-H+top-radius(b)+8;continue}
+    if(b.host!=null)continue; // satellites are placed on their orbit below
+    if(b.drag||b.pin>t||mobility(b,t)<1){b.vx=b.vy=0; // settled circles stay put; only an overlap or the magnet can move them
+      if(!b.drag&&!(b.pin>t)&&S.relOf?.has(b.id)){const [mx,my]=magnet(b),r=cr(b),k=Math.min(.012,7/(Math.hypot(mx,my)||1));b.vx=mx*k;b.vy=my*k;b.x+=b.vx;b.y+=b.vy;b.x=Math.max(-W+r+4,Math.min(W-r-4,b.x));b.y=Math.max(-H+r+top+gt+10,Math.min(H-r-76,b.y))}
+      continue}
+    const r=cr(b),p=liveParent(b);let fx=0,fy=0;
+    if(b.gold){fy=-3500;b.vx*=.8}else{ // locked circles rise into the top row; everything else spreads below them
+    // spread-to-fill layout: every pair repels by L²/d, each circle is pulled to its parent by d²/L, so the map spreads over the whole board
+    const L=Math.sqrt(4*W*H/Math.max(1,live.length));
+    if(p&&!p.gold){const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy)||1,f=d*d/L;fx-=dx/d*f*.6;fy-=dy/d*f*.6}
+    const heavy=mobility(b,t)<1;for(const o of live){if(o===b||o.gold||o.drag||o.host!=null||(heavy&&mobility(o,t)===1))continue; // settled circles ignore newcomers; newcomers must find room
+      const dx=b.x-o.x,dy=b.y-o.y,d=Math.max(20,Math.hypot(dx,dy));if(d>3*L)continue;const f=L*L/d;fx+=dx/d*f*.6;fy+=dy/d*f*.6} // only near neighbours push, so circles stop piling on the walls
+    fx-=(cen.x)*1.5;fy-=(cen.y-cen.cy)*1.5; // move the whole cluster so its centre sits in the middle of the free area
+    {const wl=W+b.x,wr=W-b.x,wt=b.y+H-top-gt,wb=H-b.y,k=L*L*.25; fx+=k/Math.max(10,wl)-k/Math.max(10,wr);fy+=k/Math.max(10,wt)-k/Math.max(10,wb)} // soft walls
+    if(b.life<.55){const d=Math.hypot(b.x,b.y)||1;fx+=b.x/d*(.55-b.life)*140;fy+=b.y/d*(.55-b.life)*140}
+    }
+    if(!reduced&&!b.gold){fx+=Math.sin(t/900+b.id)*6;fy+=Math.cos(t/1100+b.id*1.7)*6}
+    const mob=mobility(b,t);fx*=mob;fy*=mob;{const [mx,my]=magnet(b);fx+=mx;fy+=my} // settled circles are heavy: new ideas make room, old ones stay put
+    const fm=Math.hypot(fx,fy),cap=4000;if(fm>cap){fx*=cap/fm;fy*=cap/fm}
+    b.vx=(b.vx+fx*dt)*.9;b.vy=(b.vy+fy*dt)*.9;b.x+=b.vx*dt*8;b.y+=b.vy*dt*8;
+    b.x=Math.max(-W+r+4,Math.min(W-r-4,b.x));b.y=Math.max(-H+r+top+(b.gold?0:gt)+10,Math.min(H-r-76,b.y));
+  }
+  // hard collision pass: no two bubbles may overlap, the root stays put
+  const clamp=b=>{if(b.root||b.host!=null)return;const r=cr(b);b.x=Math.max(-W+r+4,Math.min(W-r-4,b.x));b.y=Math.max(-H+r+top+(b.gold?0:gt)+10,Math.min(H-r-76,b.y))};
+  for(let k=0;k<6;k++){for(let i=0;i<live.length;i++)for(let j=i+1;j<live.length;j++){
+    const a=live[i],c=live[j];if(a.drag||c.drag||a.host!=null||c.host!=null)continue;let dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy);const min=cr(a)+cr(c)+12;
+    if(d>=min)continue;if(d<.01){dx=Math.cos(i+j);dy=Math.sin(i+j);d=1}
+    const ux=dx/d,uy=dy/d,push=min-d;
+    const fa=a.root||a.drag||a.pin>t,fc=c.root||c.drag||c.pin>t; // pinned circles never get shoved
+    if(fa&&fc)continue;let wa=fa?0:mobility(a,t),wc=fc?0:mobility(c,t);if(wa===1&&wc<1)wc=0;else if(wc===1&&wa<1)wa=0;if(!wa&&!wc)continue;const sh=push/(wa+wc);
+    a.x-=ux*sh*wa;a.y-=uy*sh*wa;c.x+=ux*sh*wc;c.y+=uy*sh*wc}
+    live.forEach(clamp)}
+  // satellites circle their host slowly (still when motion is reduced)
+  for(const [h,ks] of orbit){h.orb=(h.orb||0)+(reduced?0:dt*.35);ks.sort((x,y)=>x.id-y.id);const R=radius(h)+kidR(h)+6;
+    ks.forEach((k,i)=>{if(k.drag)return;const a=h.orb+i*2*Math.PI/ks.length;k.x=h.x+Math.cos(a)*R;k.y=h.y+Math.sin(a)*R;k.vx=k.vy=0})}
+  // graphite connector lines from each circle to its parent
+  const ln=[];for(const b of live){if(b.root)continue;const p=b.host!=null?S.live.get(b.host):liveParent(b);if(!p)continue;
+    const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy)||1,ra=radius(p),rb=radius(b);if(d<=ra+rb)continue;
+    ln.push(`<line x1="${(p.x+dx/d*ra).toFixed(1)}" y1="${(p.y+dy/d*ra).toFixed(1)}" x2="${(b.x-dx/d*rb).toFixed(1)}" y2="${(b.y-dy/d*rb).toFixed(1)}" opacity="${b.gold?.35:(.25+.75*b.life).toFixed(2)}"${b.gold?' stroke-dasharray="3 5"':""}/>`)}
+  for(const b of live){const q=b.parent2&&S.live.get(b.parent2);if(!q||b.root||(S.hover!==b.id&&S.hover!==q.id))continue; // second parent: dashed line, only while hovering either circle, to keep the board clean
+    const dx=b.x-q.x,dy=b.y-q.y,d=Math.hypot(dx,dy)||1,ra=radius(q),rb=radius(b);if(d<=ra+rb)continue;
+    ln.push(`<line x1="${(q.x+dx/d*ra).toFixed(1)}" y1="${(q.y+dy/d*ra).toFixed(1)}" x2="${(b.x-dx/d*rb).toFixed(1)}" y2="${(b.y-dy/d*rb).toFixed(1)}" opacity=".45" stroke-dasharray="2 4"/>`)}
+  links.setAttribute("viewBox",`${-W} ${-H} ${2*W} ${2*H}`);links.innerHTML=ln.join("");
+  for(const b of live){const r=radius(b);b.el.style.width=b.el.style.height=2*r+"px";
+    b.el.style.transform=`translate(${b.x-r}px,${b.y-r}px)`;
+    if(Math.abs(r-(b.fitR||0))>1.5)fit(b,r);
+    if(b.ringN){const k=b.prog!=null?Math.max(1,Math.ceil(b.ringN*b.prog)):b.gold||!CFG.fade||!S.started?b.ringN:Math.ceil(b.ringN*b.life);if(k!==b.ringK){b.ringK=k;ring(b,k)}}
+  }
+  requestAnimationFrame(frame);
+}
+
+// simulate
+let simCtl;
+function renderSim(text,gold){
+  const out=$("simOut");out.innerHTML="";
+  const ing=document.createElement("div");ing.className="ingredients";
+  gold.forEach(g=>{const s=document.createElement("span");s.textContent=g;ing.append(s)});out.append(ing);
+  const card=document.createElement("div");card.className="plan";out.append(card);
+  let sec=null,ul=null;
+  const open=h=>{sec=document.createElement("section");const k=h.toLowerCase();sec.className=k.startsWith("concept")?"lead wide":/next|risk/.test(k)?"wide":"";
+    const e=document.createElement("h3");e.textContent=h;sec.append(e);card.append(sec)};
+  for(const raw of text.split("\n")){const line=raw.trim();if(!line){ul=null;continue}
+    if(line.startsWith("#")){ul=null;open(line.replace(/^#+\s*/,""));continue}
+    if(!sec)open("Plan");
+    if(/^[-*•]\s/.test(line)||/^\d+[.)]\s/.test(line)){if(!ul){ul=document.createElement("ul");sec.append(ul)}const li=document.createElement("li");li.textContent=line.replace(/^([-*•]|\d+[.)])\s*/,"");ul.append(li)}
+    else{ul=null;const p=document.createElement("p");p.textContent=line;sec.append(p)}}
+}
+$("simBtn").onclick=async()=>{
+  const sample=await getSample();if(!sample){noAI();return}
+  const root=S.all.get(S.rootId),gold=[...S.live.values()].filter(b=>b.gold).map(b=>b.text);
+  $("sheet").hidden=false;$("sheet").dataset.mode="plan";$("sheetTitle").textContent="Plan card";$("simOut").innerHTML="<p style='color:var(--soft)'>combining your locked ideas…</p>";
+  simCtl?.abort();const my=simCtl=new AbortController();$("stopBtn").hidden=false;S.busy=true;stats();
+  const prompt=`Turn a brainstorm into one concrete, buildable concept.
+Starting sentence: "${root.text}"
+Ideas the person locked (use ALL of them, combine them into one coherent thing): ${JSON.stringify(gold)}
+Write in plain, direct language. Use exactly these headings, each on its own line starting with "# ":
+# Concept
+(a short name on its own line, then a one-sentence pitch on the next line)
+# Goal
+(one measurable goal for the first 90 days)
+# Who it's for
+(one sentence)
+# Budget
+(3 or 4 bullets starting with "- ", each a cost line in the local currency, then a last bullet "- Total: ...")
+# KPIs
+(3 bullets starting with "- ", each a number to track with a 90-day target)
+# Next steps
+(5 bullets starting with "- ", in order, each doable within two weeks)
+# Biggest risk
+(one or two sentences, plus how to test it cheaply)
+No markdown other than "# " headings and "- " bullets. Keep the whole thing under 300 words so it fits on one page.`;
+  const w=waitUI($("sheetTitle"),"Writing…");
+  try{await sample(prompt,{signal:simCtl.signal,cache:false,onText:({text})=>{S.plan=text;renderSim(text,gold)}});w.done();askPrompt()}
+  catch(e){if(e?.text){S.plan=e.text;renderSim(e.text,gold)}w.fail(e?.code==="cancelled"?"Stopped":"Didn't finish. Tap Simulate again.");if(e?.code!=="cancelled")toast(ERR[e?.code]||"The simulation was interrupted. Tap Simulate to try again.")}
+  finally{if(simCtl===my){$("stopBtn").hidden=true;S.busy=false;stats()}}
+};
+function askPrompt(){const d=document.createElement("div");d.className="fask";d.style.marginTop="16px";
+  const q=document.createElement("p");q.textContent="Generate a build prompt for this idea?";
+  const y=document.createElement("button");y.type="button";y.dataset.a="gen";y.textContent="Yes";y.onclick=()=>sitePrompt();
+  const n=document.createElement("button");n.type="button";n.textContent="No";n.onclick=()=>d.remove();
+  d.append(q,y,n);$("simOut").append(d)}
+// Build prompt: one ready-to-paste brief, written from the final plan card and the locked ideas
+async function sitePrompt(){
+  const sample=await getSample();if(!sample){noAI();return}
+  const root=S.all.get(S.rootId),gold=[...S.live.values()].filter(g=>g.gold).map(g=>g.text);
+  $("sheet").hidden=false;$("sheet").dataset.mode="site";$("sheetTitle").textContent="Build prompt";
+  const out=$("simOut");out.innerHTML="";
+  const idea=document.createElement("div");idea.className="ingredients";for(const t of gold){const sp=document.createElement("span");sp.textContent=t;idea.append(sp)}
+  const pre=document.createElement("pre");pre.className="siteout";pre.textContent="writing your prompt…";out.append(idea,pre);
+  simCtl?.abort();const my=simCtl=new AbortController();$("stopBtn").hidden=false;S.busy=true;stats();
+  const prompt=`Write a ready-to-paste prompt that a person will give to an AI builder or a developer to build this idea as an app or website.
+Brainstorm sentence: "${root?.text||""}"
+Ideas they locked: ${JSON.stringify(gold)}
+The final plan to build (follow it): """${S.plan}"""
+Write it as the person talking to the builder, in plain sentences. Do not name any product, tool or platform. Use these sections, each starting with its name and a colon on its own line:
+Goal:
+Audience:
+Pages: (a "- " bullet per page with what is on it)
+Features: (a "- " bullet each)
+Style: (look, colors, tone)
+Data: (what the site stores, and sign-in if needed)
+Keep it under 250 words. No markdown symbols other than "- " bullets. Reply with the prompt only.`;
+  const w=waitUI($("sheetTitle"),"Writing…");
+  try{await sample(prompt,{signal:my.signal,cache:false,onText:({text})=>pre.textContent=text});w.done()}
+  catch(e){if(e?.text)pre.textContent=e.text;w.fail(e?.code==="cancelled"?"Stopped":"Didn't finish. Tap Yes again.");if(e?.code!=="cancelled")toast(ERR[e?.code]||"The prompt was interrupted. Run Simulate idea again.")}
+  finally{if(simCtl===my){$("stopBtn").hidden=true;S.busy=false;stats()}}
+}
+$("stopBtn").onclick=()=>simCtl?.abort();
+$("closeBtn").onclick=()=>$("sheet").hidden=true;
+$("copyBtn").onclick=async()=>{const t=($("simOut").querySelector(".siteout")||$("simOut")).innerText;try{await navigator.clipboard.writeText(t);toast("Copied")}catch{const r=document.createRange();r.selectNodeContents($("simOut"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Selected. Press Cmd+C to copy.")}};
+
+stats();requestAnimationFrame(frame);
+$("seed").focus();
+// settings: only the fade switch lives here now, next to Your boards
+function saveCfg(){try{localStorage.setItem("bs-cfg",JSON.stringify(CFG))}catch{}}
+$("fadeOn").checked=CFG.fade;
+{const langs=["en","hi","es","fr","de","pt","it","nl","pl","ru","uk","tr","ar","ur","bn","ta","te","mr","gu","kn","ml","pa","zh","ja","ko","id","ms","th","vi","fil","sw","he","fa","el","sv"];
+  if(!langs.includes(CFG.lang))langs.unshift(CFG.lang);
+  const regs=[];for(let a=65;a<91;a++)for(let b=65;b<91;b++){const c=String.fromCharCode(a,b),n=RN.of(c);if(n&&n!==c&&!["EU","EZ","UN","QO","ZZ"].includes(c))regs.push([c,n])}
+  regs.sort((x,y)=>x[1].localeCompare(y[1]));
+  const fill=sel=>{const k=sel.dataset.loc,list=k==="lang"?langs.map(c=>{const own=new Intl.DisplayNames([c],{type:"language"}).of(c),en=LN.of(c);return [c,own&&own!==en?`${en} (${own})`:en]}):regs;
+    for(const [c,n] of list){const o=document.createElement("option");o.value=c;o.textContent=n;sel.append(o)}sel.value=CFG[k];
+    sel.onchange=()=>{CFG[k]=sel.value;CFG.locSet=true;saveCfg();for(const o of document.querySelectorAll(`select[data-loc="${k}"]`))o.value=sel.value}};
+  document.querySelectorAll("select[data-loc]").forEach(fill);
+  // first open: language and region come before anything else
+  if(!CFG.locSeen){$("welcome").hidden=false;$("wGo").focus()}
+  $("wGo").onclick=()=>{CFG.locSeen=true;saveCfg();$("welcome").hidden=true;if(!showSignin())$("seed").focus()}}
+$("fadeOn").onchange=e=>{CFG.fade=e.target.checked;if(!CFG.fade)for(const b of S.live.values())b.life=1;saveCfg()};
+const links=$("links");
+document.fonts?.ready.then(()=>{for(const b of S.live.values())b.fitR=0}); // re-fit labels once the real font has loaded
+$("sentence").onclick=()=>{const r=S.all.get(S.rootId);if(r)expand(r)};
+
+// ---------- + Bubble: the person's own idea, on the board like any other ----------
+const addBtn=$("addBtn"),addF=$("addForm");
+function togAdd(on){addF.hidden=!on;addBtn.setAttribute("aria-expanded",String(on));if(on)$("addText").focus()}
+addBtn.onclick=e=>{e.stopPropagation();togAdd(addF.hidden)};
+document.addEventListener("pointerdown",e=>{if(!addF.hidden&&!addF.contains(e.target)&&!addBtn.contains(e.target))togAdd(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!addF.hidden){togAdd(false);addBtn.focus()}});
+addF.onsubmit=e=>{e.preventDefault();const v=$("addText").value.trim();if(!v)return;
+  if(!S.rootId||!S.live.has(S.rootId)){toast("Write a sentence and press Start first.");return}
+  if(!fits(1)){board.classList.add("full");toast(FULL);return}
+  const b=make(v,"mine",S.rootId,{a:Math.PI/2+(Math.random()-.5)*1.6});start();prefetch([b]);$("addText").value="";togAdd(false);
+  if(!reduced)b.el.animate([{scale:.2,opacity:0},{scale:1,opacity:1}],{duration:500,easing:"cubic-bezier(.2,.8,.3,1)"})};
+
+// ---------- Tap menu ----------
+function openMenu(b){if(b.dead)return;closeMenu();S.menu=b;b.el.classList.add("menu");const tm=$("tapMenu");
+  tm.style.setProperty("--a-ln",getComputedStyle(b.el).getPropertyValue("--a-ln").trim()||"var(--ink)");
+  tm.querySelector('[data-a="lock"]').textContent=b.gold?"Unlock":"Lock";tm.querySelector(".types").hidden=tm.querySelector('[data-a="split"]').hidden=!!b.root;paintTypes(b);
+  const ks=[...S.live.values()].filter(k=>k.host===b.id).map(k=>k.text);$("focusKids").hidden=!ks.length;$("focusKids").textContent=ks.length?"Attached: "+ks.join(" · "):"";
+  tm.hidden=false;fitFocus(b.text);tm.querySelector(".fback").focus();start()}
+function paintTypes(b){const tm=$("tapMenu");for(const x of tm.querySelectorAll("[data-t]"))x.setAttribute("aria-pressed",x.dataset.t===b.type);
+  tm.style.setProperty("--a-ln",getComputedStyle(b.el).getPropertyValue("--a-ln").trim()||"var(--ink)")}
+// big type that shrinks to fit; a long idea gets a short headline with the full text under it, so nothing clips
+function fitFocus(text){const h=$("focusTxt"),f=$("focusFull"),w=text.trim().split(/\s+/),long=w.length>12;
+  h.textContent=long?w.slice(0,6).join(" ")+"\u2026":text;f.hidden=!long;f.textContent=long?text:"";
+  const r=S.all.get(S.rootId);$("focusFrom").textContent=r?"From: "+r.text:"";
+  const lim=innerHeight*(long?.28:.42);let px=Math.min(128,Math.max(40,innerWidth/8));h.style.fontSize=px+"px";
+  while(px>24&&(h.scrollHeight>lim||h.scrollWidth>h.clientWidth+2)){px-=4;h.style.fontSize=px+"px"}}
+function closeMenu(){const b=S.menu;S.menu?.el?.classList.remove("menu");S.menu=null;$("tapMenu").hidden=true;b?.el?.querySelector(".txt")?.focus?.()}
+$("tapMenu").onclick=e=>{const ty=e.target.closest("[data-t]")?.dataset.t;if(ty&&S.menu){setType(S.menu,ty);paintTypes(S.menu);return}
+  const a=e.target.closest("button")?.dataset.a,b=S.menu;if(!a)return;
+  closeMenu();if(!b||b.dead)return;
+  if(a==="back")return;if(a==="grow")expand(b);else if(a==="split")split(b);else if(a==="lock")toggleGold(b);else trash(b)};
+document.addEventListener("pointerdown",e=>{if(S.drop&&!e.target.closest("#dropAsk"))closeDrop();if(S.menu&&!e.target.closest("#tapMenu")&&!e.target.closest(".bub"))closeMenu();if(!e.target.closest(".bub,#tbar")){for(const o of document.querySelectorAll(".bub.show"))o.classList.remove("show");hideBar()}});
+function hideBar(){const h=$("tbar").firstChild;if(h)h._home.append(h)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrop();closeMenu()}});
+
+// ---------- Slides: one .pptx with the sentence, each locked idea and the plan card ----------
+async function slides(){
+  const root=S.all.get(S.rootId),gold=[...S.live.values()].filter(b=>b.gold);
+  if(!root||!gold.length){toast("Lock at least one idea to make slides.");return}
+  if(!window.PptxGenJS){toast("Slides couldn't load. Check your connection and try again.");return}
+  const p=new PptxGenJS();p.layout="LAYOUT_WIDE";const ink="1F2533",soft="6B7385",face="Georgia";
+  const small=(s,t)=>s.addText(t,{x:.7,y:.5,w:12,h:.5,fontSize:14,color:soft,fontFace:face});
+  let s=p.addSlide();small(s,"Bubblestorm");s.addText(root.text,{x:.7,y:2,w:12,h:2.2,fontSize:40,bold:true,color:ink,fontFace:face});
+  s.addText(`${gold.length} locked idea${gold.length>1?"s":""}`,{x:.7,y:4.6,w:12,h:.5,fontSize:18,color:soft,fontFace:face});
+  gold.forEach((g,i)=>{s=p.addSlide();small(s,`Idea ${i+1} of ${gold.length}`);
+    s.addText(g.text,{x:.7,y:2.3,w:12,h:1.8,fontSize:44,bold:true,color:ink,fontFace:face});
+    const via=pathOf(g).slice(1,-1);if(via.length)s.addText("Grew from: "+via.join(" → "),{x:.7,y:4.4,w:12,h:.7,fontSize:16,color:soft,fontFace:face})});
+  let sec=null;const secs=[];for(const raw of (S.plan||"").split("\n")){const l=raw.trim();if(!l)continue;if(l.startsWith("#")){sec={h:l.replace(/^#+\s*/,""),lines:[]};secs.push(sec)}else if(sec)sec.lines.push(l)}
+  for(const c of secs){s=p.addSlide();small(s,"Plan");s.addText(c.h,{x:.7,y:1.1,w:12,h:.9,fontSize:32,bold:true,color:ink,fontFace:face});
+    s.addText(c.lines.map(l=>({text:l.replace(/^[-*•]\s*/,""),options:{bullet:/^[-*•]\s/.test(l),breakLine:true}})),{x:.7,y:2.1,w:12,h:4.8,fontSize:20,color:ink,fontFace:face,valign:"top",paraSpaceAfter:8})}
+  await p.writeFile({fileName:("Bubblestorm - "+root.text).replace(/[\\/:*?"<>|.]/g,"").slice(0,60)+".pptx"});
+  toast("Slides downloaded.");
+}
+$("slidesBtn").onclick=slides;$("slides2").onclick=slides;
+
+// ---------- Boards: always saved on this device; also saved to the cloud once signed in ----------
+const SB_URL="https://vjhuzpharcpxajvagjpg.supabase.co",SB_KEY="sb_publishable_Ug6Zchr3bLItgBBlHNeddw_MRWZjPgs"; // publishable key: safe in the page, RLS limits each user to their own boards
+const sb=SB_URL&&window.supabase?supabase.createClient(SB_URL,SB_KEY):null;
+let user=null,boardId=null,savedKey="",savedAt=0;
+const newId=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+function localBoards(){try{return JSON.parse(localStorage.getItem("bs-boards")||"{}")}catch{return {}}}
+function snapshot(){const root=S.all.get(S.rootId);if(!root)return null;
+  return {v:1,seq:S.seq,plan:S.plan||"",
+    nodes:[...S.live.values()].filter(b=>!b.pendingMerge).map(b=>({id:b.id,text:b.text,angle:b.angle,parent:b.parent,parent2:b.parent2,gold:b.gold,root:b.root,type:b.type,host:b.host??null,life:+b.life.toFixed(2),x:Math.round(b.x),y:Math.round(b.y)})),
+    compost:[...S.all.values()].filter(b=>b.composted).map(b=>({id:b.id,text:b.text,angle:b.angle,parent:b.parent}))}}
+async function saveBoard(force){
+  const d=snapshot();if(!d||!boardId)return;
+  const key=JSON.stringify([d.plan,d.compost,d.nodes.map(n=>[n.id,n.text,n.gold])]);
+  if(!force&&key===savedKey&&Date.now()-savedAt<60000)return;
+  const title=S.all.get(S.rootId).text,updated=new Date().toISOString();
+  const all=localBoards();all[boardId]={title,updated,data:d};try{localStorage.setItem("bs-boards",JSON.stringify(all));localStorage.setItem("bs-last",boardId)}catch{}
+  if(sb&&user){const {error}=await sb.from("boards").upsert({id:boardId,user_id:user.id,title,data:d,updated_at:updated});if(error){console.warn(error);toast("Couldn't save to the cloud. It's still saved on this device.")}}
+  savedKey=key;savedAt=Date.now();
+}
+setInterval(()=>saveBoard(false),5000);addEventListener("pagehide",()=>saveBoard(true));
+function restore(id,d){
+  const root=d?.nodes?.find(n=>n.root);if(!root)return;closeMenu();$("sheet").hidden=true;
+  reset(root.text,root.id);boardId=id;
+  for(const n of d.nodes.filter(n=>!n.root).sort((a,b)=>a.id-b.id)){const b=make(n.text,n.angle,n.parent,{id:n.id,parent2:n.parent2,type:n.type,host:n.host??null});
+    Object.assign(b,{x:n.x,y:n.y,life:n.life??1,born:0});if(n.gold){b.gold=true;b.el.classList.add("gold")}}
+  for(const c of [...(d.compost||[])].reverse()){const b={...c,parent2:null,gold:false,root:false,life:1,x:0,y:0,vx:0,vy:0,dead:true,composted:true};S.all.set(b.id,b);compostChip(b)}
+  S.seq=Math.max(S.seq,d.seq||0);S.plan=d.plan||"";S.started=true;$("seed").value="";stats();
+  savedKey="";savedAt=Date.now();
+}
+async function listBoards(){
+  const loc=Object.entries(localBoards()).map(([id,v])=>({id,...v}));
+  if(sb&&user){const {data,error}=await sb.from("boards").select("id,title,updated_at,data").order("updated_at",{ascending:false}).limit(50);
+    if(error)toast("Couldn't reach your cloud boards. Showing this device only.");
+    else for(const r of data){const l=loc.find(x=>x.id===r.id);if(!l)loc.push({id:r.id,title:r.title,updated:r.updated_at,data:r.data});else if(r.updated_at>l.updated)Object.assign(l,{updated:r.updated_at,data:r.data})}}
+  return loc.sort((a,b)=>b.updated.localeCompare(a.updated));
+}
+async function paintBoards(){
+  $("acct").textContent=!sb?"Saved on this device.":user?`Signed in as ${user.email}. Boards save to your account.`:"Saved on this device. Sign in with your email to use the AI and keep boards on every device.";
+  $("signForm").hidden=!sb||!!user;$("signOut").hidden=!user;
+  const ul=$("boardList");ul.innerHTML="";const list=await listBoards();
+  if(!list.length){const li=document.createElement("li");li.className="acct";li.textContent="No boards yet. Write a sentence and press Start.";ul.append(li)}
+  for(const b of list){const li=document.createElement("li"),bt=document.createElement("button"),t=document.createElement("span"),d=document.createElement("small");
+    t.textContent=b.title;d.textContent=new Date(b.updated).toLocaleDateString(undefined,{month:"short",day:"numeric"});bt.append(t,d);
+    if(b.id===boardId)bt.setAttribute("aria-current","true");
+    bt.onclick=()=>{saveBoard(true);restore(b.id,b.data);togBoards(false)};li.append(bt);ul.append(li)}
+}
+const bBtn=$("boardsBtn"),bP=$("boards");
+function togBoards(on){bP.hidden=!on;bBtn.setAttribute("aria-expanded",String(on));if(on)paintBoards()}
+bBtn.onclick=e=>{e.stopPropagation();togBoards(bP.hidden)};
+document.addEventListener("pointerdown",e=>{if(!bP.hidden&&!bP.contains(e.target)&&!bBtn.contains(e.target))togBoards(false)});
+$("newBoard").onclick=()=>{saveBoard(true);togBoards(false);$("seed").value="";$("seed").focus();toast("Write a sentence and press Start. This board stays saved.")};
+$("signForm").onsubmit=async e=>{e.preventDefault();if(!sb)return;
+  const {error}=await sb.auth.signInWithOtp({email:$("signEmail").value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
+  toast(error?"Couldn't send the sign-in link. Check the address and try again.":"Check your email for the sign-in link.")};
+$("signOut").onclick=async()=>{await sb?.auth.signOut();user=null;paintBoards()};
+const sP=$("signin"),S_HI="Sign in with your email to use the AI and keep your boards on every device. No password.";
+function sNote(t,err){const m=$("sMsg");m.textContent=t;m.toggleAttribute("data-err",!!err)}
+function showSignin(msg,err){if(!sb||user)return false;sNote(msg||S_HI,err);$("sForm").hidden=false;$("sSent").hidden=true;sP.hidden=false;$("sEmail").focus();return true}
+$("sForm").onsubmit=async e=>{e.preventDefault();const em=$("sEmail").value.trim(),b=$("sGo");b.disabled=true;b.textContent="Sending…";
+  const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
+  b.disabled=false;b.textContent="Email me a sign-in link";
+  if(error)return sNote(error.status===429?"Too many links sent. Wait a minute, then try again.":"Couldn't send the link. Check the address and try again.",true);
+  sNote(`Link sent to ${em}. Open it on this device and you'll land here signed in.`);$("sForm").hidden=true;$("sSent").hidden=false};
+$("sAgain").onclick=()=>showSignin();
+$("sSkip").onclick=()=>{sP.hidden=true;$("seed").focus()};
+{// a sign-in link that failed comes back with error_code in the hash or query
+ const q=new URLSearchParams(location.hash.slice(1)+"&"+location.search.slice(1)),code=q.get("error_code");
+ if(code){history.replaceState(null,"",location.pathname);showSignin(code==="otp_expired"?"That sign-in link expired or was already used. Send yourself a new one.":"That sign-in link didn't work. Send yourself a new one.",true)}}
+sb?.auth.onAuthStateChange((e,s)=>{user=s?.user||null;if(user&&!sP.hidden){sP.hidden=true;$("seed").focus()}if(!bP.hidden)paintBoards()});
+{const last=(()=>{try{return localStorage.getItem("bs-last")}catch{return null}})(),d=last&&localBoards()[last];if(d)restore(last,d.data)} // reopen the last board
+
+// ---------- Neural map: the same ideas drawn as a layered neural network ----------
+// Layers = generations (sentence → first ideas → their children…); synapses = parent links,
+// cross-pollination links (second parents) and merges. Signals flow outward and gather at locked ideas.
+const NM={on:false,cv:$("neural"),pos:new Map(),sel:[],hover:null,pulses:[],last:0};
+function nmTokens(){const c=getComputedStyle(document.documentElement),g=k=>c.getPropertyValue(k).trim();
+  return {ink:g("--ink"),board:g("--board"),soft:g("--soft"),rule:g("--rule"),graphite:g("--graphite"),syn:g("--synapse"),red:g("--red")}}
+function nmGraph(){
+  const nodes=[...S.live.values()],ids=new Set(nodes.map(n=>n.id)),edges=[];
+  const depth=new Map();const d=n=>{if(depth.has(n.id))return depth.get(n.id);if(n.root)return depth.set(n.id,0),0;const p=liveParent(n);const v=p?d(p)+1:1;depth.set(n.id,v);return v};
+  nodes.forEach(d);
+  for(const n of nodes){if(n.root)continue;const p=liveParent(n);if(p&&ids.has(p.id))edges.push({a:p.id,b:n.id,kind:"grow"});
+    if(n.parent2&&ids.has(n.parent2))edges.push({a:n.parent2,b:n.id,kind:n.angle==="merge"?"merge":"cross"})}
+  return {nodes,edges,depth}
+}
+function nmLayout(G,W,H){
+  // layered layout: one band per generation; a crowded band splits into staggered sub-columns so neurons never touch
+  const L=Math.max(1,...G.depth.values()),layers=[];for(const n of G.nodes){const k=G.depth.get(n.id);(layers[k]||=[]).push(n)}
+  const padL=Math.max(60,W*.06),padR=Math.min(190,W*.2),padY=28,bottom=78,ROW=30,target=new Map(),meta=new Map();
+  const band=(W-padL-padR)/L,availH=H-padY-bottom;
+  for(let k=0;k<=L;k++){const lay=layers[k]||[];
+    if(k>0)lay.sort((a,b)=>bary(a)-bary(b));
+    function bary(n){const ins=G.edges.filter(e=>e.b===n.id).map(e=>target.get(e.a)?.y).filter(v=>v!=null);return ins.length?ins.reduce((s,v)=>s+v,0)/ins.length:H/2}
+    const cols=Math.max(1,Math.ceil(lay.length/Math.max(1,Math.floor(availH/ROW)))),rows=Math.ceil(lay.length/cols);
+    const sub=cols>1?Math.min(band/cols,band*.5):0,gap=availH/Math.max(1,rows),x0=padL+band*k;
+    lay.forEach((n,i)=>{const col=i%cols,row=Math.floor(i/cols);
+      target.set(n.id,{x:x0+(col-(cols-1)/2)*sub,y:rows===1&&lay.length===1?padY+availH/2:padY+gap*(row+.5)});
+      meta.set(n.id,{rmax:Math.max(4,Math.min(13,gap/2-4)),labelW:(cols>1?sub:(k===L?padR:band))-30})})}
+  NM.meta=meta;return target
+}
+function nmPath(G,a,b){const adj=new Map();for(const e of G.edges){(adj.get(e.a)||adj.set(e.a,[]).get(e.a)).push(e.b);(adj.get(e.b)||adj.set(e.b,[]).get(e.b)).push(e.a)}
+  const prev=new Map([[a,null]]),q=[a];while(q.length){const c=q.shift();if(c===b)break;for(const n of adj.get(c)||[])if(!prev.has(n)){prev.set(n,c);q.push(n)}}
+  if(!prev.has(b))return null;const p=[];for(let c=b;c!=null;c=prev.get(c))p.unshift(c);return p}
+function nmCurve(p,q){const mx=(p.x+q.x)/2;return [p.x,p.y,mx,p.y,mx,q.y,q.x,q.y]}
+function bez(c,t){const u=1-t;return {x:u*u*u*c[0]+3*u*u*t*c[2]+3*u*t*t*c[4]+t*t*t*c[6],y:u*u*u*c[1]+3*u*u*t*c[3]+3*u*t*t*c[5]+t*t*t*c[7]}}
+function nmSize(){const r=NM.cv.getBoundingClientRect(),dpr=devicePixelRatio||1;if(NM.cv.width!==Math.round(r.width*dpr)){NM.cv.width=Math.round(r.width*dpr);NM.cv.height=Math.round(r.height*dpr)}return {W:r.width,H:r.height,dpr}}
+function nmFrame(t){
+  if(!NM.on)return;requestAnimationFrame(nmFrame);
+  const {W,H,dpr}=nmSize(),ctx=NM.cv.getContext("2d"),C=nmTokens(),G=nmGraph(),dt=Math.min(.05,(t-(NM.last||t))/1000);NM.last=t;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  $("nmEmpty").hidden=G.nodes.length>1;
+  const tgt=nmLayout(G,W,H);
+  for(const n of G.nodes){const p=NM.pos.get(n.id),g=tgt.get(n.id);if(!p)NM.pos.set(n.id,{...g});else{p.x+=(g.x-p.x)*.12;p.y+=(g.y-p.y)*.12}}
+  for(const k of NM.pos.keys())if(!S.live.has(k))NM.pos.delete(k);
+  NM.sel=NM.sel.filter(id=>S.live.has(id));
+  const path=NM.sel.length===2?nmPath(G,NM.sel[0],NM.sel[1]):null,onPath=new Set(),pathEdge=new Set();
+  if(path){path.forEach(id=>onPath.add(id));for(let i=1;i<path.length;i++){pathEdge.add(path[i-1]+">"+path[i]);pathEdge.add(path[i]+">"+path[i-1])}}
+  const hv=NM.hover,near=new Set();if(hv!=null){near.add(hv);for(const e of G.edges){if(e.a===hv)near.add(e.b);if(e.b===hv)near.add(e.a)}}
+  const P=id=>NM.pos.get(id),node=id=>S.live.get(id);
+  // synapses
+  for(const e of G.edges){const a=P(e.a),b=P(e.b);if(!a||!b)continue;const c=nmCurve(a,b),inPath=pathEdge.has(e.a+">"+e.b),lit=hv!=null&&(e.a===hv||e.b===hv);
+    const life=Math.min(node(e.a)?.gold?1:node(e.a)?.life??1,node(e.b)?.gold?1:node(e.b)?.life??1);
+    ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.bezierCurveTo(c[2],c[3],c[4],c[5],c[6],c[7]);
+    ctx.setLineDash(e.kind==="grow"?[]:[3,5]);
+    ctx.strokeStyle=inPath?C.syn:e.kind==="grow"?C.graphite:C.syn;
+    ctx.globalAlpha=(inPath||lit)?1:(hv!=null?.12:(e.kind==="grow"?.55:.35))*(.35+.65*life);
+    ctx.lineWidth=inPath?2.5:(e.kind==="merge"?1.6:1);ctx.stroke()}
+  ctx.setLineDash([]);ctx.globalAlpha=1;
+  // signals: spawn pulses from the sentence outward; locked ideas and the selected path fire more often
+  if(!reduced){for(const e of G.edges){const toGold=node(e.b)?.gold||node(e.a)?.gold,inPath=pathEdge.has(e.a+">"+e.b);
+      const rate=inPath?2.2:toGold?.9:.18;if(Math.random()<rate*dt)NM.pulses.push({e,t:0,v:inPath?.9:.45+Math.random()*.3,c:inPath?C.syn:(e.kind==="grow"?C.ink:C.syn)})}
+    NM.pulses=NM.pulses.filter(p=>{p.t+=p.v*dt;if(p.t>=1)return false;const a=P(p.e.a),b=P(p.e.b);if(!a||!b)return false;
+      const q=bez(nmCurve(a,b),p.t),gr=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,7);gr.addColorStop(0,p.c);gr.addColorStop(1,"transparent");
+      ctx.globalAlpha=Math.sin(Math.PI*p.t);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(q.x,q.y,7,0,7);ctx.fill();return true});ctx.globalAlpha=1}
+  // neurons
+  const outDeg=new Map();for(const e of G.edges)outDeg.set(e.a,(outDeg.get(e.a)||0)+1);
+  ctx.font="500 12px "+getComputedStyle(document.body).getPropertyValue("--ui");ctx.textBaseline="middle";
+  for(const n of G.nodes){const p=P(n.id);if(!p)continue;const m=NM.meta?.get(n.id),r=n.root?11:Math.min(m?.rmax??13,5+2*(outDeg.get(n.id)||0)),sel=NM.sel.includes(n.id),dim=hv!=null&&!near.has(n.id)&&!onPath.has(n.id);
+    ctx.globalAlpha=dim?.25:(n.gold||n.root?1:.35+.65*n.life);
+    if(n.gold||sel||onPath.has(n.id)){const gl=ctx.createRadialGradient(p.x,p.y,r,p.x,p.y,r+14);gl.addColorStop(0,sel||onPath.has(n.id)?C.syn:C.ink);gl.addColorStop(1,"transparent");ctx.fillStyle=gl;ctx.globalAlpha*=.35;ctx.beginPath();ctx.arc(p.x,p.y,r+14,0,7);ctx.fill();ctx.globalAlpha=dim?.25:1}
+    ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fillStyle=n.gold||n.root?C.ink:C.board;ctx.fill();
+    ctx.lineWidth=sel?2.5:1.25;ctx.strokeStyle=sel?C.syn:C.ink;ctx.stroke();
+    if(n.angle==="merge"){ctx.beginPath();ctx.arc(p.x,p.y,r+3.5,0,7);ctx.lineWidth=1;ctx.stroke()}
+    const label=n.root?S.all.get(S.rootId)?.text:n.text;
+    if(label){const maxW=n.root?140:Math.max(40,(m?.labelW??120)-r);let txt=label;
+      if(ctx.measureText(txt).width>maxW){while(txt.length>1&&ctx.measureText(txt+"…").width>maxW)txt=txt.slice(0,-1);txt=txt.trimEnd()+"…"} // fit the label to its column
+      let tx=p.x+r+7,ty=p.y;ctx.textAlign="left";
+      if(n.root){ctx.textAlign="center";tx=p.x;ty=p.y+r+14}
+      if(hv===n.id||NM.sel.includes(n.id))txt=label; // full text for the idea you're pointing at
+      ctx.lineJoin="round";ctx.lineWidth=4;ctx.strokeStyle=C.board;ctx.strokeText(txt,tx,ty); // halo keeps labels readable over synapses
+      ctx.fillStyle=C.ink;ctx.fillText(txt,tx,ty)}}
+  ctx.globalAlpha=1;
+  // path readout
+  const bar=$("nmBar");bar.hidden=NM.sel.length===0;
+  if(NM.sel.length===1)$("nmMsg").textContent=`“${node(NM.sel[0])?.text}” selected. Pick a second idea to connect them.`;
+  else if(NM.sel.length===2)$("nmMsg").textContent=path?`Connected in ${path.length-1} step${path.length>2?"s":""}: ${path.filter(id=>!node(id)?.root).map(id=>node(id)?.text).join(" → ")}`:"These two aren't connected yet. Merge them to link them.";
+  $("nmMerge").hidden=NM.sel.length!==2;
+}
+function nmHit(e){const r=NM.cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=18;
+  for(const [id,p] of NM.pos){const n=S.live.get(id);if(!n||n.root)continue;const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=id}}return best}
+NM.cv.addEventListener("pointermove",e=>{NM.hover=nmHit(e);NM.cv.style.cursor=NM.hover!=null?"pointer":"default"});
+NM.cv.addEventListener("pointerleave",()=>NM.hover=null);
+NM.cv.addEventListener("click",e=>{const id=nmHit(e);if(id==null){NM.sel=[];return}
+  if(NM.sel.includes(id))NM.sel=NM.sel.filter(x=>x!==id);else NM.sel=[...NM.sel.slice(-1),id]});
+$("nmClear").onclick=()=>NM.sel=[];
+$("nmMerge").onclick=()=>{const [a,c]=NM.sel.map(id=>S.live.get(id));if(a&&c){NM.sel=[];merge(a,c)}};
+function setView(v){NM.on=v==="neural";document.body.classList.toggle("neural-view",NM.on);
+  for(const b of document.querySelectorAll("#viewTabs button"))b.setAttribute("aria-selected",String(b.dataset.view===v));
+  $("neuralWrap").hidden=!NM.on;if(NM.on){NM.last=0;requestAnimationFrame(nmFrame)}
+  try{localStorage.setItem("bs-view",v)}catch{}}
+for(const b of document.querySelectorAll("#viewTabs button"))b.onclick=()=>setView(b.dataset.view);
+if(location.hash==="#neural")setView("neural");
+</script>
+
+</body></html>
