@@ -77,7 +77,7 @@ function render(s){
 }
 
 const ADMIN="adityapareek0934@gmail.com"; // the only admin; the server checks this too (is_admin)
-const sb=window.supabase?supabase.createClient(SB_URL,SB_KEY):null;
+const sb=window.supabase?supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:"bs-admin-auth"}}):null; // own session: never touches the customer site's sign-in
 function signIn(note=""){
   out.innerHTML=`<div class="signin"><p>Sign in with a code sent to <b>${ADMIN}</b>.</p>
     <div class="row"><button class="btn" id="send">Send code</button></div>
@@ -85,7 +85,7 @@ function signIn(note=""){
     <p class="soft" id="sMsg">${esc(note)}</p></div>`;
   const msg=t=>document.getElementById("sMsg").textContent=t;
   document.getElementById("send").onclick=async()=>{
-    const {error}=await sb.auth.signInWithOtp({email:ADMIN});
+    const {error}=await sb.auth.signInWithOtp({email:ADMIN,options:{shouldCreateUser:false,emailRedirectTo:location.origin+"/admin.html"}});
     if(error)return msg("Could not send the code: "+error.message);
     document.getElementById("codeRow").hidden=false;document.getElementById("code").focus();
     msg("Code sent. Lost it or it expired? Press Send code again.");
