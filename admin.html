@@ -76,23 +76,15 @@ function render(s){
     <p class="soft">Emails counts each person's latest send only, so the real number can be higher. Active means signed in, used AI or saved a board that day.</p>`;
 }
 
-const ADMIN="adityapareek0934@gmail.com"; // the only admin; the server checks this too (is_admin)
+const ADMIN="admin@bubblestormai.com"; // the only admin, password sign-in; the server checks this too (is_admin)
 const sb=window.supabase?supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:"bs-admin-auth"}}):null; // own session: never touches the customer site's sign-in
 function signIn(note=""){
-  out.innerHTML=`<div class="signin"><p>Sign in with a code sent to <b>${ADMIN}</b>.</p>
-    <div class="row"><button class="btn" id="send">Send code</button></div>
-    <div class="row" id="codeRow" hidden><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" aria-label="Sign-in code"><button class="btn" id="verify">Sign in</button></div>
-    <p class="soft" id="sMsg">${esc(note)}</p></div>`;
-  const msg=t=>document.getElementById("sMsg").textContent=t;
-  document.getElementById("send").onclick=async()=>{
-    const {error}=await sb.auth.signInWithOtp({email:ADMIN,options:{shouldCreateUser:false,emailRedirectTo:location.origin+"/admin.html"}});
-    if(error)return msg("Could not send the code: "+error.message);
-    document.getElementById("codeRow").hidden=false;document.getElementById("code").focus();
-    msg("Code sent. Lost it or it expired? Press Send code again.");
-  };
-  document.getElementById("verify").onclick=async()=>{
-    const {error}=await sb.auth.verifyOtp({email:ADMIN,token:document.getElementById("code").value.trim(),type:"email"});
-    if(error)return msg("That code didn't work. Check it or send a new one.");
+  out.innerHTML=`<form class="signin" id="pwForm"><p>Admin sign-in</p>
+    <div class="row"><input id="pw" type="password" autocomplete="current-password" required placeholder="Password" aria-label="Password"><button class="btn">Sign in</button></div>
+    <p class="soft" id="sMsg">${esc(note)}</p></form>`;
+  document.getElementById("pwForm").onsubmit=async e=>{e.preventDefault();
+    const {error}=await sb.auth.signInWithPassword({email:ADMIN,password:document.getElementById("pw").value});
+    if(error)return document.getElementById("sMsg").textContent="That password didn't work.";
     load();
   };
 }
@@ -131,7 +123,7 @@ async function load(){
   const {data,error}=await sb.rpc("admin_stats");
   if(error){
     if(error.code!=="42501")return out.innerHTML=`<p class="msg bad">Could not load stats: ${esc(error.message)}</p>`;
-    await sb.auth.signOut();return signIn("That account isn't the admin. Sign in with the code instead.");
+    await sb.auth.signOut();return signIn("That account isn't the admin. Sign in with the admin password.");
   }
   render(data);out.insertAdjacentHTML("beforeend",KEYS_HTML);wireKeys();loadKeys();
 }
