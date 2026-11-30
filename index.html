@@ -1171,7 +1171,7 @@ $("aForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;cons
   if(!error){CFG.style=style;saveCfg();if(pw)({error}=await sb.auth.updateUser({password:pw}))}
   busy(b,false,"Save changes");if(error)return aNote(error.code==="23514"?"One of the fields isn't valid. Check it and try again.":authErr(error),true);$("aPass").value="";aNote("Saved.");paintBoards()};
 // Pro: a Stripe Payment Link (hosted checkout); card details never reach this page or the database
-const PAY={link:"",portal:""}; 
+const PAY={link:"https://buy.stripe.com/cNi5kE4kd9U41DR4eJak000",portal:""}; 
 // one price for everyone for now (Sir, Nov 30). To add a country later: a currency price on the Stripe price plus e.g. IN:["INR",299] here
 const PRICES={};
 const money=([c,n])=>{const o={style:"currency",currency:c,maximumFractionDigits:n%1?2:0};try{return new Intl.NumberFormat(CFG.lang+"-"+CFG.region,o).format(n)}catch{return new Intl.NumberFormat("en",o).format(n)}};
