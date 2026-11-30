@@ -48,7 +48,7 @@ header{position:relative}
 .iconbtn svg{width:18px;height:18px}
 .iconbtn:hover,.iconbtn[aria-expanded="true"]{color:var(--ink);border-color:var(--ink)}
 @media (pointer:coarse){.iconbtn{width:44px;height:44px}}
-.stats{order:1}#addBtn,#slidesBtn,#simBtn{order:2}
+.stats{order:1}#addBtn,#pitchBtn,#simBtn{order:2}
 #addForm{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:calc(100% + 6px);z-index:8;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:12px;border-radius:14px;background:var(--board);border:1px solid var(--rule);box-shadow:0 18px 40px -16px var(--shade);flex:none}
 #addText{flex:1;min-width:0;font:15px var(--ui);padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--board);color:var(--ink)}
 @media (max-width:720px){.stats{margin-left:0}}
@@ -167,16 +167,16 @@ body.dragging #trash{transform:scale(1.06)}
 .bub:hover .hov,.bub:focus-within .hov,.bub.show .hov{opacity:1;pointer-events:auto}
 .bub:hover,.bub:focus-within,.bub.show{z-index:6}
 body.dragging .bub .hov{opacity:0;pointer-events:none}
-.hov button{all:unset;box-sizing:border-box;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#000;color:var(--ink);border:1.5px solid var(--a-ln,var(--ink))}
+.hov button{all:unset;box-sizing:border-box;height:34px;padding:0 11px 0 9px;border-radius:999px;display:flex;align-items:center;gap:6px;cursor:pointer;background:#000;color:var(--ink);border:1.5px solid var(--a-ln,var(--ink));font:700 12px var(--ui);white-space:nowrap}
 .hov button svg{width:16px;height:16px}
 .hov button:hover,.hov button:focus-visible{background:var(--a-ln,var(--ink));color:#000}
 .hov [data-a="trash"]:hover,.hov [data-a="trash"]:focus-visible{background:var(--red);border-color:var(--red)}
 .hov [aria-pressed="true"]{background:var(--a-ln,var(--ink));color:#000}
-@media (pointer:coarse){.hov button{width:40px;height:40px}}
+@media (pointer:coarse){.hov button{height:40px}}
 /* phone: the tapped circle's icons sit in one bar at the bottom, so they never cover the crowded board */
 #tbar{position:absolute;left:50%;bottom:64px;translate:-50% 0;z-index:8}
 #tbar .hov{display:flex;gap:8px;position:static;translate:none;flex-direction:row;padding:6px;opacity:1;pointer-events:auto;background:#000;border:1px solid var(--rule);border-radius:999px}
-#tbar .hov button{width:44px;height:44px}
+#tbar .hov{gap:6px;max-width:calc(100vw - 24px);box-sizing:border-box}#tbar .hov button{height:44px;padding:0 10px 0 8px}
 @media (hover:none){.bub.show .ring{filter:brightness(1.6)}}
 .bub.loading .txt{animation:breathe 1s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.4}}
@@ -227,7 +227,7 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
 @media (max-width:640px){.nm-legend{top:auto;bottom:76px;left:20px;right:20px}}
 
 /* tap menu: tap a circle for Grow / Lock / Trash */
-.btn#addBtn{width:40px;min-width:40px;padding:0;font-size:22px;line-height:1;justify-content:center}
+.btn#addBtn{white-space:nowrap}
 #tapMenu{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;gap:22px;box-sizing:border-box;padding:max(18px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:radial-gradient(circle,#1d1d1d 1px,transparent 1.6px) 0 0/22px 22px,#000;color:var(--ink);overflow:auto}
 #tapMenu[hidden]{display:none}
 #tapMenu .fback{align-self:flex-start;font:700 14px var(--ui);color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
@@ -257,8 +257,14 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
 #boardList small{color:var(--soft);white-space:nowrap}
 #signForm{display:flex;gap:6px}
 #signForm input{flex:1;min-width:0;font:14px var(--ui);padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--board);color:var(--ink)}
+/* boardroom pitch */
+#simOut .pitch{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}#simOut .pitch .aseg{display:flex;gap:8px;border:0;padding:0;margin:0}#simOut .pitch legend{font:700 13px var(--ui);margin-bottom:6px}
+#simOut .pitch .aseg label,.pchips label{display:flex;align-items:center;gap:6px;font:13px var(--ui);padding:6px 10px;border:1px solid var(--rule);border-radius:999px;cursor:pointer}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}.pchips label:has(input:checked),#simOut .pitch .aseg label:has(input:checked){border-color:var(--ink)}
+#simOut .ptext{display:flex;flex-direction:column;gap:6px;font:700 13px var(--ui)}#pText{font:14px/1.5 var(--ui);padding:10px;border:1px solid var(--rule);border-radius:10px;background:var(--board);color:var(--ink);resize:vertical}
+.pmem{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:0 0 10px}.pmem>div{display:flex;justify-content:space-between;gap:8px;align-items:center}.pmem small{color:var(--soft);font:12px var(--ui)}.pmem p{font-size:15px;margin:6px 0 0}
+.pv{font:700 11px var(--ui);padding:2px 10px;border-radius:999px;text-transform:uppercase}.pv.buy{background:#73b500;color:#000}.pv.pass{background:var(--red);color:#000}.pq{color:var(--soft)}.padv{font-weight:700}
 /* one-page plan card */
-#sheet[data-mode="site"] #slides2{display:none}
 .siteout{white-space:pre-wrap;font:14px/1.6 var(--ui);margin:0;padding:14px;border:1px solid var(--rule);border-radius:12px}
 #simOut .plan{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #simOut .plan section{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;min-width:0}
@@ -279,7 +285,7 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
   form{order:4;flex:1 1 100%}
   #seed{font-size:16px;min-height:40px}
   .stats{display:none}
-  #addBtn,#slidesBtn,#simBtn{order:5;font-size:13px;padding:0 10px;min-height:38px}
+  #addBtn,#pitchBtn,#simBtn{order:5;font-size:13px;padding:0 10px;min-height:38px}
   #simBtn{flex:1}
   .tabs{top:auto;bottom:14px;left:max(12px,env(safe-area-inset-left,0px))}
   #trash{right:max(12px,env(safe-area-inset-right,0px));bottom:14px;height:44px}
@@ -338,7 +344,7 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
 .plan .ptext{flex:1 1 180px;display:flex;flex-direction:column;gap:2px}.plan b{font:700 15px var(--ui)}.plan small{font:12px/1.5 var(--ui);color:var(--soft)}
 .plan .btn{flex:1 1 auto;margin:0}
 #tour{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:25;width:min(420px,calc(100% - 32px));box-sizing:border-box;padding:18px 18px 12px;background:#0b0b0b;border:1px solid var(--graphite);border-radius:20px;box-shadow:0 20px 50px -20px #000;color:var(--ink);font-family:var(--ui)}
-#tour[hidden]{display:none}
+#tour[hidden]{display:none}#tour.top{bottom:auto;top:max(12px,env(safe-area-inset-top,0px))}#tour .btn:disabled{opacity:.4;cursor:not-allowed}
 #tour .tstep{margin:0 0 6px;font:700 12px var(--ui);color:var(--soft)}
 #tour h2{margin:0 0 6px;font:700 18px/1.3 var(--ui)}
 #tour #tText{margin:0 0 12px;font:14px/1.55 var(--ui);color:var(--soft)}
@@ -353,7 +359,7 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
 
 <div id="welcome" class="gate" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="wTitle">Bubblestorm</h1></div><p>Type one idea. Watch it branch into a board you can grow, question, and stress-test.</p><button class="btn primary" id="wGo" type="button">Get started</button></div>
 <div id="signin" class="gate" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="sTitle">Bubblestorm</h1></div><div class="atabs" id="sTabs" role="tablist"><button type="button" role="tab" id="tUp" aria-selected="true">Create account</button><button type="button" role="tab" id="tIn" aria-selected="false">Sign in</button></div><p id="sMsg" aria-live="polite"></p><form id="upForm" class="aform"><label>Full name<input id="uName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="uEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="uPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="uPass" aria-label="Show password">Show</button></div></label><label>What do you brainstorm for?<select id="uPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="uRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><button class="btn primary" type="submit" id="uGo">Create account</button><small>We email you a 6-digit code to confirm. You can change any of this later in Settings.</small></form><form id="codeForm" class="aform" hidden><label>6-digit code<input id="cCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000" data-msg="Enter the 6-digit code from the email." required></label><small class="lhint" id="cTo"></small><button class="btn primary" type="submit" id="cGo">Verify and continue</button><div class="arow"><button type="button" class="linkbtn" id="cResend">Resend code</button><button type="button" class="linkbtn" id="cBack">Change email</button></div></form><form id="inForm" class="aform" hidden><label>Email<input id="iEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="iPass" type="password" autocomplete="current-password" maxlength="72" required><button type="button" data-show="iPass" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="iGo">Sign in</button><button type="button" class="linkbtn" id="iForgot">Forgot password?</button></form><form id="pwForm" class="aform" hidden><label>New password<div class="pw"><input id="pNew" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="pNew" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="pGo">Save password</button></form><button type="button" class="linkbtn" id="sSkip">Not now</button></div>
-<div id="hello" class="gate" role="dialog" aria-modal="true" aria-labelledby="hTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1>Bubblestorm</h1></div><h2 class="gtitle" id="hTitle">Welcome</h2><p>Your account is ready. Take a 30-second tour, then type your first idea.</p><div class="hbtns"><button class="btn primary" id="hTour" type="button">Take the tour</button><button class="linkbtn" id="hGo" type="button">Skip, start brainstorming</button></div></div>
+<div id="hello" class="gate" role="dialog" aria-modal="true" aria-labelledby="hTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1>Bubblestorm</h1></div><h2 class="gtitle" id="hTitle">Welcome</h2><p>Your account is ready. Take a quick hands-on tour, then keep brainstorming.</p><div class="hbtns"><button class="btn primary" id="hTour" type="button">Take the tour</button><button class="linkbtn" id="hGo" type="button">Skip, start brainstorming</button></div></div>
 <div id="tour" role="dialog" aria-labelledby="tTitle" hidden><p class="tstep" id="tStep"></p><h2 id="tTitle"></h2><p id="tText"></p><div class="trow"><button type="button" class="linkbtn" id="tSkip">Skip tour</button><button type="button" class="btn" id="tBack">Back</button><button type="button" class="btn primary" id="tNext">Next</button></div></div>
 <div id="acctPage" class="gate" role="dialog" aria-modal="true" aria-labelledby="aTitle" hidden><h2 id="aTitle" class="gtitle">Settings</h2><p id="aMsg" aria-live="polite"></p><section class="plan" aria-labelledby="planName"><div class="ptext"><b id="planName">Free plan</b><small id="planNote"></small></div><button class="btn primary" type="button" id="aUpgrade" hidden>Upgrade, $9.99</button><button class="btn" type="button" id="aBilling" hidden>Manage payment method</button></section><form id="aForm" class="aform"><label>Full name<input id="aName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="aEmail" type="email" readonly></label><label>What do you brainstorm for?<select id="aPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="aRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><fieldset class="aseg"><legend>Idea style</legend><label><input type="radio" name="aStyle" value="short" checked>Short</label><label><input type="radio" name="aStyle" value="detailed">Detailed</label></fieldset><small class="lhint">How long plans and site prompts are. Bubble ideas stay 2 to 4 words.</small><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><label>New password (optional)<div class="pw"><input id="aPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Leave blank to keep it"><button type="button" data-show="aPass" aria-label="Show password">Show</button></div></label><p class="tzline" id="aTz"></p><button class="btn primary" type="submit" id="aSave">Save changes</button></form><div class="arow"><button class="btn" type="button" id="aTour">Show tutorial</button><button class="btn" type="button" id="aOut">Sign out</button><button class="btn" type="button" id="aClose">Done</button></div></div>
 <div class="app">
@@ -378,9 +384,9 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
       <div class="set-row"><span>Quick tour</span><button class="btn" id="tourBtn" type="button">Show tutorial</button></div>
     </div>
     <div class="stats"><span><b id="sLive">0</b> open</span><span><b id="sGold">0</b> locked</span><span hidden><b id="sSeed">0</b></span></div>
-    <button class="btn" id="addBtn" type="button" aria-expanded="false" title="Add your own idea" aria-label="Add your own idea">+</button>
+    <button class="btn" id="addBtn" type="button" aria-expanded="false" title="Add your own idea as a bubble">+ Your idea</button>
     <form id="addForm" hidden><input id="addText" maxlength="80" placeholder="your own idea…" autocomplete="off" aria-label="Your idea"><button class="btn primary" type="submit">Add</button></form>
-    <button class="btn" id="slidesBtn" type="button" disabled title="Download a slide deck of your locked ideas and plan">Slides</button>
+    <button class="btn" id="pitchBtn" type="button" disabled title="Lock at least one idea, then pitch it to a board of AI experts">Pitch to board</button>
     <button class="btn primary" id="simBtn" disabled title="Lock at least one idea, then turn it into a one-page plan">Simulate idea</button>
   </header>
   <main>
@@ -404,7 +410,6 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
       <div class="sheet-head"><h2 id="sheetTitle">Plan card</h2>
         <button class="btn" id="stopBtn" hidden>Stop</button>
         <button class="btn" id="copyBtn">Copy</button>
-        <button class="btn" id="slides2">Slides</button>
         <button class="btn" id="closeBtn" >Close</button></div>
       <div id="simOut"></div>
     </aside>
@@ -414,7 +419,6 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
   <footer><span class="ftitle">Compost</span><div id="compost"></div></footer>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js" integrity="sha384-Cck14aA9cifjYolcnjebXRfWGkz5ltHMBiG4px/j8GS+xQcb7OhNQWZYyWjQ+UwQ" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script>
 const TINT={practical:1,wild:1,contrarian:1}; // 3-6-9: every circle opens exactly 3
@@ -531,12 +535,13 @@ const IC={grow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
   lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   open:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>',
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg>'};
-const HOV_BTNS=root=>(root?["open","grow"]:["open","grow","lock","trash"]).map(a=>`<button type="button" data-a="${a}" aria-label="${a[0].toUpperCase()+a.slice(1)}" title="${a[0].toUpperCase()+a.slice(1)}">${IC[a]}</button>`).join("");
+const HOV_BTNS=root=>(root?["open","grow"]:["open","grow","lock","trash"]).map(a=>`<button type="button" data-a="${a}" title="${HOV_TIP[a]}">${IC[a]}<span>${a[0].toUpperCase()+a.slice(1)}</span></button>`).join("");
+const HOV_TIP={open:"Open this idea full screen",grow:"Grow more ideas from this one",lock:"Lock it so it never fades",trash:"Delete this idea"};
 // lock state, and which side the icons go on: the first of right, left, below, above that stays on the board and covers no other circle
-function syncHov(b){const el=b.el;if(!el)return;const l=el.querySelector('.hov [data-a="lock"]');if(l){l.setAttribute("aria-pressed",b.gold);l.title=l.ariaLabel=b.gold?"Unlock":"Lock"}
+function syncHov(b){const el=b.el;if(!el)return;const l=el.querySelector('.hov [data-a="lock"]');if(l){l.setAttribute("aria-pressed",b.gold);l.lastChild.textContent=b.gold?"Unlock":"Lock"}
   const r=el.getBoundingClientRect(),br=$("board").getBoundingClientRect(),n=el.querySelectorAll(".hov button").length,
-    z=matchMedia("(pointer:coarse)").matches?40:34,len=n*z+(n-1)*6,th=z+8,cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;
-  const sides={r:[r.right,cy-len/2,r.right+th,cy+len/2],l:[r.left-th,cy-len/2,r.left,cy+len/2],b:[cx-len/2,r.bottom,cx+len/2,r.bottom+th],t:[cx-len/2,r.top-th,cx+len/2,r.top]};
+    z=matchMedia("(pointer:coarse)").matches?40:34,pw=z+52,len=n*z+(n-1)*6,th=pw+8,wl=n*pw+(n-1)*6,cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2; // labelled pills: wider than tall
+  const sides={r:[r.right,cy-len/2,r.right+th,cy+len/2],l:[r.left-th,cy-len/2,r.left,cy+len/2],b:[cx-wl/2,r.bottom,cx+wl/2,r.bottom+z+8],t:[cx-wl/2,r.top-z-8,cx+wl/2,r.top]};
   const others=[...S.live.values()].filter(o=>o!==b&&o.el).map(o=>o.el.getBoundingClientRect());
   const hits=([x0,y0,x1,y1])=>others.filter(q=>{const R=q.width/2,qx=q.left+R,qy=q.top+R,dx=qx-Math.max(x0,Math.min(qx,x1)),dy=qy-Math.max(y0,Math.min(qy,y1));return dx*dx+dy*dy<R*R}).length;
   let best="r",score=1e9;
@@ -550,7 +555,7 @@ function toggleGold(b){
 function stats(){
   const g=[...S.live.values()].filter(b=>b.gold).length;
   $("sLive").textContent=openCount();if(fits(3))board.classList.remove("full");$("sGold").textContent=g;$("sSeed").textContent=$("compost").children.length;
-  $("slidesBtn").disabled=g<1;
+  $("pitchBtn").disabled=g<1||S.busy;nudge(g);
   const sb=$("simBtn");sb.disabled=g<1||S.busy;
 }
 
@@ -617,7 +622,7 @@ function dragify(b,handle){
 }
 function target(b){let best=null,bd=1e9;for(const o of S.live.values()){if(o===b||o.root||o.pendingMerge||o.host===b.id||o.id===b.host)continue;const d=Math.hypot(o.x-b.x,o.y-b.y);if(d<radius(o)+radius(b)*.8&&d<bd){bd=d;best=o}}return best} // nearest overlapping circle
 // drop one circle on another: a small choice, Attach (it orbits the other as a satellite) or Merge (the two become one)
-function askDrop(a,c,x,y){const d=$("dropAsk"),r=board.parentElement.getBoundingClientRect();S.drop={a,c};const hold=performance.now()+6e4;a.pin=c.pin=hold;
+function askDrop(a,c,x,y){TF.drop=true;const d=$("dropAsk"),r=board.parentElement.getBoundingClientRect();S.drop={a,c};const hold=performance.now()+6e4;a.pin=c.pin=hold;
   d.hidden=false;const w=d.offsetWidth/2,h=d.offsetHeight; // keep the choice on screen near the drop point
   d.style.left=Math.max(w+8,Math.min(r.width-w-8,x-r.left))+"px";d.style.top=Math.max(h+22,y-r.top)+"px";d.querySelector("button").focus()}
 function closeDrop(){const d=S.drop;if(!d)return;S.drop=null;$("dropAsk").hidden=true;d.a.pin=d.c.pin=0}
@@ -915,6 +920,44 @@ No markdown other than "# " headings and "- " bullets. ${CFG.style==="detailed"?
   catch(e){if(e?.text){S.plan=e.text;renderSim(e.text,gold)}w.fail(e?.code==="cancelled"?"Stopped":"Didn't finish. Tap Simulate again.");if(e?.code!=="cancelled")toast(ERR[e?.code]||"The simulation was interrupted. Tap Simulate to try again.")}
   finally{if(simCtl===my){$("stopBtn").hidden=true;S.busy=false;stats()}}
 };
+// ---------- Boardroom pitch: the person pitches their locked ideas to an AI board that says whether it would buy ----------
+const PERSONAS=["Skeptical investor","Visionary founder","Penny-pinching operator","Picky customer","Marketing pro","Tech expert"];
+// one nudge per board once it has plenty of ideas, pointing at the next step
+function nudge(g){if(S.nudged===S.rootId||openCount()+g<8||S.busy)return;S.nudged=S.rootId;
+  toast(g?"Nice board. Pitch your locked ideas to the board and see who'd buy it.":"Lots of ideas. Lock your favorites, then pitch them to the board.")}
+$("pitchBtn").onclick=()=>{
+  const root=S.all.get(S.rootId),gold=[...S.live.values()].filter(b=>b.gold).map(b=>b.text);if(!root||!gold.length)return;
+  $("sheet").hidden=false;$("sheet").dataset.mode="pitch";$("sheetTitle").textContent="Boardroom";
+  const out=$("simOut");out.innerHTML=`<form class="pitch"><fieldset class="aseg"><legend>Who's on the board?</legend><label><input type="radio" name="pb" value="random" checked>Random experts</label><label><input type="radio" name="pb" value="pick">I'll pick</label></fieldset>
+<small class="lhint" id="pbHint">Three people who've succeeded in your idea's field.</small><div class="pchips" id="pChips" hidden></div>
+<label class="ptext">Your pitch<textarea id="pText" rows="5" maxlength="900"></textarea></label><button class="btn primary" type="submit">Pitch to the board</button></form><div id="pOut"></div>`;
+  const chips=$("pChips");for(const n of PERSONAS){const l=document.createElement("label");l.innerHTML=`<input type="checkbox" value="${n}">`;l.append(n);chips.append(l)}
+  $("pText").value=`${root.text}. ${gold.join(". ")}.`;
+  out.querySelector(".pitch").onchange=e=>{const pick=out.querySelector("[name=pb]:checked").value==="pick";chips.hidden=!pick;$("pbHint").textContent=pick?"Pick up to 3.":"Three people who've succeeded in your idea's field.";
+    const on=chips.querySelectorAll(":checked");if(e.target.type==="checkbox"&&on.length>3)e.target.checked=false};
+  out.querySelector(".pitch").onsubmit=e=>{e.preventDefault();pitch(root.text,gold)}};
+async function pitch(topic,gold){
+  const sample=await getSample();if(!sample){noAI();return}
+  const text=$("pText").value.trim(),picked=[...$("pChips").querySelectorAll(":checked")].map(c=>c.value),pick=!$("pChips").hidden;
+  if(!text){$("pText").focus();return}if(pick&&!picked.length){toast("Pick at least one board member.");return}
+  const po=$("pOut");po.innerHTML="<p style='color:var(--soft)'>The board is listening…</p>";
+  simCtl?.abort();const my=simCtl=new AbortController();$("stopBtn").hidden=false;S.busy=true;stats();const w=waitUI($("sheetTitle"),"Deciding…");
+  const prompt=`Role-play a boardroom. A person pitches a product idea to a board of ${pick?picked.length:3} people who decide whether they would buy it or back it.
+Brainstorm topic: "${topic}"
+Ideas the person locked: ${JSON.stringify(gold)}
+Their pitch: """${text}"""
+Board: ${pick?`one member for each of these personalities, in this order: ${JSON.stringify(picked)}`:"three different people who have each been successful in the field this idea belongs to (for example a founder, an investor and a buyer from that industry)"}.
+Every member is an invented person: never a real or famous person. React honestly in character; at least one member should push back if the idea has a real weakness.
+Return JSON only: {"members":[{"name":"first and last name","role":"one short line, e.g. Former CEO of a meal-kit startup","verdict":"buy" or "pass","reaction":"2 or 3 sentences in their voice","question":"the one question they'd want answered"}],"advice":"one sentence: the single change that would win over the doubters"}`;
+  try{const r=await sample.json(prompt,{signal:my.signal,cache:false});const ms=(Array.isArray(r?.members)?r.members:[]).slice(0,6);if(!ms.length)throw{code:"invalid_json"};
+    const yes=ms.filter(m=>m.verdict==="buy").length,h=document.createElement("h3");h.textContent=`${yes} of ${ms.length} would buy`;po.replaceChildren(h);
+    for(const m of ms){const c=document.createElement("section");c.className="pmem";const top=document.createElement("div"),n=document.createElement("b"),v=document.createElement("span");
+      n.textContent=String(m.name||"Board member");v.className="pv "+(m.verdict==="buy"?"buy":"pass");v.textContent=m.verdict==="buy"?"Buy":"Pass";top.append(n,v);
+      const ro=document.createElement("small"),re=document.createElement("p"),q=document.createElement("p");ro.textContent=String(m.role||"");re.textContent=String(m.reaction||"");q.className="pq";q.textContent=m.question?"Asks: "+m.question:"";
+      c.append(top,ro,re,q);po.append(c)}
+    if(r.advice){const a=document.createElement("p");a.className="padv";a.textContent="To win them over: "+r.advice;po.append(a)}w.done();h.scrollIntoView({block:"start",behavior:"smooth"})}
+  catch(e){po.innerHTML="";w.fail(e?.code==="cancelled"?"Stopped":"Didn't finish. Pitch again.");if(e?.code!=="cancelled")toast(ERR[e?.code]||"The board couldn't answer. Try the pitch again.")}
+  finally{if(simCtl===my){$("stopBtn").hidden=true;S.busy=false;stats()}}}
 function askPrompt(){const d=document.createElement("div");d.className="fask";d.style.marginTop="16px";
   const q=document.createElement("p");q.textContent="Generate a build prompt for this idea?";
   const y=document.createElement("button");y.type="button";y.dataset.a="gen";y.textContent="Yes";y.onclick=()=>sitePrompt();
@@ -980,7 +1023,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!addF.hidden){togAd
 addF.onsubmit=e=>{e.preventDefault();const v=$("addText").value.trim();if(!v)return;
   if(!S.rootId||!S.live.has(S.rootId)){toast("Write a sentence and press Start first.");return}
   if(!fits(1)){board.classList.add("full");toast(FULL);return}
-  const b=make(v,"mine",S.rootId,{a:Math.PI/2+(Math.random()-.5)*1.6});start();prefetch([b]);$("addText").value="";togAdd(false);
+  TF.mine=true;const b=make(v,"mine",S.rootId,{a:Math.PI/2+(Math.random()-.5)*1.6});start();prefetch([b]);$("addText").value="";togAdd(false);
   if(!reduced)b.el.animate([{scale:.2,opacity:0},{scale:1,opacity:1}],{duration:500,easing:"cubic-bezier(.2,.8,.3,1)"})};
 
 // ---------- Tap menu ----------
@@ -1006,25 +1049,6 @@ document.addEventListener("pointerdown",e=>{if(S.drop&&!e.target.closest("#dropA
 function hideBar(){const h=$("tbar").firstChild;if(h)h._home.append(h)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrop();closeMenu()}});
 
-// ---------- Slides: one .pptx with the sentence, each locked idea and the plan card ----------
-async function slides(){
-  const root=S.all.get(S.rootId),gold=[...S.live.values()].filter(b=>b.gold);
-  if(!root||!gold.length){toast("Lock at least one idea to make slides.");return}
-  if(!window.PptxGenJS){toast("Slides couldn't load. Check your connection and try again.");return}
-  const p=new PptxGenJS();p.layout="LAYOUT_WIDE";const ink="1F2533",soft="6B7385",face="Georgia";
-  const small=(s,t)=>s.addText(t,{x:.7,y:.5,w:12,h:.5,fontSize:14,color:soft,fontFace:face});
-  let s=p.addSlide();small(s,"Bubblestorm");s.addText(root.text,{x:.7,y:2,w:12,h:2.2,fontSize:40,bold:true,color:ink,fontFace:face});
-  s.addText(`${gold.length} locked idea${gold.length>1?"s":""}`,{x:.7,y:4.6,w:12,h:.5,fontSize:18,color:soft,fontFace:face});
-  gold.forEach((g,i)=>{s=p.addSlide();small(s,`Idea ${i+1} of ${gold.length}`);
-    s.addText(g.text,{x:.7,y:2.3,w:12,h:1.8,fontSize:44,bold:true,color:ink,fontFace:face});
-    const via=pathOf(g).slice(1,-1);if(via.length)s.addText("Grew from: "+via.join(" → "),{x:.7,y:4.4,w:12,h:.7,fontSize:16,color:soft,fontFace:face})});
-  let sec=null;const secs=[];for(const raw of (S.plan||"").split("\n")){const l=raw.trim();if(!l)continue;if(l.startsWith("#")){sec={h:l.replace(/^#+\s*/,""),lines:[]};secs.push(sec)}else if(sec)sec.lines.push(l)}
-  for(const c of secs){s=p.addSlide();small(s,"Plan");s.addText(c.h,{x:.7,y:1.1,w:12,h:.9,fontSize:32,bold:true,color:ink,fontFace:face});
-    s.addText(c.lines.map(l=>({text:l.replace(/^[-*•]\s*/,""),options:{bullet:/^[-*•]\s/.test(l),breakLine:true}})),{x:.7,y:2.1,w:12,h:4.8,fontSize:20,color:ink,fontFace:face,valign:"top",paraSpaceAfter:8})}
-  await p.writeFile({fileName:("Bubblestorm - "+root.text).replace(/[\\/:*?"<>|.]/g,"").slice(0,60)+".pptx"});
-  toast("Slides downloaded.");
-}
-$("slidesBtn").onclick=slides;$("slides2").onclick=slides;
 
 // ---------- Boards: always saved on this device; also saved to the cloud once signed in ----------
 const SB_URL="https://vjhuzpharcpxajvagjpg.supabase.co",SB_KEY="sb_publishable_Ug6Zchr3bLItgBBlHNeddw_MRWZjPgs"; // publishable key: safe in the page, RLS limits each user to their own boards
@@ -1146,34 +1170,38 @@ $("aForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;cons
   let {error}=await saveProfile({name:$("aName").value.trim(),purpose:$("aPurpose").value,role:$("aRole").value.trim(),idea_style:style,lang:CFG.lang,region:CFG.region,time_zone:TZ||null});
   if(!error){CFG.style=style;saveCfg();if(pw)({error}=await sb.auth.updateUser({password:pw}))}
   busy(b,false,"Save changes");if(error)return aNote(error.code==="23514"?"One of the fields isn't valid. Check it and try again.":authErr(error),true);$("aPass").value="";aNote("Saved.");paintBoards()};
-// Pro: Dodo Payments' hosted checkout and customer portal; card details never reach this page or the database
+// Pro: a Stripe Payment Link (hosted checkout); card details never reach this page or the database
 const PAY={link:"",portal:""}; 
-// country prices: each one must match a "By Country" Localized Pricing rule on the Dodo product, everyone else pays $9.99
-const PRICES={IN:["INR",299],NG:["NGN",4900],EG:["EGP",149],ZA:["ZAR",79],KE:["USD",2.99],GH:["USD",2.99]};
+// one price for everyone for now (Sir, Nov 30). To add a country later: a currency price on the Stripe price plus e.g. IN:["INR",299] here
+const PRICES={};
 const money=([c,n])=>{const o={style:"currency",currency:c,maximumFractionDigits:n%1?2:0};try{return new Intl.NumberFormat(CFG.lang+"-"+CFG.region,o).format(n)}catch{return new Intl.NumberFormat("en",o).format(n)}};
-const proPrice=()=>PRICES[CFG.region]?money(PRICES[CFG.region]):"$9.99"; // shortcut: empty hides Upgrade. Set link = https://checkout.dodopayments.com/buy/<product id> and portal = https://customer.dodopayments.com/login/<business id> once the product exists
+const proPrice=()=>PRICES[CFG.region]?money(PRICES[CFG.region]):"$9.99"; // shortcut: empty hides Upgrade. Set link = the https://buy.stripe.com/... Payment Link once it exists; portal stays empty (one-time purchase, Stripe emails the receipt)
 function paintPlan(){const pro=PROFILE?.plan==="pro";$("planName").textContent=pro?"Pro plan":"Free plan";
   const pr=proPrice(),where=PRICES[CFG.region]?` in ${RN.of(CFG.region)}`:"";
-  $("planNote").textContent=pro?"Thanks for backing Bubblestorm.":PAY.link?`Pro is ${pr}${where}. Checkout is run by Dodo Payments, so your card never touches Bubblestorm.`:"Pro is coming soon.";$("aUpgrade").textContent="Upgrade, "+pr;
+  $("planNote").textContent=pro?"Thanks for backing Bubblestorm.":PAY.link?`Pro is ${pr}${where}. Checkout is run by Stripe, so your card never touches Bubblestorm.`:"Pro is coming soon.";$("aUpgrade").textContent="Upgrade, "+pr;
   $("aUpgrade").hidden=pro||!PAY.link;$("aBilling").hidden=!pro||!PAY.portal}
 $("aUpgrade").onclick=()=>{if(!user||!PAY.link)return;const u=new URL(PAY.link);
-  u.search=new URLSearchParams({quantity:"1",email:user.email,disableEmail:"true",metadata_user_id:user.id,redirect_url:location.origin+location.pathname+"?checkout=1"});location.assign(u)};
+  u.search=new URLSearchParams({client_reference_id:user.id,prefilled_email:user.email});location.assign(u)}; // the link's after-payment redirect is /?checkout=paid
 $("aBilling").onclick=()=>window.open(PAY.portal,"_blank","noopener");
 {const q=new URLSearchParams(location.search);if(q.get("checkout")){history.replaceState(null,"",location.pathname);
-  q.get("status")==="succeeded"?(toast("Payment received. Pro turns on in a few seconds."),setTimeout(()=>user&&loadProfile(user),6000)):toast("The payment didn't go through. You can try again from Settings.")}}
-// first-run tour: six short cards, skippable, replayed from Settings
-const TAP=matchMedia("(hover:none)").matches,TOUR=[
-  {t:"Start with one idea",x:"Type a sentence at the top and press Start. Ideas grow out of it as circles.",el:"#seed"},
-  {t:TAP?"Tap a circle":"Hover a circle",x:`${TAP?"Tap":"Hover"} any idea to see its icons: open it, grow more ideas from it, lock it, or trash it.`},
-  {t:"Lock what you like",x:"Locked ideas stay. Ideas you leave alone fade after about 3 minutes and land in the strip at the bottom. Tap one there to bring it back.",el:"footer"},
-  {t:"Merge two ideas",x:"Drag one circle onto another, then pick Merge to combine them, or Attach to keep one as a satellite."},
-  {t:"See the Neural map",x:"Switch to Neural map to see how every idea grew and connects.",el:'[data-view="neural"]'},
-  {t:"Turn it into a plan",x:"Lock at least one idea. Simulate idea writes a one-page plan, and Slides downloads a deck.",el:"#simBtn"}];
-let tourI=-1;
-function tour(i){document.querySelector(".tour-hi")?.classList.remove("tour-hi");
+  q.get("checkout")==="paid"?(toast("Payment received. Pro turns on in a few seconds."),setTimeout(()=>user&&loadProfile(user),6000)):toast("The payment didn't go through. You can try again from Settings.")}}
+// first-run tour: each card unlocks Next only once its step is done; skippable, replayed from Settings
+const TAP=matchMedia("(hover:none)").matches,TF={},TOUR=[
+  {t:"Start with one idea",x:"Type a sentence at the top and press Start. Ideas grow out of it as circles.",el:"#seed",ok:()=>S.rootId!=null},
+  {t:"Add your own idea",x:"Tap + Your idea, type an idea of your own and press Add. It joins the board as a bubble.",el:"#addBtn",ok:()=>TF.mine},
+  {t:TAP?"Tap a circle":"Hover a circle",x:`${TAP?"Tap":"Hover"} any idea to see what you can do: Open, Grow more ideas from it, Lock it, or Trash it.`,top:1,ok:()=>TF.peek},
+  {t:"Lock what you like",x:"Press Lock on an idea you like. Locked ideas stay; the rest fade after about 3 minutes into the strip at the bottom.",top:1,ok:()=>[...S.live.values()].some(b=>b.gold)},
+  {t:"Merge two ideas",x:"Drag one circle onto another, then pick Merge to combine them, or Attach to keep one as a satellite.",top:1,ok:()=>TF.drop},
+  {t:"See the Neural map",x:"Switch to Neural map to see how every idea grew and connects.",el:'[data-view="neural"]',top:1,ok:()=>NM.on},
+  {t:"Pitch it to the board",x:"With a few locked ideas, Pitch to board has a panel of AI experts say whether they'd buy it. Simulate idea writes a one-page plan.",el:"#pitchBtn"}];
+document.addEventListener("pointerover",e=>{if(e.target.closest?.(".bub"))TF.peek=true});
+let tourI=-1,tourT=0;
+function tour(i){document.querySelector(".tour-hi")?.classList.remove("tour-hi");clearInterval(tourT);
   if(i<0||i>=TOUR.length){tourI=-1;$("tour").hidden=true;CFG.tourSeen=true;saveCfg();$("seed").focus();return}
-  tourI=i;const s=TOUR[i];$("tStep").textContent=`${i+1} of ${TOUR.length}`;$("tTitle").textContent=s.t;$("tText").textContent=s.x;
-  $("tBack").hidden=!i;$("tNext").textContent=i===TOUR.length-1?"Start brainstorming":"Next";if(s.el)document.querySelector(s.el)?.classList.add("tour-hi");$("tour").hidden=false;$("tNext").focus()}
+  tourI=i;const s=TOUR[i];$("tTitle").textContent=s.t;$("tText").textContent=s.x;$("tour").classList.toggle("top",!!s.top);
+  $("tBack").hidden=!i;$("tNext").textContent=i===TOUR.length-1?"Start brainstorming":"Next";if(s.el)document.querySelector(s.el)?.classList.add("tour-hi");$("tour").hidden=false;
+  const gate=()=>{const done=!s.ok||s.ok();$("tNext").disabled=!done;$("tStep").textContent=`${i+1} of ${TOUR.length}`+(done?"":" · do this step to unlock Next");return done};
+  if(gate())$("tNext").focus();else{(s.el&&document.querySelector(s.el))?.focus?.();tourT=setInterval(()=>{if(gate()){clearInterval(tourT);$("tNext").focus()}},300)}}
 $("tNext").onclick=()=>tour(tourI+1);$("tBack").onclick=()=>tour(tourI-1);$("tSkip").onclick=()=>tour(-1);
 $("tourBtn").onclick=()=>{togBoards(false);tour(0)};$("aTour").onclick=()=>{aP.hidden=true;tour(0)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&tourI>=0)tour(-1)});
