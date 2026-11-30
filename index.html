@@ -361,7 +361,8 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
 <div id="signin" class="gate" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="sTitle">Bubblestorm</h1></div><div class="atabs" id="sTabs" role="tablist"><button type="button" role="tab" id="tUp" aria-selected="true">Create account</button><button type="button" role="tab" id="tIn" aria-selected="false">Sign in</button></div><p id="sMsg" aria-live="polite"></p><form id="upForm" class="aform"><label>Full name<input id="uName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="uEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="uPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="uPass" aria-label="Show password">Show</button></div></label><label>What do you brainstorm for?<select id="uPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="uRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><button class="btn primary" type="submit" id="uGo">Create account</button><small>We email you a 6-digit code to confirm. You can change any of this later in Settings.</small></form><form id="codeForm" class="aform" hidden><label>6-digit code<input id="cCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000" data-msg="Enter the 6-digit code from the email." required></label><small class="lhint" id="cTo"></small><button class="btn primary" type="submit" id="cGo">Verify and continue</button><div class="arow"><button type="button" class="linkbtn" id="cResend">Resend code</button><button type="button" class="linkbtn" id="cBack">Change email</button></div></form><form id="inForm" class="aform" hidden><label>Email<input id="iEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="iPass" type="password" autocomplete="current-password" maxlength="72" required><button type="button" data-show="iPass" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="iGo">Sign in</button><button type="button" class="linkbtn" id="iForgot">Forgot password?</button></form><form id="pwForm" class="aform" hidden><label>New password<div class="pw"><input id="pNew" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="pNew" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="pGo">Save password</button></form><button type="button" class="linkbtn" id="sSkip">Not now</button></div>
 <div id="hello" class="gate" role="dialog" aria-modal="true" aria-labelledby="hTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1>Bubblestorm</h1></div><h2 class="gtitle" id="hTitle">Welcome</h2><p>Your account is ready. Take a quick hands-on tour, then keep brainstorming.</p><div class="hbtns"><button class="btn primary" id="hTour" type="button">Take the tour</button><button class="linkbtn" id="hGo" type="button">Skip, start brainstorming</button></div></div>
 <div id="tour" role="dialog" aria-labelledby="tTitle" hidden><p class="tstep" id="tStep"></p><h2 id="tTitle"></h2><p id="tText"></p><div class="trow"><button type="button" class="linkbtn" id="tSkip">Skip tour</button><button type="button" class="btn" id="tBack">Back</button><button type="button" class="btn primary" id="tNext">Next</button></div></div>
-<div id="acctPage" class="gate" role="dialog" aria-modal="true" aria-labelledby="aTitle" hidden><h2 id="aTitle" class="gtitle">Settings</h2><p id="aMsg" aria-live="polite"></p><section class="plan" aria-labelledby="planName"><div class="ptext"><b id="planName">Free plan</b><small id="planNote"></small></div><button class="btn primary" type="button" id="aUpgrade" hidden>Upgrade, $9.99</button><button class="btn" type="button" id="aBilling" hidden>Manage payment method</button></section><form id="aForm" class="aform"><label>Full name<input id="aName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="aEmail" type="email" readonly></label><label>What do you brainstorm for?<select id="aPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="aRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><fieldset class="aseg"><legend>Idea style</legend><label><input type="radio" name="aStyle" value="short" checked>Short</label><label><input type="radio" name="aStyle" value="detailed">Detailed</label></fieldset><small class="lhint">How long plans and site prompts are. Bubble ideas stay 2 to 4 words.</small><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><label>New password (optional)<div class="pw"><input id="aPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Leave blank to keep it"><button type="button" data-show="aPass" aria-label="Show password">Show</button></div></label><p class="tzline" id="aTz"></p><button class="btn primary" type="submit" id="aSave">Save changes</button></form><div class="arow"><button class="btn" type="button" id="aTour">Show tutorial</button><button class="btn" type="button" id="aOut">Sign out</button><button class="btn" type="button" id="aClose">Done</button></div></div>
+<div id="acctPage" class="gate" role="dialog" aria-modal="true" aria-labelledby="aTitle" hidden><h2 id="aTitle" class="gtitle">Settings</h2><p id="aMsg" aria-live="polite"></p><section class="plan" aria-labelledby="planName"><div class="ptext"><b id="planName">Free trial</b><small id="planNote"></small></div><button class="btn primary" type="button" id="aUpgrade" hidden>Unlock everything, $9.99</button><button class="btn" type="button" id="aBilling" hidden>Manage payment method</button></section><form id="aForm" class="aform"><label>Full name<input id="aName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="aEmail" type="email" readonly></label><label>What do you brainstorm for?<select id="aPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="aRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><fieldset class="aseg"><legend>Idea style</legend><label><input type="radio" name="aStyle" value="short" checked>Short</label><label><input type="radio" name="aStyle" value="detailed">Detailed</label></fieldset><small class="lhint">How long plans and site prompts are. Bubble ideas stay 2 to 4 words.</small><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><label>New password (optional)<div class="pw"><input id="aPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Leave blank to keep it"><button type="button" data-show="aPass" aria-label="Show password">Show</button></div></label><p class="tzline" id="aTz"></p><button class="btn primary" type="submit" id="aSave">Save changes</button></form><div class="arow"><button class="btn" type="button" id="aTour">Show tutorial</button><button class="btn" type="button" id="aOut">Sign out</button><button class="btn" type="button" id="aClose">Done</button></div></div>
+<div id="payPage" class="gate" role="dialog" aria-modal="true" aria-labelledby="payTitle" hidden><h2 id="payTitle" class="gtitle">Your free trial is used up</h2><p>Unlock everything for $9.99, one time. Keep making boards and pitches, and every board saves to your account.</p><button class="btn primary" type="button" id="payGo">Unlock everything, $9.99</button><button class="linkbtn" type="button" id="payNo">Not now</button><small>Checkout is run by Stripe, so your card never touches Bubblestorm.</small></div>
 <div class="app">
   <header>
     <div class="brand"><span class="sr">Bubblestorm</span><svg class="dotb" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><span aria-hidden="true">Bubblestorm</span></div>
@@ -565,7 +566,7 @@ let toastT;
 function undoable(b){toast("Deleted");const u=document.createElement("button");u.textContent="Undo";
   u.onclick=()=>{$("toast").hidden=true;if(S.live.has(b.id))return;const p=liveParent(b);const n=make(b.text,b.angle,p?.id??S.rootId,{id:b.id});n.x=b.x;n.y=b.y;stats()};$("toast").append(u)}
 function toast(msg){const t=$("toast"),m=document.createElement("span");m.className="tmsg";m.textContent=msg;t.replaceChildren(m);t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4200)}
-const ERR={not_granted:"Claude access wasn't allowed for this page, so new bubbles can't be generated.",sampling_disabled:"Claude isn't available on this account.",rate_limited:"Too many requests right now. Wait a moment, then tap again.",session_expired:"Sign in to Claude again to keep generating.",invalid_json:"The ideas came back garbled. Tap the bubble again.",refused:"The AI declined that one. Try a different bubble.",not_signed_in:"Sign in with your email to use the AI. It saves your boards too.",daily_limit:"You've used today's AI allowance. It resets at midnight UTC.",unavailable:"The AI is offline for a moment. Tap again shortly."};
+const ERR={not_granted:"Claude access wasn't allowed for this page, so new bubbles can't be generated.",sampling_disabled:"Claude isn't available on this account.",rate_limited:"Too many requests right now. Wait a moment, then tap again.",session_expired:"Sign in to Claude again to keep generating.",invalid_json:"The ideas came back garbled. Tap the bubble again.",refused:"The AI declined that one. Try a different bubble.",not_signed_in:"Sign in with your email to start your free trial.",trial_over:"Your free trial is used up. Unlock everything in Settings.",daily_limit:"You've used today's AI allowance. It resets at midnight UTC.",unavailable:"The AI is offline for a moment. Tap again shortly."};
 // every AI call writes in the chosen language and fits the chosen region
 const LN=new Intl.DisplayNames(["en"],{type:"language"}),RN=new Intl.DisplayNames(["en"],{type:"region"});
 const PURPOSE={work:"their work",study:"their studies",business:"their own business",personal:"personal projects"};
@@ -586,7 +587,7 @@ async function getSample(){if(S.sample===undefined){const raw=window.claude?awai
 let cloud=null;
 function cloudAI(){const call=async(p,o={},json)=>{const tok=(await sb.auth.getSession()).data.session?.access_token;if(!tok)throw{code:"not_signed_in"};
     let r,text="";try{r=await fetch(SB_URL+"/functions/v1/ai",{method:"POST",signal:o.signal,headers:{Authorization:"Bearer "+tok,apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({prompt:withLoc(p),json:!!json,tier:o.modelTier||"default"})});
-      if(!r.ok)throw{code:(await r.json().catch(()=>({}))).code||"unavailable"};
+      if(!r.ok){let c=(await r.json().catch(()=>({}))).code||"unavailable";if(c==="daily_limit"&&!paid()){c="trial_over";paywall()}throw{code:c}}
       const rd=r.body.getReader(),dec=new TextDecoder();for(;;){const {done,value}=await rd.read();if(done)break;const d=dec.decode(value,{stream:true});text+=d;o.onText?.({text,delta:d})}}
     catch(e){if(e?.name==="AbortError")throw{code:"cancelled",text};throw e?.code?{...e,text}:{code:"unavailable",text}}
     if(!text.trim())throw{code:"refused"};return text};
@@ -792,7 +793,7 @@ function reset(text,id){
   const r=make(text,null,null,{root:true,id});return r;
 }
 
-$("seedForm").onsubmit=e=>{e.preventDefault();const v=$("seed").value.trim();if(!v)return;$("sheet").hidden=true;closeMenu();S.plan="";boardId=newId();expand(reset(v))};
+$("seedForm").onsubmit=e=>{e.preventDefault();const v=$("seed").value.trim();if(!v||trialUsed("trialBoards"))return;if(user&&!paid()){CFG.trialBoards=1;saveCfg()}$("sheet").hidden=true;closeMenu();S.plan="";S.pitch=null;boardId=newId();expand(reset(v))};
 
 // physics + decay
 let last=performance.now();
@@ -932,12 +933,12 @@ $("pitchBtn").onclick=()=>{
 <small class="lhint" id="pbHint">Three people who've succeeded in your idea's field.</small><div class="pchips" id="pChips" hidden></div>
 <label class="ptext">Your pitch<textarea id="pText" rows="5" maxlength="900"></textarea></label><button class="btn primary" type="submit">Pitch to the board</button></form><div id="pOut"></div>`;
   const chips=$("pChips");for(const n of PERSONAS){const l=document.createElement("label");l.innerHTML=`<input type="checkbox" value="${n}">`;l.append(n);chips.append(l)}
-  $("pText").value=`${root.text}. ${gold.join(". ")}.`;
+  $("pText").value=`${root.text}. ${gold.join(". ")}.`;if(S.pitch?.r){$("pText").value=S.pitch.text;showPitch(S.pitch.r)}
   out.querySelector(".pitch").onchange=e=>{const pick=out.querySelector("[name=pb]:checked").value==="pick";chips.hidden=!pick;$("pbHint").textContent=pick?"Pick up to 3.":"Three people who've succeeded in your idea's field.";
     const on=chips.querySelectorAll(":checked");if(e.target.type==="checkbox"&&on.length>3)e.target.checked=false};
   out.querySelector(".pitch").onsubmit=e=>{e.preventDefault();pitch(root.text,gold)}};
 async function pitch(topic,gold){
-  const sample=await getSample();if(!sample){noAI();return}
+  const sample=await getSample();if(!sample){noAI();return}if(trialUsed("trialPitch"))return;
   const text=$("pText").value.trim(),picked=[...$("pChips").querySelectorAll(":checked")].map(c=>c.value),pick=!$("pChips").hidden;
   if(!text){$("pText").focus();return}if(pick&&!picked.length){toast("Pick at least one board member.");return}
   const po=$("pOut");po.innerHTML="<p style='color:var(--soft)'>The board is listening…</p>";
@@ -949,15 +950,17 @@ Their pitch: """${text}"""
 Board: ${pick?`one member for each of these personalities, in this order: ${JSON.stringify(picked)}`:"three different people who have each been successful in the field this idea belongs to (for example a founder, an investor and a buyer from that industry)"}.
 Every member is an invented person: never a real or famous person. React honestly in character; at least one member should push back if the idea has a real weakness.
 Return JSON only: {"members":[{"name":"first and last name","role":"one short line, e.g. Former CEO of a meal-kit startup","verdict":"buy" or "pass","reaction":"2 or 3 sentences in their voice","question":"the one question they'd want answered"}],"advice":"one sentence: the single change that would win over the doubters"}`;
-  try{const r=await sample.json(prompt,{signal:my.signal,cache:false});const ms=(Array.isArray(r?.members)?r.members:[]).slice(0,6);if(!ms.length)throw{code:"invalid_json"};
+  try{const r=await sample.json(prompt,{signal:my.signal,cache:false});if(!(Array.isArray(r?.members)&&r.members.length))throw{code:"invalid_json"};
+    S.pitch={text,r};if(!paid()){CFG.trialPitch=1;saveCfg()}saveBoard(true);const h=showPitch(r);w.done();h.scrollIntoView({block:"start",behavior:"smooth"})}
+  catch(e){po.innerHTML="";w.fail(e?.code==="cancelled"?"Stopped":"Didn't finish. Pitch again.");if(e?.code!=="cancelled")toast(ERR[e?.code]||"The board couldn't answer. Try the pitch again.")}
+  finally{if(simCtl===my){$("stopBtn").hidden=true;S.busy=false;stats()}}}
+function showPitch(r){const po=$("pOut"),ms=r.members.slice(0,6);
     const yes=ms.filter(m=>m.verdict==="buy").length,h=document.createElement("h3");h.textContent=`${yes} of ${ms.length} would buy`;po.replaceChildren(h);
     for(const m of ms){const c=document.createElement("section");c.className="pmem";const top=document.createElement("div"),n=document.createElement("b"),v=document.createElement("span");
       n.textContent=String(m.name||"Board member");v.className="pv "+(m.verdict==="buy"?"buy":"pass");v.textContent=m.verdict==="buy"?"Buy":"Pass";top.append(n,v);
       const ro=document.createElement("small"),re=document.createElement("p"),q=document.createElement("p");ro.textContent=String(m.role||"");re.textContent=String(m.reaction||"");q.className="pq";q.textContent=m.question?"Asks: "+m.question:"";
       c.append(top,ro,re,q);po.append(c)}
-    if(r.advice){const a=document.createElement("p");a.className="padv";a.textContent="To win them over: "+r.advice;po.append(a)}w.done();h.scrollIntoView({block:"start",behavior:"smooth"})}
-  catch(e){po.innerHTML="";w.fail(e?.code==="cancelled"?"Stopped":"Didn't finish. Pitch again.");if(e?.code!=="cancelled")toast(ERR[e?.code]||"The board couldn't answer. Try the pitch again.")}
-  finally{if(simCtl===my){$("stopBtn").hidden=true;S.busy=false;stats()}}}
+    if(r.advice){const a=document.createElement("p");a.className="padv";a.textContent="To win them over: "+r.advice;po.append(a)}return h}
 function askPrompt(){const d=document.createElement("div");d.className="fask";d.style.marginTop="16px";
   const q=document.createElement("p");q.textContent="Generate a build prompt for this idea?";
   const y=document.createElement("button");y.type="button";y.dataset.a="gen";y.textContent="Yes";y.onclick=()=>sitePrompt();
@@ -1058,7 +1061,7 @@ let user=null,boardId=null,savedKey="",savedAt=0;
 const newId=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 function localBoards(){try{return JSON.parse(localStorage.getItem("bs-boards")||"{}")}catch{return {}}}
 function snapshot(){const root=S.all.get(S.rootId);if(!root)return null;
-  return {v:1,seq:S.seq,plan:S.plan||"",
+  return {v:1,seq:S.seq,plan:S.plan||"",pitch:S.pitch||null,
     nodes:[...S.live.values()].filter(b=>!b.pendingMerge).map(b=>({id:b.id,text:b.text,angle:b.angle,parent:b.parent,parent2:b.parent2,gold:b.gold,root:b.root,type:b.type,host:b.host??null,life:+b.life.toFixed(2),x:Math.round(b.x),y:Math.round(b.y)})),
     compost:[...S.all.values()].filter(b=>b.composted).map(b=>({id:b.id,text:b.text,angle:b.angle,parent:b.parent}))}}
 async function saveBoard(force){
@@ -1067,7 +1070,7 @@ async function saveBoard(force){
   if(!force&&key===savedKey&&Date.now()-savedAt<60000)return;
   const title=S.all.get(S.rootId).text,updated=new Date().toISOString();
   const all=localBoards();all[boardId]={title,updated,data:d};try{localStorage.setItem("bs-boards",JSON.stringify(all));localStorage.setItem("bs-last",boardId)}catch{}
-  if(sb&&user){const {error}=await sb.from("boards").upsert({id:boardId,user_id:user.id,title,data:d,updated_at:updated});if(error){console.warn(error);toast("Couldn't save to the cloud. It's still saved on this device.")}}
+  if(sb&&user&&paid()){const {error}=await sb.from("boards").upsert({id:boardId,user_id:user.id,title,data:d,updated_at:updated});if(error){console.warn(error);toast("Couldn't save to the cloud. It's still saved on this device.")}}
   savedKey=key;savedAt=Date.now();
 }
 setInterval(()=>saveBoard(false),5000);addEventListener("pagehide",()=>saveBoard(true));
@@ -1077,18 +1080,18 @@ function restore(id,d){
   for(const n of d.nodes.filter(n=>!n.root).sort((a,b)=>a.id-b.id)){const b=make(n.text,n.angle,n.parent,{id:n.id,parent2:n.parent2,type:n.type,host:n.host??null});
     Object.assign(b,{x:n.x,y:n.y,life:n.life??1,born:0});if(n.gold){b.gold=true;b.el.classList.add("gold")}}
   for(const c of [...(d.compost||[])].reverse()){const b={...c,parent2:null,gold:false,root:false,life:1,x:0,y:0,vx:0,vy:0,dead:true,composted:true};S.all.set(b.id,b);compostChip(b)}
-  S.seq=Math.max(S.seq,d.seq||0);S.plan=d.plan||"";S.started=true;$("seed").value="";stats();
+  S.seq=Math.max(S.seq,d.seq||0);S.plan=d.plan||"";S.pitch=d.pitch||null;S.started=true;$("seed").value="";stats();
   savedKey="";savedAt=Date.now();
 }
 async function listBoards(){
   const loc=Object.entries(localBoards()).map(([id,v])=>({id,...v}));
-  if(sb&&user){const {data,error}=await sb.from("boards").select("id,title,updated_at,data").order("updated_at",{ascending:false}).limit(50);
+  if(sb&&user&&paid()){const {data,error}=await sb.from("boards").select("id,title,updated_at,data").order("updated_at",{ascending:false}).limit(50);
     if(error)toast("Couldn't reach your cloud boards. Showing this device only.");
     else for(const r of data){const l=loc.find(x=>x.id===r.id);if(!l)loc.push({id:r.id,title:r.title,updated:r.updated_at,data:r.data});else if(r.updated_at>l.updated)Object.assign(l,{updated:r.updated_at,data:r.data})}}
   return loc.sort((a,b)=>b.updated.localeCompare(a.updated));
 }
 async function paintBoards(){
-  $("acct").textContent=!sb?"Saved on this device.":user?`Signed in as ${PROFILE?.name||user.user_metadata?.name||user.email}. Boards save to your account.`:"Saved on this device. Create a free account to use the AI and keep boards on every device.";
+  $("acct").textContent=!sb?"Saved on this device.":user?`Signed in as ${PROFILE?.name||user.user_metadata?.name||user.email}. ${paid()?" Boards save to your account.":" Your trial board stays in this browser. Unlock everything to save boards to your account."}`:"Saved on this device. Create an account to start your free trial.";
   $("signForm").hidden=!sb||!!user;$("acctBtn").hidden=!user;
   const ul=$("boardList");ul.innerHTML="";const list=await listBoards();
   if(!list.length){const li=document.createElement("li");li.className="acct";li.textContent="No boards yet. Write a sentence and press Start.";ul.append(li)}
@@ -1103,7 +1106,7 @@ bBtn.onclick=e=>{e.stopPropagation();togBoards(bP.hidden)};
 document.addEventListener("pointerdown",e=>{if(!bP.hidden&&!bP.contains(e.target)&&!bBtn.contains(e.target))togBoards(false)});
 $("newBoard").onclick=()=>{saveBoard(true);togBoards(false);$("seed").value="";$("seed").focus();toast("Write a sentence and press Start. This board stays saved.")};
 $("pUp").onclick=()=>{togBoards(false);showSignin()};$("pIn").onclick=()=>{togBoards(false);showSignin("",false,true)};
-const sP=$("signin"),aP=$("acctPage"),S_HI="Create a free account to use the AI and keep your boards on every device.";
+const sP=$("signin"),aP=$("acctPage"),S_HI="Create an account to start your free trial: 1 board and 1 pitch.";
 const isAdmin=em=>(em||"").trim().toLowerCase()===ADMIN_EMAIL,ADMIN_MSG="That email is for the admin dashboard, not this site. Use another email.";
 const busy=(b,on,t)=>{b.disabled=on;b.textContent=t};
 const authErr=e=>{const t=(e.code||"")+" "+(e.message||"");return e.status===429?"Too many tries. Wait a minute, then try again.":/already|exists/i.test(t)?"That email already has an account. Sign in instead.":/invalid_credentials|invalid login/i.test(t)?"Wrong email or password.":/not_confirmed|not confirmed/i.test(t)?"Confirm your email first, then sign in.":/weak|password/i.test(t)?"Pick a stronger password: at least 8 characters.":"Something went wrong. Check your details and try again."};
@@ -1170,21 +1173,25 @@ $("aForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;cons
   let {error}=await saveProfile({name:$("aName").value.trim(),purpose:$("aPurpose").value,role:$("aRole").value.trim(),idea_style:style,lang:CFG.lang,region:CFG.region,time_zone:TZ||null});
   if(!error){CFG.style=style;saveCfg();if(pw)({error}=await sb.auth.updateUser({password:pw}))}
   busy(b,false,"Save changes");if(error)return aNote(error.code==="23514"?"One of the fields isn't valid. Check it and try again.":authErr(error),true);$("aPass").value="";aNote("Saved.");paintBoards()};
-// Pro: a Stripe Payment Link (hosted checkout); card details never reach this page or the database
+// Paywall: one version; a free trial, then a one-time $9.99 Stripe Payment Link (hosted checkout); card details never reach this page or the database
 const PAY={link:"https://buy.stripe.com/cNi5kE4kd9U41DR4eJak000",portal:""}; 
 // one price for everyone for now (Sir, Nov 30). To add a country later: a currency price on the Stripe price plus e.g. IN:["INR",299] here
 const PRICES={};
 const money=([c,n])=>{const o={style:"currency",currency:c,maximumFractionDigits:n%1?2:0};try{return new Intl.NumberFormat(CFG.lang+"-"+CFG.region,o).format(n)}catch{return new Intl.NumberFormat("en",o).format(n)}};
 const proPrice=()=>PRICES[CFG.region]?money(PRICES[CFG.region]):"$9.99"; // shortcut: empty hides Upgrade. Set link = the https://buy.stripe.com/... Payment Link once it exists; portal stays empty (one-time purchase, Stripe emails the receipt)
-function paintPlan(){const pro=PROFILE?.plan==="pro";$("planName").textContent=pro?"Pro plan":"Free plan";
+const paid=()=>PROFILE?.plan==="pro";
+function trialUsed(k){if(!sb||window.claude||paid()||!CFG[k])return false;paywall();return true} // shortcut: counted per browser; the database caps trial AI use per account too
+function paywall(){$("payGo").textContent="Unlock everything, "+proPrice();$("payPage").hidden=false;$("payGo").focus()}
+function paintPlan(){const p=paid();$("planName").textContent=p?"Full access":"Free trial";
   const pr=proPrice(),where=PRICES[CFG.region]?` in ${RN.of(CFG.region)}`:"";
-  $("planNote").textContent=pro?"Thanks for backing Bubblestorm.":PAY.link?`Pro is ${pr}${where}. Checkout is run by Stripe, so your card never touches Bubblestorm.`:"Pro is coming soon.";$("aUpgrade").textContent="Upgrade, "+pr;
-  $("aUpgrade").hidden=pro||!PAY.link;$("aBilling").hidden=!pro||!PAY.portal}
-$("aUpgrade").onclick=()=>{if(!user||!PAY.link)return;const u=new URL(PAY.link);
-  u.search=new URLSearchParams({client_reference_id:user.id,prefilled_email:user.email});location.assign(u)}; // the link's after-payment redirect is /?checkout=paid
+  $("planNote").textContent=p?"Everything is unlocked and your boards save to your account. Thanks for backing Bubblestorm.":`Your trial includes 1 board and 1 pitch. ${pr}${where}, once, unlocks everything and saves your boards to your account. Checkout is run by Stripe, so your card never touches Bubblestorm.`;$("aUpgrade").textContent="Unlock everything, "+pr;
+  $("aUpgrade").hidden=p||!PAY.link;$("aBilling").hidden=!p||!PAY.portal}
+function checkout(){if(!PAY.link)return;if(!user){$("payPage").hidden=true;showSignin();return}const u=new URL(PAY.link);
+  u.search=new URLSearchParams({client_reference_id:user.id,prefilled_email:user.email});location.assign(u)} // the link's after-payment redirect is /?checkout=paid
+$("aUpgrade").onclick=$("payGo").onclick=checkout;$("payNo").onclick=()=>{$("payPage").hidden=true};
 $("aBilling").onclick=()=>window.open(PAY.portal,"_blank","noopener");
 {const q=new URLSearchParams(location.search);if(q.get("checkout")){history.replaceState(null,"",location.pathname);
-  q.get("checkout")==="paid"?(toast("Payment received. Pro turns on in a few seconds."),setTimeout(()=>user&&loadProfile(user),6000)):toast("The payment didn't go through. You can try again from Settings.")}}
+  q.get("checkout")==="paid"?(toast("Payment received. Your account unlocks in a few seconds."),setTimeout(()=>user&&loadProfile(user).then(()=>saveBoard(true)),6000)):toast("The payment didn't go through. You can try again from Settings.")}}
 // first-run tour: each card unlocks Next only once its step is done; skippable, replayed from Settings
 const TAP=matchMedia("(hover:none)").matches,TF={},TOUR=[
   {t:"Start with one idea",x:"Type a sentence at the top and press Start. Ideas grow out of it as circles.",el:"#seed",ok:()=>S.rootId!=null},
