@@ -88,6 +88,8 @@ main{background:radial-gradient(circle,#1d1d1d 1px,transparent 1.6px) 0 0/22px 2
 .note b{font-weight:400}
 .note.hint{top:auto;bottom:26px;left:max(20px,env(safe-area-inset-left,0px));right:120px;text-align:left;font-family:var(--ui);font-size:13px;color:var(--soft);padding:0}
 .note.hint b{font-weight:400}
+@media (min-width:641px){.note.hint{right:470px;line-height:1.4}} /* leaves room for the colour key on the right */
+@media (min-width:641px) and (max-width:1000px){.note.hint{display:none}}
 #sentence{all:unset;position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:3;max-width:min(90%,38ch);text-align:center;cursor:pointer;font-family:var(--script);font-weight:900;font-size:clamp(20px,2.6vw,30px);line-height:1.55;color:var(--ink);padding:0 12px;text-wrap:balance;background:var(--board)}
 #sentence:focus-visible{outline:2px solid var(--ink)}
 #sentence.loading{animation:breathe 1s ease-in-out infinite}
@@ -184,7 +186,8 @@ footer{padding-block:8px;padding-left:max(20px,env(safe-area-inset-left,0px));pa
   background:linear-gradient(var(--frame-hi),var(--frame) 70%,var(--frame-lo));border-top:1px solid var(--frame-lo)}
 .ftitle{font:600 13px var(--ui);color:var(--frame-text);white-space:nowrap}
 #compost{display:flex;gap:8px;overflow-x:auto;flex:1;min-width:0;padding-block:2px}
-#compost:empty::after{content:"Faded ideas land here. Tap one to bring it back.";color:var(--frame-text);opacity:.8;font:13px var(--ui);white-space:nowrap}
+#compost:empty::after{content:"Faded ideas land here. Tap one to bring it back.";color:var(--frame-text);opacity:.8;font:13px/1.35 var(--ui)}
+@media (max-width:640px){#compost:empty::after{content:"Faded ideas land here. Tap to restore."}}
 .seedchip{font:13px var(--ui);min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--frame-lo);background:var(--board);color:var(--ink);cursor:pointer;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;flex:none}
 #sheet{position:absolute;top:0;right:0;bottom:0;width:min(500px,100%);background:var(--board);border-left:1px solid var(--rule);z-index:5;display:flex;flex-direction:column;box-shadow:-24px 0 40px -30px rgba(30,40,60,.5)}
 .sheet-head{display:flex;gap:8px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--rule)}
@@ -197,8 +200,11 @@ footer{padding-block:8px;padding-left:max(20px,env(safe-area-inset-left,0px));pa
 #simOut ul{margin:0 0 6px;padding-left:20px}
 .ingredients{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
 .ingredients span{font-size:15px;padding:2px 10px 3px;border-radius:999px;background:var(--ink);color:var(--board)}
-#toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--board);padding:6px 6px 6px 16px;min-height:32px;border-radius:999px;font:500 14px/1.3 var(--ui);z-index:6;max-width:90%;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px -10px var(--shade)}
+#toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:min(520px,calc(100% - 32px));box-sizing:border-box;background:var(--ink);color:var(--board);padding:6px 6px 6px 16px;min-height:32px;border-radius:999px;font:500 14px/1.3 var(--ui);z-index:6;max-width:90%;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px -10px var(--shade)}
 #toast:not(:has(button)){padding-right:16px}
+#toast .tmsg{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#toast button{flex:none}
+body:has(#toast:not([hidden])) #typeKey{visibility:hidden}
 #toast button{font:600 14px var(--ui);color:var(--board);background:transparent;border:0;border-left:1px solid color-mix(in srgb,var(--board) 30%,transparent);padding:4px 12px;min-height:32px;cursor:pointer}
 @media (max-width:560px){.brand{font-size:23px}.stats{width:100%}}
 @media (prefers-reduced-motion:reduce){.bub.blink .ring,.bub.loading .txt,.pop,#sentence.loading,.bub.tremble,#trash.ate{animation:none}#trash .lid{transition:none}}
@@ -325,12 +331,31 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
 .gate .gtitle{margin:0;font:900 clamp(32px,6vw,52px)/1 var(--script)}
 .gate .arow{display:flex;gap:12px;align-items:center;justify-content:center;width:min(400px,100%)}
 .gate .arow .btn{flex:1;margin:0}
+#cCode{font-size:26px;letter-spacing:.45em;text-align:center;padding-left:.45em}
+.gate .aform .arow{width:100%;justify-content:space-between}
+#hello .hbtns{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(320px,100%)}#hello .hbtns .btn{width:100%}
+.plan{display:flex;flex-wrap:wrap;align-items:center;gap:12px;width:min(400px,100%);box-sizing:border-box;padding:14px 16px;border:1px solid var(--graphite);border-radius:16px;text-align:left}
+.plan .ptext{flex:1 1 180px;display:flex;flex-direction:column;gap:2px}.plan b{font:700 15px var(--ui)}.plan small{font:12px/1.5 var(--ui);color:var(--soft)}
+.plan .btn{flex:1 1 auto;margin:0}
+#tour{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:25;width:min(420px,calc(100% - 32px));box-sizing:border-box;padding:18px 18px 12px;background:#0b0b0b;border:1px solid var(--graphite);border-radius:20px;box-shadow:0 20px 50px -20px #000;color:var(--ink);font-family:var(--ui)}
+#tour[hidden]{display:none}
+#tour .tstep{margin:0 0 6px;font:700 12px var(--ui);color:var(--soft)}
+#tour h2{margin:0 0 6px;font:700 18px/1.3 var(--ui)}
+#tour #tText{margin:0 0 12px;font:14px/1.55 var(--ui);color:var(--soft)}
+#tour .trow{display:flex;align-items:center;gap:8px}#tour .trow .linkbtn{margin-right:auto;padding-left:0}
+#tour .btn{min-height:40px;padding:0 16px}
+#tour .linkbtn{background:none;border:0;color:var(--soft);font:13px var(--ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.tour-hi{outline:2px solid var(--ink) !important;outline-offset:5px;border-radius:14px;animation:tourpulse 1.6s ease-in-out infinite}
+@keyframes tourpulse{50%{outline-color:transparent}}
+@media (prefers-reduced-motion:reduce){.tour-hi{animation:none}}
 @media (max-width:420px){.gate .aform .two{grid-template-columns:1fr}.gate{justify-content:flex-start;overflow-y:auto;padding-top:40px}.gate .wmark{font-size:44px}}
 </style>
 
 <div id="welcome" class="gate" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="wTitle">Bubblestorm</h1></div><p>Type one idea. Watch it branch into a board you can grow, question, and stress-test.</p><button class="btn primary" id="wGo" type="button">Get started</button></div>
-<div id="signin" class="gate" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="sTitle">Bubblestorm</h1></div><div class="atabs" id="sTabs" role="tablist"><button type="button" role="tab" id="tUp" aria-selected="true">Create account</button><button type="button" role="tab" id="tIn" aria-selected="false">Sign in</button></div><p id="sMsg" aria-live="polite"></p><form id="upForm" class="aform"><label>Full name<input id="uName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="uEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="uPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="uPass" aria-label="Show password">Show</button></div></label><label>What do you brainstorm for?<select id="uPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="uRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><button class="btn primary" type="submit" id="uGo">Create account</button><small>You can change any of this later in Settings.</small></form><form id="inForm" class="aform" hidden><label>Email<input id="iEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="iPass" type="password" autocomplete="current-password" maxlength="72" required><button type="button" data-show="iPass" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="iGo">Sign in</button><button type="button" class="linkbtn" id="iForgot">Forgot password?</button></form><form id="pwForm" class="aform" hidden><label>New password<div class="pw"><input id="pNew" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="pNew" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="pGo">Save password</button></form><button type="button" class="linkbtn" id="sSkip">Not now</button></div>
-<div id="acctPage" class="gate" role="dialog" aria-modal="true" aria-labelledby="aTitle" hidden><h2 id="aTitle" class="gtitle">Settings</h2><p id="aMsg" aria-live="polite"></p><form id="aForm" class="aform"><label>Full name<input id="aName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="aEmail" type="email" readonly></label><label>What do you brainstorm for?<select id="aPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="aRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><fieldset class="aseg"><legend>Idea style</legend><label><input type="radio" name="aStyle" value="short" checked>Short</label><label><input type="radio" name="aStyle" value="detailed">Detailed</label></fieldset><small class="lhint">How long plans and site prompts are. Bubble ideas stay 2 to 4 words.</small><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><label>New password (optional)<div class="pw"><input id="aPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Leave blank to keep it"><button type="button" data-show="aPass" aria-label="Show password">Show</button></div></label><p class="tzline" id="aTz"></p><button class="btn primary" type="submit" id="aSave">Save changes</button></form><div class="arow"><button class="btn" type="button" id="aOut">Sign out</button><button class="btn" type="button" id="aClose">Done</button></div></div>
+<div id="signin" class="gate" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="sTitle">Bubblestorm</h1></div><div class="atabs" id="sTabs" role="tablist"><button type="button" role="tab" id="tUp" aria-selected="true">Create account</button><button type="button" role="tab" id="tIn" aria-selected="false">Sign in</button></div><p id="sMsg" aria-live="polite"></p><form id="upForm" class="aform"><label>Full name<input id="uName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="uEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="uPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="uPass" aria-label="Show password">Show</button></div></label><label>What do you brainstorm for?<select id="uPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="uRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><button class="btn primary" type="submit" id="uGo">Create account</button><small>We email you a 6-digit code to confirm. You can change any of this later in Settings.</small></form><form id="codeForm" class="aform" hidden><label>6-digit code<input id="cCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000" data-msg="Enter the 6-digit code from the email." required></label><small class="lhint" id="cTo"></small><button class="btn primary" type="submit" id="cGo">Verify and continue</button><div class="arow"><button type="button" class="linkbtn" id="cResend">Resend code</button><button type="button" class="linkbtn" id="cBack">Change email</button></div></form><form id="inForm" class="aform" hidden><label>Email<input id="iEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="iPass" type="password" autocomplete="current-password" maxlength="72" required><button type="button" data-show="iPass" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="iGo">Sign in</button><button type="button" class="linkbtn" id="iForgot">Forgot password?</button></form><form id="pwForm" class="aform" hidden><label>New password<div class="pw"><input id="pNew" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="pNew" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="pGo">Save password</button></form><button type="button" class="linkbtn" id="sSkip">Not now</button></div>
+<div id="hello" class="gate" role="dialog" aria-modal="true" aria-labelledby="hTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1>Bubblestorm</h1></div><h2 class="gtitle" id="hTitle">Welcome</h2><p>Your account is ready. Take a 30-second tour, then type your first idea.</p><div class="hbtns"><button class="btn primary" id="hTour" type="button">Take the tour</button><button class="linkbtn" id="hGo" type="button">Skip, start brainstorming</button></div></div>
+<div id="tour" role="dialog" aria-labelledby="tTitle" hidden><p class="tstep" id="tStep"></p><h2 id="tTitle"></h2><p id="tText"></p><div class="trow"><button type="button" class="linkbtn" id="tSkip">Skip tour</button><button type="button" class="btn" id="tBack">Back</button><button type="button" class="btn primary" id="tNext">Next</button></div></div>
+<div id="acctPage" class="gate" role="dialog" aria-modal="true" aria-labelledby="aTitle" hidden><h2 id="aTitle" class="gtitle">Settings</h2><p id="aMsg" aria-live="polite"></p><section class="plan" aria-labelledby="planName"><div class="ptext"><b id="planName">Free plan</b><small id="planNote"></small></div><button class="btn primary" type="button" id="aUpgrade" hidden>Upgrade, $9.99</button><button class="btn" type="button" id="aBilling" hidden>Manage payment method</button></section><form id="aForm" class="aform"><label>Full name<input id="aName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="aEmail" type="email" readonly></label><label>What do you brainstorm for?<select id="aPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="aRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><fieldset class="aseg"><legend>Idea style</legend><label><input type="radio" name="aStyle" value="short" checked>Short</label><label><input type="radio" name="aStyle" value="detailed">Detailed</label></fieldset><small class="lhint">How long plans and site prompts are. Bubble ideas stay 2 to 4 words.</small><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><label>New password (optional)<div class="pw"><input id="aPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Leave blank to keep it"><button type="button" data-show="aPass" aria-label="Show password">Show</button></div></label><p class="tzline" id="aTz"></p><button class="btn primary" type="submit" id="aSave">Save changes</button></form><div class="arow"><button class="btn" type="button" id="aTour">Show tutorial</button><button class="btn" type="button" id="aOut">Sign out</button><button class="btn" type="button" id="aClose">Done</button></div></div>
 <div class="app">
   <header>
     <div class="brand"><span class="sr">Bubblestorm</span><svg class="dotb" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><span aria-hidden="true">Bubblestorm</span></div>
@@ -350,6 +375,7 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
       <div style="display:flex;gap:8px"><button class="btn" id="newBoard" type="button">New board</button><button class="btn" id="acctBtn" type="button" hidden>Account settings</button></div>
       <hr class="set-sep">
       <div class="set-row"><label for="fadeOn">Fade unused ideas</label><input type="checkbox" id="fadeOn" class="switch" checked></div>
+      <div class="set-row"><span>Quick tour</span><button class="btn" id="tourBtn" type="button">Show tutorial</button></div>
     </div>
     <div class="stats"><span><b id="sLive">0</b> open</span><span><b id="sGold">0</b> locked</span><span hidden><b id="sSeed">0</b></span></div>
     <button class="btn" id="addBtn" type="button" aria-expanded="false" title="Add your own idea" aria-label="Add your own idea">+</button>
@@ -401,7 +427,7 @@ const FULL="The board is full. Trash a circle to make room, or let unused ones f
 function openCount(){let n=0;for(const b of S.live.values())if(!b.root&&!b.gold)n++;return n}
 const CFG={fade:true};CFG.lang="en";CFG.region="US";try{const l=new Intl.Locale((navigator.language||"en-US").split("@")[0]),m=l.maximize();CFG.lang=l.language;CFG.region=m.region||"US"}catch{} // defaults from the browser, overridden by saved choice
 try{Object.assign(CFG,JSON.parse(localStorage.getItem("bs-cfg")||"{}"))}catch{} // per-viewer preference
-const DECAY_OF=()=>1/75; // fixed: an untouched idea fades out over about 75 seconds
+const DECAY_OF=()=>1/180; // an untouched idea fades out over about 3 minutes
 
 function scale(){const w=board.clientWidth,h=board.clientHeight,fit=Math.max(.62,Math.min(1.6,Math.min(w/820,h/620)));
   // shrink everything as the board fills up so bubbles always have room
@@ -411,7 +437,7 @@ function rFor(n){const ph=board.clientWidth<600;return Math.max(ph?28:42,Math.mi
 function baseR(b){return b.root?30:rFor([...S.live.values()].filter(c=>!c.root).length)}
 // would k more circles fit on this screen without overlapping? hex packing ~1.15/D² per area, kept at .8 of that for the physics
 function fits(k){const n=[...S.live.values()].filter(c=>!c.root).length+k,sen=$("sentence"),top=sen.hidden?0:sen.offsetTop+sen.offsetHeight,r=rFor(n);
-  return n*(2*r+12)**2<=board.clientWidth*Math.max(0,board.clientHeight-top-86)*.92}
+  return n*(2*r+12)**2<=board.clientWidth*Math.max(0,board.clientHeight-top-(board.clientWidth<=640?104:86))*.92}
 function kidR(b){return Math.max(24,baseR(b)*.55)}
 // attached ideas are small satellites; a circle grows a little with each idea attached (weight), up to five
 function radius(b){if(b.root)return 30*scale();if(b.host!=null)return kidR(b);return (b.gold?baseR(b):baseR(b)*(.6+.4*b.life))*(1+.12*Math.min(5,b.nk||0))}
@@ -517,7 +543,7 @@ function syncHov(b){const el=b.el;if(!el)return;const l=el.querySelector('.hov [
   for(const k of ["r","l","b","t"]){const q=sides[k],out=q[0]<br.left||q[2]>br.right||q[1]<br.top||q[3]>br.bottom,v=hits(q)+(out?100:0);if(v<score){score=v;best=k}if(!v)break}
   for(const k of ["l","t","b"])el.classList.toggle("side-"+k,best===k)}
 function toggleGold(b){
-  b.gold=!b.gold;b.life=1;b.el.classList.toggle("gold",b.gold);if(!b.gold)b.born=performance.now(); // unlocked: free to drift back
+  b.gold=!b.gold;b.goldAt=performance.now();b.life=1;b.el.classList.toggle("gold",b.gold);if(!b.gold)b.born=performance.now(); // unlocked: free to drift back
   start();stats();
 }
 
@@ -533,7 +559,7 @@ function start(){if(!S.started){S.started=true;if(S.example)$("note").innerHTML=
 let toastT;
 function undoable(b){toast("Deleted");const u=document.createElement("button");u.textContent="Undo";
   u.onclick=()=>{$("toast").hidden=true;if(S.live.has(b.id))return;const p=liveParent(b);const n=make(b.text,b.angle,p?.id??S.rootId,{id:b.id});n.x=b.x;n.y=b.y;stats()};$("toast").append(u)}
-function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4200)}
+function toast(msg){const t=$("toast"),m=document.createElement("span");m.className="tmsg";m.textContent=msg;t.replaceChildren(m);t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4200)}
 const ERR={not_granted:"Claude access wasn't allowed for this page, so new bubbles can't be generated.",sampling_disabled:"Claude isn't available on this account.",rate_limited:"Too many requests right now. Wait a moment, then tap again.",session_expired:"Sign in to Claude again to keep generating.",invalid_json:"The ideas came back garbled. Tap the bubble again.",refused:"The AI declined that one. Try a different bubble.",not_signed_in:"Sign in with your email to use the AI. It saves your boards too.",daily_limit:"You've used today's AI allowance. It resets at midnight UTC.",unavailable:"The AI is offline for a moment. Tap again shortly."};
 // every AI call writes in the chosen language and fits the chosen region
 const LN=new Intl.DisplayNames(["en"],{type:"language"}),RN=new Intl.DisplayNames(["en"],{type:"region"});
@@ -650,7 +676,7 @@ Reply with only JSON like {"related":[["1","2"]],"overlap":[["3","4"]]}`,{modelT
   const ok=q=>Array.isArray(q)&&q.length===2&&q.every(id=>S.live.has(+id))&&q[0]!==q[1];
   S.rel=(Array.isArray(res?.related)?res.related:[]).filter(ok).map(q=>q.map(Number));S.relOf=new Set(S.rel.flat());
   const ov=(Array.isArray(res?.overlap)?res.overlap:[]).find(ok);if(!ov)return;
-  const [a,c]=ov.map(id=>S.live.get(+id));toast(`“${a.text}” and “${c.text}” overlap.`);const u=document.createElement("button");u.textContent="Merge";
+  const [a,c]=ov.map(id=>S.live.get(+id));const n=innerWidth<=640?14:22,cut=x=>x.length>n?x.slice(0,n-1).trimEnd()+"…":x;toast(`“${cut(a.text)}” and “${cut(c.text)}” overlap`);const u=document.createElement("button");u.textContent="Merge";
   u.onclick=()=>{$("toast").hidden=true;if(S.live.has(a.id)&&S.live.has(c.id))merge(a,c)};$("toast").append(u);clearTimeout(toastT);toastT=setTimeout(()=>$("toast").hidden=true,9000)}
 // a full board stays readable: past 25 main circles (14 on phone) the oldest childless ideas tuck into their parent as satellites; drag one out to free it
 function tidy(){if(board.clientWidth<600)return; // phone already stops at "board is full"; orbits need room it lacks
@@ -768,8 +794,13 @@ let last=performance.now();
 function frame(t){
   const dt=Math.min(.05,(t-last)/1000);last=t;
   const sen=$("sentence"),top=sen.hidden?0:sen.offsetTop+sen.offsetHeight; // circles stay below the written sentence
-  let gt=0;for(const g of S.live.values())if(g.gold)gt=Math.max(gt,2*radius(g)+14); // band along the top kept for locked ideas
   const W=board.clientWidth/2,H=board.clientHeight/2,bs=[...S.live.values()],gold=hasGold();
+  const BOT=W*2<=640?94:76; // room kept above the bottom bar (and the colour key on phones)
+  // locked ideas fill rows along the top, in the order they were locked, as many per row as fit the width
+  const golds=bs.filter(b=>b.gold&&!b.root&&b.host==null).sort((a,c)=>(a.goldAt||0)-(c.goldAt||0));
+  const rowH=[],rowOf=[],rowW=[],at=[];{let k=0,used=0;for(const g of golds){const d=2*cr(g)+16;if(used&&used+d>2*W-8){k++;used=0}at.push(used+d/2);used+=d;rowOf.push(k);rowH[k]=Math.max(rowH[k]||0,d);rowW[k]=used}}
+  let acc=0;const rowY=rowH.map(h=>{const y=acc+h/2;acc+=h;return y});golds.forEach((g,i)=>{g.goldY=rowY[rowOf[i]];g.goldX=at[i]-rowW[rowOf[i]]/2}); // each locked idea gets its own seat, rows centred
+  const gt=Math.min(acc,Math.max(0,(2*H-top-BOT-10)*.5)); // band along the top kept for locked ideas, never more than half the free board
   const orbit=new Map();for(const b of bs)b.nk=0;for(const b of bs){if(b.host==null)continue;const h=S.live.get(b.host);
     if(!h||h.host!=null){b.host=null;b.born=t;b.el?.classList.remove("kid");continue} // host gone: it floats free
     h.nk++;(orbit.get(h)||orbit.set(h,[]).get(h)).push(b)}
@@ -788,10 +819,10 @@ function frame(t){
     if(b.root){b.x=0;b.y=-H+top-radius(b)+8;continue}
     if(b.host!=null)continue; // satellites are placed on their orbit below
     if(b.drag||b.pin>t||mobility(b,t)<1){b.vx=b.vy=0; // settled circles stay put; only an overlap or the magnet can move them
-      if(!b.drag&&!(b.pin>t)&&S.relOf?.has(b.id)){const [mx,my]=magnet(b),r=cr(b),k=Math.min(.012,7/(Math.hypot(mx,my)||1));b.vx=mx*k;b.vy=my*k;b.x+=b.vx;b.y+=b.vy;b.x=Math.max(-W+r+4,Math.min(W-r-4,b.x));b.y=Math.max(-H+r+top+gt+10,Math.min(H-r-76,b.y))}
+      if(!b.drag&&!(b.pin>t)&&S.relOf?.has(b.id)){const [mx,my]=magnet(b),r=cr(b),k=Math.min(.012,7/(Math.hypot(mx,my)||1));b.vx=mx*k;b.vy=my*k;b.x+=b.vx;b.y+=b.vy;b.x=Math.max(-W+r+4,Math.min(W-r-4,b.x));b.y=Math.max(-H+r+top+gt+10,Math.min(H-r-BOT,b.y))}
       continue}
     const r=cr(b),p=liveParent(b);let fx=0,fy=0;
-    if(b.gold){fy=-3500;b.vx*=.8}else{ // locked circles rise into the top row; everything else spreads below them
+    if(b.gold){b.goldTY=-H+top+10+(b.goldY||0);fy=Math.max(-4000,Math.min(4000,(b.goldTY-b.y)*60));fx=Math.max(-4000,Math.min(4000,((b.goldX||0)-b.x)*60));b.vx*=.8}else{ // locked circles settle into their row at the top; everything else spreads below them
     // spread-to-fill layout: every pair repels by L²/d, each circle is pulled to its parent by d²/L, so the map spreads over the whole board
     const L=Math.sqrt(4*W*H/Math.max(1,live.length));
     if(p&&!p.gold){const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy)||1,f=d*d/L;fx-=dx/d*f*.6;fy-=dy/d*f*.6}
@@ -802,20 +833,23 @@ function frame(t){
     if(b.life<.55){const d=Math.hypot(b.x,b.y)||1;fx+=b.x/d*(.55-b.life)*140;fy+=b.y/d*(.55-b.life)*140}
     }
     if(!reduced&&!b.gold){fx+=Math.sin(t/900+b.id)*6;fy+=Math.cos(t/1100+b.id*1.7)*6}
-    const mob=mobility(b,t);fx*=mob;fy*=mob;{const [mx,my]=magnet(b);fx+=mx;fy+=my} // settled circles are heavy: new ideas make room, old ones stay put
+    const mob=mobility(b,t);fx*=mob;fy*=mob;if(!b.gold){const [mx,my]=magnet(b);fx+=mx;fy+=my} // locked ideas keep their seat; settled circles are heavy: new ideas make room, old ones stay put
     const fm=Math.hypot(fx,fy),cap=4000;if(fm>cap){fx*=cap/fm;fy*=cap/fm}
     b.vx=(b.vx+fx*dt)*.9;b.vy=(b.vy+fy*dt)*.9;b.x+=b.vx*dt*8;b.y+=b.vy*dt*8;
-    b.x=Math.max(-W+r+4,Math.min(W-r-4,b.x));b.y=Math.max(-H+r+top+(b.gold?0:gt)+10,Math.min(H-r-76,b.y));
+    b.x=Math.max(-W+r+4,Math.min(W-r-4,b.x));b.y=Math.max(-H+r+top+(b.gold?0:gt)+10,Math.min(H-r-BOT,b.y));
   }
   // hard collision pass: no two bubbles may overlap, the root stays put
-  const clamp=b=>{if(b.root||b.host!=null)return;const r=cr(b);b.x=Math.max(-W+r+4,Math.min(W-r-4,b.x));b.y=Math.max(-H+r+top+(b.gold?0:gt)+10,Math.min(H-r-76,b.y))};
-  for(let k=0;k<6;k++){for(let i=0;i<live.length;i++)for(let j=i+1;j<live.length;j++){
-    const a=live[i],c=live[j];if(a.drag||c.drag||a.host!=null||c.host!=null)continue;let dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy);const min=cr(a)+cr(c)+12;
+  const clamp=b=>{if(b.root||b.host!=null)return;const r=cr(b);b.x=Math.max(-W+r+4,Math.min(W-r-4,b.x));b.y=Math.max(-H+r+top+(b.gold?0:gt)+10,Math.min(H-r-BOT,b.y))};
+  for(let k=0;k<12;k++){for(let i=0;i<live.length;i++)for(let j=i+1;j<live.length;j++){
+    const a=live[i],c=live[j];if(a.drag||c.drag||a.host!=null||c.host!=null)continue;let dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy);const min=cr(a)+cr(c)+16;
     if(d>=min)continue;if(d<.01){dx=Math.cos(i+j);dy=Math.sin(i+j);d=1}
     const ux=dx/d,uy=dy/d,push=min-d;
     const fa=a.root||a.drag||a.pin>t,fc=c.root||c.drag||c.pin>t; // pinned circles never get shoved
-    if(fa&&fc)continue;let wa=fa?0:mobility(a,t),wc=fc?0:mobility(c,t);if(wa===1&&wc<1)wc=0;else if(wc===1&&wa<1)wa=0;if(!wa&&!wc)continue;const sh=push/(wa+wc);
-    a.x-=ux*sh*wa;a.y-=uy*sh*wa;c.x+=ux*sh*wc;c.y+=uy*sh*wc}
+    if(fa&&fc)continue;let wa=fa?0:mobility(a,t),wc=fc?0:mobility(c,t);const home=g=>g.gold&&Math.hypot(g.x-(g.goldX??g.x),g.y-(g.goldTY??g.y))<cr(g); // a locked idea that has reached its seat
+    const rising=g=>g.gold&&!(g===a?fa:fc)&&!home(g);if(!a.root&&!c.root&&(rising(a)||rising(c)))continue; // a locked idea on its way to its seat slides past everything, other locked ideas and held circles included, so it can't get wedged; a held one still pushes others out
+    if(a.gold!==c.gold&&!a.root&&!c.root&&(home(a)||home(c))){if(a.gold&&!fa){wa=0;wc=1}else if(c.gold&&!fc){wc=0;wa=1}} /* it holds its place and the other one makes room, even a held one, since the seat is fixed */else if(wa===1&&wc<1)wc=0;else if(wc===1&&wa<1)wa=0;if(!wa&&!wc)continue;const sh=push/(wa+wc);
+    a.x-=ux*sh*wa;a.y-=uy*sh*wa;c.x+=ux*sh*wc;c.y+=uy*sh*wc;
+    {const va=(a.vx||0)*ux+(a.vy||0)*uy,vc=(c.vx||0)*ux+(c.vy||0)*uy;if(va>0){a.vx-=ux*va;a.vy-=uy*va}if(vc<0){c.vx-=ux*vc;c.vy-=uy*vc}}} // no velocity left that drives them back together
     live.forEach(clamp)}
   // satellites circle their host slowly (still when motion is reduced)
   for(const [h,ks] of orbit){h.orb=(h.orb||0)+(reduced?0:dt*.35);ks.sort((x,y)=>x.id-y.id);const R=radius(h)+kidR(h)+6;
@@ -927,7 +961,7 @@ $("fadeOn").checked=CFG.fade;
   regs.sort((x,y)=>x[1].localeCompare(y[1]));
   const fill=sel=>{const k=sel.dataset.loc,list=k==="lang"?langs.map(c=>{const own=new Intl.DisplayNames([c],{type:"language"}).of(c),en=LN.of(c);return [c,own&&own!==en?`${en} (${own})`:en]}):regs;
     for(const [c,n] of list){const o=document.createElement("option");o.value=c;o.textContent=n;sel.append(o)}sel.value=CFG[k];
-    sel.onchange=()=>{CFG[k]=sel.value;CFG.locSet=true;saveCfg();for(const o of document.querySelectorAll(`select[data-loc="${k}"]`))o.value=sel.value;if(user)saveProfile({lang:CFG.lang,region:CFG.region})}};
+    sel.onchange=()=>{CFG[k]=sel.value;CFG.locSet=true;saveCfg();for(const o of document.querySelectorAll(`select[data-loc="${k}"]`))o.value=sel.value;if(user)saveProfile({lang:CFG.lang,region:CFG.region});if(k==="region")paintPlan()}};
   document.querySelectorAll("select[data-loc]").forEach(fill);
   // first open: language and region come before anything else
   if(!CFG.locSeen){$("welcome").hidden=false;$("wGo").focus()}
@@ -1056,7 +1090,7 @@ function fieldErr(el,msg){const lab=el.closest("label")||el.closest("fieldset");
   m.textContent=msg;m.hidden=!msg;if(msg){el.setAttribute("aria-invalid","true");el.setAttribute("aria-describedby",m.id)}else el.removeAttribute("aria-invalid")}
 function check(f){let first=null;
   for(const el of f.querySelectorAll("input:not([readonly]):not([type=radio]),select[required]")){const v=el.validity;
-    const msg=v.valid?"":v.valueMissing?(el.tagName==="SELECT"?"Choose one.":"This is required."):v.typeMismatch?"Enter a valid email, like name@example.com.":v.tooShort?`Use at least ${el.minLength} characters.`:v.patternMismatch?"This can't be blank.":"Check this field.";
+    const msg=v.valid?"":el.dataset.msg||(v.valueMissing?(el.tagName==="SELECT"?"Choose one.":"This is required."):v.typeMismatch?"Enter a valid email, like name@example.com.":v.tooShort?`Use at least ${el.minLength} characters.`:v.patternMismatch?"This can't be blank.":"Check this field.");
     fieldErr(el,msg);if(msg&&!first)first=el}
   if(first)first.focus();return !first}
 document.querySelectorAll(".aform").forEach(f=>{f.noValidate=true;f.addEventListener("input",e=>{if(e.target.hasAttribute("aria-invalid")&&e.target.validity.valid)fieldErr(e.target,"")})});
@@ -1070,7 +1104,7 @@ async function loadProfile(u){let {data,error}=await sb.from("profiles").select(
 async function saveProfile(ch){if(!user)return {error:null};const {data,error}=await sb.from("profiles").update(ch).eq("id",user.id).select().single();if(!error)PROFILE=data;else console.warn(error);return {error}}
 function sNote(t,err){const m=$("sMsg");m.textContent=t;m.toggleAttribute("data-err",!!err)}
 function aNote(t,err){const m=$("aMsg");m.textContent=t;m.toggleAttribute("data-err",!!err)}
-function sTab(up){$("tUp").setAttribute("aria-selected",String(up));$("tIn").setAttribute("aria-selected",String(!up));$("sTabs").hidden=false;$("upForm").hidden=!up;$("inForm").hidden=up;$("pwForm").hidden=true}
+function sTab(up){$("tUp").setAttribute("aria-selected",String(up));$("tIn").setAttribute("aria-selected",String(!up));$("sTabs").hidden=false;$("upForm").hidden=!up;$("inForm").hidden=up;$("pwForm").hidden=$("codeForm").hidden=true}
 function showSignin(msg,err,signIn){if(!sb||user)return false;sNote(msg||S_HI,err);sTab(!signIn);sP.hidden=false;(signIn?$("iEmail"):$("uName")).focus();return true}
 $("tUp").onclick=()=>{sTab(true);sNote(S_HI);$("uName").focus()};$("tIn").onclick=()=>{sTab(false);sNote("Welcome back.");$("iEmail").focus()};
 document.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{const i=$(b.dataset.show),on=i.type==="password";i.type=on?"text":"password";b.textContent=on?"Hide":"Show";b.setAttribute("aria-label",on?"Hide password":"Show password")});
@@ -1078,23 +1112,71 @@ $("upForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;con
   const {data,error}=await sb.auth.signUp({email:em,password:$("uPass").value,options:{data:{name:$("uName").value.trim(),purpose:$("uPurpose").value,role:$("uRole").value.trim(),lang:CFG.lang,region:CFG.region,tz:TZ},emailRedirectTo:location.origin+location.pathname}});
   busy(b,false,"Create account");
   if(error)return sNote(authErr(error),true);
-  if(!data.session)sNote("Account created. Confirm it from the email we sent, then sign in.")}; // only while Supabase still requires email confirmation; success otherwise: onAuthStateChange closes the screen
+  if(data.user&&!data.user.identities?.length)return sNote("That email already has an account. Sign in instead.",true); // Supabase hides taken emails behind a fake success
+  data.session?hello(data.user):showCode(em)};
+let CODE_EM="",coolT;
+function cool(){const b=$("cResend");let n=60;clearTimeout(coolT);b.disabled=true;const tick=()=>{if(--n<=0){b.disabled=false;b.textContent="Resend code"}else{b.textContent=`Resend in ${n}s`;coolT=setTimeout(tick,1000)}};tick()}
+function showCode(em,msg){CODE_EM=em;$("sTabs").hidden=$("upForm").hidden=$("inForm").hidden=$("pwForm").hidden=true;$("codeForm").hidden=false;$("cCode").value="";fieldErr($("cCode"),"");
+  $("cTo").textContent=`Sent to ${em}. It can take a minute, so check spam too.`;sNote(msg||"Check your email. Enter the 6-digit code to finish.");cool();sP.hidden=false;$("cCode").focus()}
+$("cCode").addEventListener("input",e=>{const v=e.target.value.replace(/\D/g,"").slice(0,6);if(v!==e.target.value)e.target.value=v;if(v.length===6&&!$("cGo").disabled)$("codeForm").requestSubmit()});
+$("codeForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const b=$("cGo");busy(b,true,"Checking…");
+  const {data,error}=await sb.auth.verifyOtp({email:CODE_EM,token:$("cCode").value,type:"signup"});busy(b,false,"Verify and continue");
+  if(error){if(error.status===429)return sNote("Too many tries. Wait a minute, then try again.",true);fieldErr($("cCode"),"That code is wrong or has expired. Use the newest email, or tap Resend code.");return $("cCode").select()}
+  hello(data.user)};
+$("cResend").onclick=async()=>{if($("cResend").disabled)return;const {error}=await sb.auth.resend({type:"signup",email:CODE_EM});
+  if(error)return sNote(error.status===429?"Wait a minute before asking for another code.":authErr(error),true);sNote(`New code sent. Use the newest email.`);cool();$("cCode").focus()};
+$("cBack").onclick=()=>{sTab(true);sNote(S_HI);$("uEmail").focus()};
+function hello(u){const n=((PROFILE?.name||u?.user_metadata?.name||"").trim().split(/\s+/)[0]||"").slice(0,24);sP.hidden=true;$("hTitle").textContent=n?`Welcome, ${n}`:"Welcome";$("hello").hidden=false;$("hTour").focus()}
+$("hTour").onclick=()=>{$("hello").hidden=true;tour(0)};$("hGo").onclick=()=>{$("hello").hidden=true;CFG.tourSeen=true;saveCfg();$("seed").focus()};
 $("inForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const em=$("iEmail").value.trim(),b=$("iGo");if(isAdmin(em))return sNote(ADMIN_MSG,true);busy(b,true,"Signing in…");
   const {error}=await sb.auth.signInWithPassword({email:em,password:$("iPass").value});
-  busy(b,false,"Sign in");if(error)sNote(authErr(error),true)};
+  busy(b,false,"Sign in");if(!error)return;
+  if(/not_confirmed|not confirmed/i.test((error.code||"")+" "+(error.message||""))){await sb.auth.resend({type:"signup",email:em});return showCode(em,"Your email isn't confirmed yet. We sent a new code.")}
+  sNote(authErr(error),true)};
 $("iForgot").onclick=async()=>{const em=$("iEmail").value.trim();if(!em)return sNote("Type your email above, then tap Forgot password.",true);if(isAdmin(em))return sNote(ADMIN_MSG,true);
   const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
   error?sNote(authErr(error),true):sNote(`If ${em} has an account, a link to set a new password is on its way.`)};
-function showNewPw(){sNote("Choose a new password for your account.");$("sTabs").hidden=$("upForm").hidden=$("inForm").hidden=true;$("pwForm").hidden=false;sP.hidden=false;$("pNew").focus()}
+function showNewPw(){sNote("Choose a new password for your account.");$("sTabs").hidden=$("upForm").hidden=$("inForm").hidden=$("codeForm").hidden=true;$("pwForm").hidden=false;sP.hidden=false;$("pNew").focus()}
 $("pwForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const b=$("pGo");busy(b,true,"Saving…");const {error}=await sb.auth.updateUser({password:$("pNew").value});busy(b,false,"Save password");
   if(error)return sNote(authErr(error),true);sP.hidden=true;toast("Password saved. You're signed in.")};
 $("acctBtn").onclick=()=>{if(!user)return;togBoards(false);const p=PROFILE||{};$("aName").value=p.name||user.user_metadata?.name||"";$("aEmail").value=user.email;$("aPurpose").value=p.purpose||"";$("aRole").value=p.role||"";
   document.querySelector(`input[name=aStyle][value=${p.idea_style==="detailed"?"detailed":"short"}]`).checked=true;$("aPass").value="";$("aTz").textContent=TZ?`Time zone: ${TZ.replace(/_/g," ")}, set from this device.`:"";
-  $("aForm").querySelectorAll("[aria-invalid]").forEach(x=>fieldErr(x,""));aNote(PROFILE?"":"Couldn't load your details. Check your connection.",!PROFILE);aP.hidden=false;$("aName").focus()};
+  $("aForm").querySelectorAll("[aria-invalid]").forEach(x=>fieldErr(x,""));aNote(PROFILE?"":"Couldn't load your details. Check your connection.",!PROFILE);paintPlan();aP.hidden=false;$("aName").focus()};
 $("aForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const b=$("aSave"),pw=$("aPass").value,style=document.querySelector("input[name=aStyle]:checked").value;busy(b,true,"Saving…");
   let {error}=await saveProfile({name:$("aName").value.trim(),purpose:$("aPurpose").value,role:$("aRole").value.trim(),idea_style:style,lang:CFG.lang,region:CFG.region,time_zone:TZ||null});
   if(!error){CFG.style=style;saveCfg();if(pw)({error}=await sb.auth.updateUser({password:pw}))}
   busy(b,false,"Save changes");if(error)return aNote(error.code==="23514"?"One of the fields isn't valid. Check it and try again.":authErr(error),true);$("aPass").value="";aNote("Saved.");paintBoards()};
+// Pro: Dodo Payments' hosted checkout and customer portal; card details never reach this page or the database
+const PAY={link:"",portal:""}; 
+// country prices: each one must match a "By Country" Localized Pricing rule on the Dodo product, everyone else pays $9.99
+const PRICES={IN:["INR",299],NG:["NGN",4900],EG:["EGP",149],ZA:["ZAR",79],KE:["USD",2.99],GH:["USD",2.99]};
+const money=([c,n])=>{const o={style:"currency",currency:c,maximumFractionDigits:n%1?2:0};try{return new Intl.NumberFormat(CFG.lang+"-"+CFG.region,o).format(n)}catch{return new Intl.NumberFormat("en",o).format(n)}};
+const proPrice=()=>PRICES[CFG.region]?money(PRICES[CFG.region]):"$9.99"; // shortcut: empty hides Upgrade. Set link = https://checkout.dodopayments.com/buy/<product id> and portal = https://customer.dodopayments.com/login/<business id> once the product exists
+function paintPlan(){const pro=PROFILE?.plan==="pro";$("planName").textContent=pro?"Pro plan":"Free plan";
+  const pr=proPrice(),where=PRICES[CFG.region]?` in ${RN.of(CFG.region)}`:"";
+  $("planNote").textContent=pro?"Thanks for backing Bubblestorm.":PAY.link?`Pro is ${pr}${where}. Checkout is run by Dodo Payments, so your card never touches Bubblestorm.`:"Pro is coming soon.";$("aUpgrade").textContent="Upgrade, "+pr;
+  $("aUpgrade").hidden=pro||!PAY.link;$("aBilling").hidden=!pro||!PAY.portal}
+$("aUpgrade").onclick=()=>{if(!user||!PAY.link)return;const u=new URL(PAY.link);
+  u.search=new URLSearchParams({quantity:"1",email:user.email,disableEmail:"true",metadata_user_id:user.id,redirect_url:location.origin+location.pathname+"?checkout=1"});location.assign(u)};
+$("aBilling").onclick=()=>window.open(PAY.portal,"_blank","noopener");
+{const q=new URLSearchParams(location.search);if(q.get("checkout")){history.replaceState(null,"",location.pathname);
+  q.get("status")==="succeeded"?(toast("Payment received. Pro turns on in a few seconds."),setTimeout(()=>user&&loadProfile(user),6000)):toast("The payment didn't go through. You can try again from Settings.")}}
+// first-run tour: six short cards, skippable, replayed from Settings
+const TAP=matchMedia("(hover:none)").matches,TOUR=[
+  {t:"Start with one idea",x:"Type a sentence at the top and press Start. Ideas grow out of it as circles.",el:"#seed"},
+  {t:TAP?"Tap a circle":"Hover a circle",x:`${TAP?"Tap":"Hover"} any idea to see its icons: open it, grow more ideas from it, lock it, or trash it.`},
+  {t:"Lock what you like",x:"Locked ideas stay. Ideas you leave alone fade after about 3 minutes and land in the strip at the bottom. Tap one there to bring it back.",el:"footer"},
+  {t:"Merge two ideas",x:"Drag one circle onto another, then pick Merge to combine them, or Attach to keep one as a satellite."},
+  {t:"See the Neural map",x:"Switch to Neural map to see how every idea grew and connects.",el:'[data-view="neural"]'},
+  {t:"Turn it into a plan",x:"Lock at least one idea. Simulate idea writes a one-page plan, and Slides downloads a deck.",el:"#simBtn"}];
+let tourI=-1;
+function tour(i){document.querySelector(".tour-hi")?.classList.remove("tour-hi");
+  if(i<0||i>=TOUR.length){tourI=-1;$("tour").hidden=true;CFG.tourSeen=true;saveCfg();$("seed").focus();return}
+  tourI=i;const s=TOUR[i];$("tStep").textContent=`${i+1} of ${TOUR.length}`;$("tTitle").textContent=s.t;$("tText").textContent=s.x;
+  $("tBack").hidden=!i;$("tNext").textContent=i===TOUR.length-1?"Start brainstorming":"Next";if(s.el)document.querySelector(s.el)?.classList.add("tour-hi");$("tour").hidden=false;$("tNext").focus()}
+$("tNext").onclick=()=>tour(tourI+1);$("tBack").onclick=()=>tour(tourI-1);$("tSkip").onclick=()=>tour(-1);
+$("tourBtn").onclick=()=>{togBoards(false);tour(0)};$("aTour").onclick=()=>{aP.hidden=true;tour(0)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&tourI>=0)tour(-1)});
 $("aOut").onclick=async()=>{await sb?.auth.signOut();user=null;aP.hidden=true;toast("Signed out. Your boards stay on this device.")};
 $("aClose").onclick=()=>{aP.hidden=true;$("seed").focus()};
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!aP.hidden)$("aClose").click();else if(!sP.hidden&&!$("sSkip").hidden&&$("pwForm").hidden)$("sSkip").click()});
