@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://vjhuzpharcpxajvagjpg.supabase.co wss://vjhuzpharcpxajvagjpg.supabase.co data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://vjhuzpharcpxajvagjpg.supabase.co https://api.pwnedpasswords.com wss://vjhuzpharcpxajvagjpg.supabase.co data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Bubblestorm</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
   --script:"Doto","Space Mono",monospace;
   --book:"Space Mono",ui-monospace,Menlo,monospace;
   --ui:"Space Mono",ui-monospace,Menlo,monospace;
-  --synapse:oklch(0.70 0.20 250); --placeholder:#777; --shade:rgba(0,0,0,.7); --frame-text:#b5b5b5;
+  --placeholder:#777; --shade:rgba(0,0,0,.7); --frame-text:#b5b5b5;
   --p-ln:oklch(0.70 0.20 10); --w-ln:oklch(0.70 0.20 130); --c-ln:oklch(0.70 0.20 250);--k-ln:oklch(0.80 0.16 80);
   color-scheme:dark;
 }
@@ -48,7 +48,7 @@ header{position:relative}
 .iconbtn svg{width:18px;height:18px}
 .iconbtn:hover,.iconbtn[aria-expanded="true"]{color:var(--ink);border-color:var(--ink)}
 @media (pointer:coarse){.iconbtn{width:44px;height:44px}}
-.stats{order:1}#addBtn,#pitchBtn,#simBtn{order:2}
+.stats{order:1}#addBtn,#pitchBtn,#simBtn,.focus{order:2}.focus{display:flex;gap:6px}#toneBtn[aria-pressed=true]{border-color:var(--ink)}
 #addForm{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:calc(100% + 6px);z-index:8;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:12px;border-radius:14px;background:var(--board);border:1px solid var(--rule);box-shadow:0 18px 40px -16px var(--shade);flex:none}
 #addText{flex:1;min-width:0;font:15px var(--ui);padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--board);color:var(--ink)}
 @media (max-width:720px){.stats{margin-left:0}}
@@ -94,7 +94,8 @@ main{background:radial-gradient(circle,#1d1d1d 1px,transparent 1.6px) 0 0/22px 2
 #sentence:focus-visible{outline:2px solid var(--ink)}
 #sentence.loading{animation:breathe 1s ease-in-out infinite}
 .bub,.pop,.seedchip{--tint:var(--ink)}
-.bub{position:absolute;left:50%;top:50%;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--board);will-change:transform}
+.bub{position:absolute;left:50%;top:50%;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--board)}
+.bub{will-change:transform} /* each circle on its own GPU layer: measured 33 -> 66 FPS at 100 moving circles */
 .bub .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .bub .ring circle{fill:none;stroke:var(--a-ln,var(--ink));stroke-width:2.8;stroke-linecap:round}
 .bub:hover .ring{filter:brightness(1.35)}
@@ -113,7 +114,6 @@ main{background:radial-gradient(circle,#1d1d1d 1px,transparent 1.6px) 0 0/22px 2
 #typeKey{position:absolute;right:96px;bottom:30px;z-index:3;display:flex;gap:14px;font:500 12px var(--ui);color:var(--soft);pointer-events:none}
 #typeKey span{display:flex;align-items:center;gap:6px}#typeKey i{width:10px;height:10px;border-radius:50%;border:2px dotted var(--a-ln)}
 @media (max-width:640px){#typeKey{right:auto;left:50%;translate:-50% 0;bottom:70px;gap:10px;font-size:11px}#tbar:not(:empty)~#typeKey{visibility:hidden}}
-body.neural-view #typeKey{visibility:hidden}
 #dropAsk{position:absolute;z-index:9;display:flex;gap:6px;padding:6px;translate:-50% calc(-100% - 14px);background:#000;border:1px solid var(--rule);border-radius:999px}
 #dropAsk button{font:700 14px var(--ui);color:var(--ink);background:#000;border:1.5px solid var(--ink);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
 #dropAsk button:hover,#dropAsk button:focus-visible{background:var(--ink);color:#000;outline:none}
@@ -174,6 +174,7 @@ body.dragging .bub .hov{opacity:0;pointer-events:none}
 .hov [aria-pressed="true"]{background:var(--a-ln,var(--ink));color:#000}
 @media (pointer:coarse){.hov button{height:40px}}
 /* phone: the tapped circle's icons sit in one bar at the bottom, so they never cover the crowded board */
+#demoBtn{position:absolute;left:50%;top:calc(40% + 46px);translate:-50% 0;z-index:3}
 #tbar{position:absolute;left:50%;bottom:64px;translate:-50% 0;z-index:8}
 #tbar .hov{display:flex;gap:8px;position:static;translate:none;flex-direction:row;padding:6px;opacity:1;pointer-events:auto;background:#000;border:1px solid var(--rule);border-radius:999px}
 #tbar .hov{gap:6px;max-width:calc(100vw - 24px);box-sizing:border-box}#tbar .hov button{height:44px;padding:0 10px 0 8px}
@@ -209,22 +210,6 @@ body:has(#toast:not([hidden])) #typeKey{visibility:hidden}
 @media (max-width:560px){.brand{font-size:23px}.stats{width:100%}}
 @media (prefers-reduced-motion:reduce){.bub.blink .ring,.bub.loading .txt,.pop,#sentence.loading,.bub.tremble,#trash.ate{animation:none}#trash .lid{transition:none}}
 
-/* view tabs + neural map */
-.tabs{position:absolute;top:10px;left:max(20px,env(safe-area-inset-left,0px));z-index:6;display:inline-grid;grid-template-columns:auto auto;width:auto}
-.tabs button{padding:0 14px}
-.tabs button[aria-selected="true"]{background:var(--board);box-shadow:0 1px 3px var(--shade);font-weight:600}
-#neuralWrap{position:absolute;inset:0;z-index:5;background:var(--board)}
-#neural{position:absolute;inset:56px 0 0 0;width:100%;height:calc(100% - 56px)}
-body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibility:hidden}
-.nm-empty{position:absolute;left:0;right:0;top:45%;text-align:center;font:15px var(--ui);color:var(--soft);margin:0}
-.nm-legend{position:absolute;top:16px;right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:6px 16px;font:12px var(--ui);color:var(--soft)}
-.nm-legend span{display:flex;align-items:center;gap:6px}
-.lg{display:inline-block;width:22px;height:0;border-top:1.5px solid var(--graphite)}
-.lg.cross{border-top:1.5px dashed var(--synapse)}
-.lg.dot{width:10px;height:10px;border:0;border-radius:50%;background:var(--ink)}
-#nmBar{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);box-sizing:border-box;padding:8px 8px 8px 16px;border-radius:999px;background:var(--board);border:1px solid var(--rule);box-shadow:0 10px 30px -12px var(--shade);font:14px var(--ui)}
-#nmMsg{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:640px){.nm-legend{top:auto;bottom:76px;left:20px;right:20px}}
 
 /* tap menu: tap a circle for Grow / Lock / Trash */
 .btn#addBtn{white-space:nowrap}
@@ -285,9 +270,8 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
   form{order:4;flex:1 1 100%}
   #seed{font-size:16px;min-height:40px}
   .stats{display:none}
-  #addBtn,#pitchBtn,#simBtn{order:5;font-size:13px;padding:0 10px;min-height:38px}
+  #addBtn,#pitchBtn,#simBtn,.focus .btn{order:5;font-size:13px;padding:0 10px;min-height:38px}.focus{order:5}
   #simBtn{flex:1}
-  .tabs{top:auto;bottom:14px;left:max(12px,env(safe-area-inset-left,0px))}
   #trash{right:max(12px,env(safe-area-inset-right,0px));bottom:14px;height:44px}
   #sentence{font-size:18px;max-width:94%;top:2px}
   .note.hint{display:none}
@@ -353,6 +337,9 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
 #tour .linkbtn{background:none;border:0;color:var(--soft);font:13px var(--ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 .tour-hi{outline:2px solid var(--ink) !important;outline-offset:5px;border-radius:14px;animation:tourpulse 1.6s ease-in-out infinite}
 @keyframes tourpulse{50%{outline-color:transparent}}
+#tour.pin{left:0;bottom:auto;translate:none;transition:left .25s,top .25s}.bub.tour-hi{border-radius:50%}
+#tour .tarr{display:none;position:absolute;width:14px;height:14px;background:#0b0b0b;border:1px solid var(--graphite);rotate:45deg}
+#tour.pin .tarr{display:block}#tour.below .tarr{top:-8px;border-right:0;border-bottom:0}#tour.above .tarr{bottom:-8px;border-left:0;border-top:0}
 @media (prefers-reduced-motion:reduce){.tour-hi{animation:none}}
 @media (max-width:420px){.gate .aform .two{grid-template-columns:1fr}.gate{justify-content:flex-start;overflow-y:auto;padding-top:40px}.gate .wmark{font-size:44px}}
 </style>
@@ -360,8 +347,8 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
 <div id="welcome" class="gate" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="wTitle">Bubblestorm</h1></div><p>Type one idea. Watch it branch into a board you can grow, question, and stress-test.</p><button class="btn primary" id="wGo" type="button">Get started</button></div>
 <div id="signin" class="gate" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="sTitle">Bubblestorm</h1></div><div class="atabs" id="sTabs" role="tablist"><button type="button" role="tab" id="tUp" aria-selected="true">Create account</button><button type="button" role="tab" id="tIn" aria-selected="false">Sign in</button></div><p id="sMsg" aria-live="polite"></p><form id="upForm" class="aform"><label>Full name<input id="uName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="uEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="uPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="uPass" aria-label="Show password">Show</button></div></label><label>What do you brainstorm for?<select id="uPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="uRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><button class="btn primary" type="submit" id="uGo">Create account</button><small>We email you a 6-digit code to confirm. You can change any of this later in Settings.</small></form><form id="codeForm" class="aform" hidden><label>6-digit code<input id="cCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000" data-msg="Enter the 6-digit code from the email." required></label><small class="lhint" id="cTo"></small><button class="btn primary" type="submit" id="cGo">Verify and continue</button><div class="arow"><button type="button" class="linkbtn" id="cResend">Resend code</button><button type="button" class="linkbtn" id="cBack">Change email</button></div></form><form id="inForm" class="aform" hidden><label>Email<input id="iEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="iPass" type="password" autocomplete="current-password" maxlength="72" required><button type="button" data-show="iPass" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="iGo">Sign in</button><button type="button" class="linkbtn" id="iForgot">Forgot password?</button></form><form id="pwForm" class="aform" hidden><label>New password<div class="pw"><input id="pNew" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="pNew" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="pGo">Save password</button></form><button type="button" class="linkbtn" id="sSkip">Not now</button></div>
 <div id="hello" class="gate" role="dialog" aria-modal="true" aria-labelledby="hTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1>Bubblestorm</h1></div><h2 class="gtitle" id="hTitle">Welcome</h2><p>Your account is ready. Take a quick hands-on tour, then keep brainstorming.</p><div class="hbtns"><button class="btn primary" id="hTour" type="button">Take the tour</button><button class="linkbtn" id="hGo" type="button">Skip, start brainstorming</button></div></div>
-<div id="tour" role="dialog" aria-labelledby="tTitle" hidden><p class="tstep" id="tStep"></p><h2 id="tTitle"></h2><p id="tText"></p><div class="trow"><button type="button" class="linkbtn" id="tSkip">Skip tour</button><button type="button" class="btn" id="tBack">Back</button><button type="button" class="btn primary" id="tNext">Next</button></div></div>
-<div id="acctPage" class="gate" role="dialog" aria-modal="true" aria-labelledby="aTitle" hidden><h2 id="aTitle" class="gtitle">Settings</h2><p id="aMsg" aria-live="polite"></p><section class="plan" aria-labelledby="planName"><div class="ptext"><b id="planName">Free trial</b><small id="planNote"></small></div><button class="btn primary" type="button" id="aUpgrade" hidden>Unlock everything, $9.99</button><button class="btn" type="button" id="aBilling" hidden>Manage payment method</button></section><form id="aForm" class="aform"><label>Full name<input id="aName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="aEmail" type="email" readonly></label><label>What do you brainstorm for?<select id="aPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="aRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><fieldset class="aseg"><legend>Idea style</legend><label><input type="radio" name="aStyle" value="short" checked>Short</label><label><input type="radio" name="aStyle" value="detailed">Detailed</label></fieldset><small class="lhint">How long plans and site prompts are. Bubble ideas stay 2 to 4 words.</small><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><label>New password (optional)<div class="pw"><input id="aPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Leave blank to keep it"><button type="button" data-show="aPass" aria-label="Show password">Show</button></div></label><p class="tzline" id="aTz"></p><button class="btn primary" type="submit" id="aSave">Save changes</button></form><div class="arow"><button class="btn" type="button" id="aTour">Show tutorial</button><button class="btn" type="button" id="aOut">Sign out</button><button class="btn" type="button" id="aClose">Done</button></div></div>
+<div id="tour" role="dialog" aria-labelledby="tTitle" hidden><span class="tarr" aria-hidden="true"></span><p class="tstep" id="tStep"></p><h2 id="tTitle"></h2><p id="tText"></p><div class="trow"><button type="button" class="linkbtn" id="tSkip">Skip tour</button><button type="button" class="btn" id="tBack">Back</button><button type="button" class="btn primary" id="tNext">Next</button></div></div>
+<div id="acctPage" class="gate" role="dialog" aria-modal="true" aria-labelledby="aTitle" hidden><h2 id="aTitle" class="gtitle">Settings</h2><p id="aMsg" aria-live="polite"></p><section class="plan" aria-labelledby="planName"><div class="ptext"><b id="planName">Free trial</b><small id="planNote"></small></div><button class="btn primary" type="button" id="aUpgrade" hidden>Unlock everything, $9.99</button></section><form id="aForm" class="aform"><label>Full name<input id="aName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="aEmail" type="email" readonly></label><label>What do you brainstorm for?<select id="aPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="aRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><fieldset class="aseg"><legend>Idea style</legend><label><input type="radio" name="aStyle" value="short" checked>Short</label><label><input type="radio" name="aStyle" value="detailed">Detailed</label></fieldset><small class="lhint">How long plans and site prompts are. Bubble ideas stay 2 to 4 words.</small><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><label>New password (optional)<div class="pw"><input id="aPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Leave blank to keep it"><button type="button" data-show="aPass" aria-label="Show password">Show</button></div></label><p class="tzline" id="aTz"></p><button class="btn primary" type="submit" id="aSave">Save changes</button></form><div class="arow"><button class="btn" type="button" id="aTour">Show tutorial</button><button class="btn" type="button" id="aOut">Sign out</button><button class="btn" type="button" id="aClose">Done</button></div></div>
 <div id="payPage" class="gate" role="dialog" aria-modal="true" aria-labelledby="payTitle" hidden><h2 id="payTitle" class="gtitle">Your free trial is used up</h2><p>Unlock everything for $9.99, one time. Keep making boards and pitches, and every board saves to your account.</p><button class="btn primary" type="button" id="payGo">Unlock everything, $9.99</button><button class="linkbtn" type="button" id="payNo">Not now</button><small>Checkout is run by Stripe, so your card never touches Bubblestorm.</small></div>
 <div class="app">
   <header>
@@ -387,20 +374,13 @@ body.neural-view #trash,body.neural-view #sentence,body.neural-view .note{visibi
     <div class="stats"><span><b id="sLive">0</b> open</span><span><b id="sGold">0</b> locked</span><span hidden><b id="sSeed">0</b></span></div>
     <button class="btn" id="addBtn" type="button" aria-expanded="false" title="Add your own idea as a bubble">+ Your idea</button>
     <form id="addForm" hidden><input id="addText" maxlength="80" placeholder="your own idea…" autocomplete="off" aria-label="Your idea"><button class="btn primary" type="submit">Add</button></form>
-    <button class="btn" id="pitchBtn" type="button" disabled title="Lock at least one idea, then pitch it to a board of AI experts">Pitch to board</button>
-    <button class="btn primary" id="simBtn" disabled title="Lock at least one idea, then turn it into a one-page plan">Simulate idea</button>
+    <button class="btn primary" id="simBtn" disabled title="Lock at least one idea, then turn the ideas you pick into a one-page plan">Simulate idea</button>
+    <button class="btn" id="pitchBtn" type="button" disabled title="Simulate first, then pitch the plan to a board of AI experts">Pitch to board</button>
+    <div class="focus"><button class="btn" id="timerBtn" type="button" title="25-minute focus timer. Tap again to stop.">Focus 25:00</button><button class="btn" id="toneBtn" type="button" aria-pressed="false" title="Focus tones, best with headphones">Tones off</button></div>
   </header>
   <main>
-    <div id="viewTabs" class="seg tabs" role="tablist" aria-label="View">
-      <button type="button" role="tab" data-view="board" aria-selected="true">Board</button><button type="button" role="tab" data-view="neural" aria-selected="false">Neural map</button>
-    </div>
-    <div id="neuralWrap" hidden>
-      <canvas id="neural" aria-label="Neural map of your ideas. Click two ideas to see how they connect."></canvas>
-      <p id="nmEmpty" class="nm-empty">Start with a sentence to grow the network.</p>
-      <div class="nm-legend"><span><i class="lg grow"></i>grew from</span><span><i class="lg cross"></i>crossed or merged with</span><span><i class="lg dot"></i>locked</span></div>
-      <div id="nmBar" hidden><span id="nmMsg"></span><button type="button" class="btn primary" id="nmMerge" hidden>Merge these two</button><button type="button" class="btn" id="nmClear">Clear</button></div>
-    </div>
     <div class="note" id="note">write one sentence up top to begin</div>
+    <button class="btn" id="demoBtn" type="button" hidden>See an example board</button>
     <button id="sentence" hidden title="Tap for more ideas"></button>
     <div id="board"><svg id="links" aria-hidden="true"></svg></div>
     <div id="tbar"></div>
@@ -437,9 +417,10 @@ const DECAY_OF=()=>1/180; // an untouched idea fades out over about 3 minutes
 function scale(){const w=board.clientWidth,h=board.clientHeight,fit=Math.max(.62,Math.min(1.6,Math.min(w/820,h/620)));
   // shrink everything as the board fills up so bubbles always have room
   const crowd=Math.min(1,Math.sqrt(w*h*.42/Math.max(1,S.live.size*(2*60*fit)**2+(2*84*fit)**2)));return Math.max(.42,fit*crowd)}
-function gap(){return Math.max(16,Math.min(board.clientWidth,board.clientHeight)*.07)} // spacing grows with the board so the map fills it
+let FR=null; // per-frame cache: circle size and spacing, read once a frame instead of thousands of times
+function gap(){return FR?FR.g:Math.max(16,Math.min(board.clientWidth,board.clientHeight)*.07)} // spacing grows with the board so the map fills it
 function rFor(n){const ph=board.clientWidth<600;return Math.max(ph?28:42,Math.min(ph?56:110,Math.sqrt(board.clientWidth*board.clientHeight/Math.max(3,n))*.3))}
-function baseR(b){return b.root?30:rFor([...S.live.values()].filter(c=>!c.root).length)}
+function baseR(b){return b.root?30:FR?FR.r:rFor([...S.live.values()].filter(c=>!c.root).length)}
 // would k more circles fit on this screen without overlapping? hex packing ~1.15/D² per area, kept at .8 of that for the physics
 function fits(k){const n=[...S.live.values()].filter(c=>!c.root).length+k,sen=$("sentence"),top=sen.hidden?0:sen.offsetTop+sen.offsetHeight,r=rFor(n);
   return n*(2*r+12)**2<=board.clientWidth*Math.max(0,board.clientHeight-top-(board.clientWidth<=640?104:86))*.92}
@@ -556,8 +537,8 @@ function toggleGold(b){
 function stats(){
   const g=[...S.live.values()].filter(b=>b.gold).length;
   $("sLive").textContent=openCount();if(fits(3))board.classList.remove("full");$("sGold").textContent=g;$("sSeed").textContent=$("compost").children.length;
-  $("pitchBtn").disabled=g<1||S.busy;nudge(g);
-  const sb=$("simBtn");sb.disabled=g<1||S.busy;
+  $("pitchBtn").disabled=!S.simDone||S.busy;$("pitchBtn").textContent=S.pitch?.r?"Board verdict":"Pitch to board";nudge(g);
+  const sb=$("simBtn");sb.disabled=(!S.simDone&&g<1)||S.busy;sb.textContent=S.simDone?"View plan":"Simulate idea";
 }
 
 function start(){if(!S.started){S.started=true;if(S.example)$("note").innerHTML="<b>Evaporation is on.</b> Ideas you leave alone fade and drift into the compost below. Tap one there to bring it back."}}
@@ -566,13 +547,10 @@ let toastT;
 function undoable(b){toast("Deleted");const u=document.createElement("button");u.textContent="Undo";
   u.onclick=()=>{$("toast").hidden=true;if(S.live.has(b.id))return;const p=liveParent(b);const n=make(b.text,b.angle,p?.id??S.rootId,{id:b.id});n.x=b.x;n.y=b.y;stats()};$("toast").append(u)}
 function toast(msg){const t=$("toast"),m=document.createElement("span");m.className="tmsg";m.textContent=msg;t.replaceChildren(m);t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4200)}
-const ERR={not_granted:"Claude access wasn't allowed for this page, so new bubbles can't be generated.",sampling_disabled:"Claude isn't available on this account.",rate_limited:"Too many requests right now. Wait a moment, then tap again.",session_expired:"Sign in to Claude again to keep generating.",invalid_json:"The ideas came back garbled. Tap the bubble again.",refused:"The AI declined that one. Try a different bubble.",not_signed_in:"Sign in with your email to start your free trial.",trial_over:"Your free trial is used up. Unlock everything in Settings.",daily_limit:"You've used today's AI allowance. It resets at midnight UTC.",unavailable:"The AI is offline for a moment. Tap again shortly."};
+const ERR={busy:"The free AI is busy right now. Wait a minute, then tap again. This try didn't count.",rate_limited:"Too many requests right now. Wait a moment, then tap again.",invalid_json:"The ideas came back garbled. Tap the bubble again.",refused:"The AI declined that one. Try a different bubble.",not_signed_in:"Sign in with your email to start your free trial.",trial_over:"Your free trial is used up. Unlock everything in Settings.",daily_limit:"You've used today's AI allowance. It resets at midnight UTC.",unavailable:"The AI is offline for a moment. Tap again shortly."};
 // every AI call writes in the chosen language and fits the chosen region
 const LN=new Intl.DisplayNames(["en"],{type:"language"}),RN=new Intl.DisplayNames(["en"],{type:"region"});
-const PURPOSE={work:"their work",study:"their studies",business:"their own business",personal:"personal projects"};
-const aboutMe=()=>{const p=PROFILE;if(!p)return"";const bits=[p.purpose&&`They brainstorm for ${PURPOSE[p.purpose]}.`,p.role&&`Their role: ${String(p.role).replace(/[\r\n]+/g," ").slice(0,80)}. Fit ideas to someone in that role.`].filter(Boolean);return bits.length?"\n"+bits.join(" "):""};
-const locNote=()=>`Write everything you produce in ${LN.of(CFG.lang)}. The person is in ${RN.of(CFG.region)}: fit the local market, currency, prices, laws, culture and the apps and platforms people there actually use. Keep JSON keys, angle names and any section labels you are told to use exactly as written.${aboutMe()}\n\n`;
-const withLoc=p=>typeof p==="string"?locNote()+p:p.map((m,i)=>i===0&&m.role==="user"?{...m,content:locNote()+m.content}:m);
+const loc=()=>({lang:CFG.lang,region:CFG.region,purpose:PROFILE?.purpose,role:PROFILE?.role,style:CFG.style}); // the server writes the prompt (functions/ai/prompts.ts)
 // visible progress on every AI wait: an estimated percent that eases toward 90% and jumps to 100% when the reply lands
 function waitUI(host,label,b){const el=document.createElement("div");el.className="pct";el.setAttribute("role","progressbar");el.setAttribute("aria-valuemin","0");el.setAttribute("aria-valuemax","100");el.setAttribute("aria-label",label);
   host?.append(el);let p=0;const t0=performance.now();
@@ -580,13 +558,11 @@ function waitUI(host,label,b){const el=document.createElement("div");el.classNam
   const iv=setInterval(()=>{p+=(.9-p)*.05;if(performance.now()-t0>40000)label="Still thinking…";paint()},120);paint();
   return {done(){clearInterval(iv);p=1;paint();setTimeout(()=>{el.remove();if(b)b.prog=null},380)},
     fail(msg){clearInterval(iv);if(b)b.prog=null;el.textContent=msg||"Didn't work. Tap to try again.";el.classList.add("bad");setTimeout(()=>el.remove(),2800)}}}
-async function getSample(){if(S.sample===undefined){const raw=window.claude?await claude.use("sample").catch(()=>null):null;
-  S.sample=raw?Object.assign((p,o)=>raw(withLoc(p),o),{json:(p,o)=>raw.json(withLoc(p),o),limits:(...a)=>raw.limits?.(...a)}):sb?cloudAI():null}
-  return S.sample===cloud&&!user?null:S.sample}
+async function getSample(){if(S.sample===undefined)S.sample=sb?cloudAI():null;return user?S.sample:null}
 // outside Claude the AI runs on our own Supabase function; it needs a signed-in person
 let cloud=null;
 function cloudAI(){const call=async(p,o={},json)=>{const tok=(await sb.auth.getSession()).data.session?.access_token;if(!tok)throw{code:"not_signed_in"};
-    let r,text="";try{r=await fetch(SB_URL+"/functions/v1/ai",{method:"POST",signal:o.signal,headers:{Authorization:"Bearer "+tok,apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({prompt:withLoc(p),json:!!json,tier:o.modelTier||"default"})});
+    let r,text="";try{r=await fetch(SB_URL+"/functions/v1/ai",{method:"POST",signal:o.signal,headers:{Authorization:"Bearer "+tok,apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({mode:p.mode,data:p,loc:loc()})});
       if(!r.ok){let c=(await r.json().catch(()=>({}))).code||"unavailable";if(c==="daily_limit"&&!paid()){c="trial_over";paywall()}throw{code:c}}
       const rd=r.body.getReader(),dec=new TextDecoder();for(;;){const {done,value}=await rd.read();if(done)break;const d=dec.decode(value,{stream:true});text+=d;o.onText?.({text,delta:d})}}
     catch(e){if(e?.name==="AbortError")throw{code:"cancelled",text};throw e?.code?{...e,text}:{code:"unavailable",text}}
@@ -594,15 +570,16 @@ function cloudAI(){const call=async(p,o={},json)=>{const tok=(await sb.auth.getS
   const f=async(p,o)=>({text:await call(p,o),truncated:false});
   f.json=async(p,o)=>{const t=await call(p,o,true),m=t.match(/[\[{][\s\S]*[\]}]/);try{return JSON.parse(m?m[0]:t)}catch{throw{code:"invalid_json"}}};
   f.limits=()=>({});return cloud=f}
-function noAI(){if(sb&&!window.claude){showSignin()}else toast("AI isn't available in this view. Open the page in Claude.")}
+function noAI(){if(sb)showSignin();else toast("The AI isn't available right now.")}
 
 // shrink a circle's label until it sits fully inside the circle
 function fit(b,r){
   const sp=b.el.querySelector(".txt span");if(!sp)return;b.fitR=r;
   if(b.ringEl){const rr=r-2,N=Math.max(12,Math.round(2*Math.PI*rr/7));b.el.querySelector(".ring").setAttribute("viewBox",`0 0 ${2*r} ${2*r}`);
     for(const [k,v] of [["cx",r],["cy",r],["r",rr],["transform",`rotate(-90 ${r} ${r})`]])b.ringEl.setAttribute(k,v);b.ringN=N;b.ringG=2*Math.PI*rr/N;b.ringK=-1}
-  const box=2*r*.7;sp.style.width=box+"px";let fs=Math.min(26,17*scale()+1);
-  do sp.style.fontSize=fs+"px"; while((sp.scrollWidth>sp.clientWidth+1||sp.offsetHeight>box+1)&&(fs-=.5)>=9);
+  const box=2*r*.7;sp.style.width=box+"px";const ok=f=>{sp.style.fontSize=f+"px";return sp.scrollWidth<=sp.clientWidth+1&&sp.offsetHeight<=box+1};
+  let hi=Math.min(26,17*scale()+1);if(ok(hi))return;let lo=9; // largest size in half pixels that fits, found by halving
+  while(hi-lo>.5){const m=Math.round((lo+hi))/2;if(ok(m))lo=m;else hi=m}sp.style.fontSize=lo+"px";
 }
 // drag a circle; drop it on the trash can to delete it
 const bin=()=>$("trash");
@@ -638,10 +615,7 @@ function vanish(o){if(S.menu===o)closeMenu();o.dead=true;S.live.delete(o.id);con
 async function merge(a,c){
   if(c.waiting||a.waiting)return;const sample=await getSample();if(!sample){noAI();return}
   const big=cr(a)>cr(c)?a:c,small=big===a?c:a;c.waiting=true;c.el?.classList.add("loading");const w=waitUI(c.el,"Merging…",c);let res;
-  try{res=await sample.json(`You power a visual brainstorming app. The person's starting sentence: "${pathOf(c)[0]}"
-Fuse these two ideas into ONE new idea that keeps the heart of both. Idea A: "${big.text}". Idea B: "${small.text}".
-Give a SHORT label of 2 to 4 words, no punctuation, and its "type": "idea", "question", "task" or "risk".
-Reply with only JSON like {"text":"...","type":"idea"}`,{modelTier:"quick"})}catch(e){res=null}
+  try{res=await sample.json({mode:"merge",root:pathOf(c)[0],a:big.text,b:small.text})}catch(e){res=null}
   c.waiting=false;c.el?.classList.remove("loading");
   const text=typeof res?.text==="string"&&res.text.trim()?res.text.trim().split(/\s+/).slice(0,5).join(" "):"";
   if(!text||a.dead||c.dead){w.fail();toast("Couldn't merge those two. Try again.");return}w.done();
@@ -661,24 +635,18 @@ Reply with only JSON like {"text":"...","type":"idea"}`,{modelTier:"quick"})}cat
 async function split(b){
   if(b.waiting||b.root)return;const sample=await getSample();if(!sample){noAI();return}
   b.waiting=true;b.el?.classList.add("loading");const w=waitUI(b.el,"Splitting…",b);let res;
-  try{res=await sample.json(`You power a visual brainstorming app. The person's starting sentence: "${pathOf(b)[0]}"
-Break this idea into 3 smaller, concrete parts that together make it up: "${b.text}".
-Each part is a SHORT label of 2 to 4 words, no punctuation, with a "type": "idea", "question", "task" or "risk".
-Reply with only JSON like {"parts":[{"text":"...","type":"task"}]}`,{modelTier:"quick"})}catch(e){res=null}
+  try{res=await sample.json({mode:"split",root:pathOf(b)[0],idea:b.text})}catch(e){res=null}
   b.waiting=false;b.el?.classList.remove("loading");
   const parts=(Array.isArray(res?.parts)?res.parts:[]).filter(x=>typeof x?.text==="string"&&x.text.trim()).slice(0,3);
   if(!parts.length||b.dead){w.fail();toast("Couldn't split that one. Try again.");return}w.done();
   for(const x of parts){const k=make(x.text.trim().split(/\s+/).slice(0,5).join(" "),b.angle,b.id,{type:x.type,host:b.id});k.x=b.x;k.y=b.y}
-  b.life=1;start();stats();relate(true)}
+  b.life=1;start();stats();if(paid())relate(true)}
 // magnet: one quick AI call names related pairs (they drift together) and at most one overlapping pair to suggest merging
 async function relate(force){
   const t=performance.now();if(S.relBusy||(!force&&t-(S.relAt||0)<25000))return;
   const list=[...S.live.values()].filter(b=>!b.root&&b.host==null).slice(-40);if(list.length<5)return;
   const sample=await getSample();if(!sample)return;S.relBusy=true;S.relAt=t;let res;
-  try{res=await sample.json(`You power a visual brainstorming app. These ideas are on the board:
-Board: ${JSON.stringify(list.map(b=>({id:String(b.id),idea:b.text})))}
-Give "related": up to 6 pairs of ids whose ideas are closely related, and "overlap": at most 1 pair so similar they should become one idea (or an empty list).
-Reply with only JSON like {"related":[["1","2"]],"overlap":[["3","4"]]}`,{modelTier:"quick"})}catch(e){res=null}finally{S.relBusy=false}
+  try{res=await sample.json({mode:"relate",board:list.map(b=>({id:String(b.id),idea:b.text}))})}catch(e){res=null}finally{S.relBusy=false}
   const ok=q=>Array.isArray(q)&&q.length===2&&q.every(id=>S.live.has(+id))&&q[0]!==q[1];
   S.rel=(Array.isArray(res?.related)?res.related:[]).filter(ok).map(q=>q.map(Number));S.relOf=new Set(S.rel.flat());
   const ov=(Array.isArray(res?.overlap)?res.overlap:[]).find(ok);if(!ov)return;
@@ -732,16 +700,8 @@ async function fetchKids(list){
     let pool=[...S.live.values()].filter(o=>!o.root&&o!==b&&!used.has(o.id)&&branch(o)!==br);if(!pool.length)pool=[...S.live.values()].filter(o=>!o.root&&o!==b&&o.id!==b.parent&&o.parent!==b.id);
     const locked=pool.filter(o=>o.gold);const pick=(locked.length&&Math.random()<.5?locked:pool);b.partner=pick.length?pick[Math.floor(Math.random()*pick.length)].id:0;if(b.partner)b.partnerOf=b.partner}
   const all=[...S.all.values()].filter(c=>!c.root&&!c.pendingMerge).map(c=>c.text).slice(-80); // shortcut: last 80 labels only, raise if long sessions repeat
-  const items=list.map(b=>{const pt=b.partner?S.all.get(b.partner):null;return {id:String(b.id),idea:b.text,...(pt?{crossWith:pt.text}:{}),avoid:all}});
-  const prompt=`You power a visual brainstorming app. The person's starting sentence: "${pathOf(list[0])[0]}"
-${gold.length?`Ideas they locked (stay compatible): ${JSON.stringify(gold)}\n`:""}For EACH item below, give exactly 3 new ideas, one per angle (practical = most buildable; wild = ambitious twist; contrarian = flips an assumption).
-- If the item is the starting sentence itself, the ideas are direct takes on that sentence.
-- If the item has "crossWith", each new idea must be a genuine CROSS of "idea" and "crossWith": something that only exists because the two met. Stay loosely connected to the starting sentence.
-- Otherwise build directly on "idea".
-Every idea is a SHORT label of 2 to 4 words. Concrete, no punctuation. Give each a "type": "idea" (a possibility), "question" (an open question to answer), "task" (a concrete action to do) or "risk" (something that could go wrong). "avoid" lists ideas already on the board: never repeat them or reuse their key words, so the board stays varied.
-Ideas: ${JSON.stringify(items)}
-Reply with only a JSON object mapping each id to its 3 ideas, like {"${items[0].id}":[{"angle":"practical","text":"Hourly desk pods","type":"idea"},{"angle":"wild","text":"...","type":"..."},{"angle":"contrarian","text":"...","type":"..."}]}`;
-  const res=await sample.json(prompt,{modelTier:"quick"});
+  const items=list.map(b=>{const pt=b.partner?S.all.get(b.partner):null;return {id:String(b.id),idea:b.text,...(pt?{crossWith:pt.text}:{})}});
+  const res=await sample.json({mode:"kids",root:pathOf(list[0])[0],gold,items,avoid:all});
   for(const b of list){
     const arr=Array.isArray(res?.[b.id])?res[b.id]:[];
     b.next=arr.filter(x=>x&&typeof x.text==="string"&&x.text.trim()).slice(0,3)
@@ -781,24 +741,25 @@ async function expand(b,label){
   // drain pulse: choosing a direction speeds up evaporation elsewhere
   for(const o of S.live.values()){if(o.root||o.gold||o===b||isAnc(o,b)||isAnc(b,o)||nearGold(o))continue;o.life=Math.max(.02,o.life-.12)}
   let a=S.all.get(b.parent);while(a){if(!a.dead)a.life=Math.max(a.life,.9);a=S.all.get(a.parent)}
-  prefetch(kids); // get the next level ready before the next tap
-  tidy();stats();relate();
+  if(paid())prefetch(kids); // paid only: get the next level ready before the next tap
+  tidy();stats();if(paid())relate();
 }
 
 function reset(text,id){
   for(const b of S.live.values())b.el?.remove();
-  S.all.clear();S.live.clear();$("compost").innerHTML="";S.example=false;S.started=false;
+  S.all.clear();S.live.clear();$("compost").innerHTML="";S.example=false;S.started=false;$("demoBtn").hidden=true;
   $("note").innerHTML=(matchMedia("(hover:none)").matches?"Tap a circle for open, grow, lock and trash, or double tap to open it.":"Hover a circle for open, grow, lock and trash, or double click to open it.")+" Drag one onto another to attach or merge.";
   const sen=$("sentence");sen.textContent=/[.!?]$/.test(text)?text:text+".";sen.hidden=false;$("note").classList.add("hint");
   const r=make(text,null,null,{root:true,id});return r;
 }
 
-$("seedForm").onsubmit=e=>{e.preventDefault();const v=$("seed").value.trim();if(!v||trialUsed("trialBoards"))return;if(user&&!paid()){CFG.trialBoards=1;saveCfg()}$("sheet").hidden=true;closeMenu();S.plan="";S.pitch=null;boardId=newId();expand(reset(v))};
+$("seedForm").onsubmit=e=>{e.preventDefault();const v=$("seed").value.trim();if(!v||trialUsed("trialBoards"))return;if(user&&!paid()&&tourI<0){CFG.trialBoards=1;saveCfg()}$("sheet").hidden=true;closeMenu();S.plan="";S.pitch=null;S.simDone=false;S.simGold=null;boardId=newId();expand(reset(v))};
 
 // physics + decay
 let last=performance.now();
 function frame(t){
   const dt=Math.min(.05,(t-last)/1000);last=t;
+  FR=null;{let n=0;for(const b of S.live.values())if(!b.root)n++;FR={r:rFor(n),g:gap()}}
   const sen=$("sentence"),top=sen.hidden?0:sen.offsetTop+sen.offsetHeight; // circles stay below the written sentence
   const W=board.clientWidth/2,H=board.clientHeight/2,bs=[...S.live.values()],gold=hasGold();
   const BOT=W*2<=640?94:76; // room kept above the bottom bar (and the colour key on phones)
@@ -812,7 +773,7 @@ function frame(t){
     h.nk++;(orbit.get(h)||orbit.set(h,[]).get(h)).push(b)}
   if(S.started&&$("sheet").hidden)for(const b of bs){ // decay pauses while the simulation sheet is open
     if(b.root||b.gold||b.host!=null||S.hover===b.id||b.el?.classList.contains("loading"))continue;
-    const f=gold?(nearGold(b)?.35:1.45):1;
+    if(gold&&!(t-(b.ngT||0)<500)){b.ngT=t;b.ng=nearGold(b)}const f=gold?(b.ng?.35:1.45):1;
     if(!CFG.fade)continue;
     b.life-=DECAY_OF()*f*dt*(document.hidden?0:1);
     // fully faded: it drifts quietly into the compost, one circle at a time, never all at once
@@ -821,6 +782,9 @@ function frame(t){
   const live=[...S.live.values()];
   if(S.menu&&!S.live.has(S.menu.id))closeMenu();if(S.menu){S.menu.pin=t+400;S.menu.life=1} // the circle holds still while its menu is open
   const cen={x:0,y:0,cy:(top+gt)/2};{let n=0;const set=live.filter(b=>!b.root&&!b.gold&&b.host==null&&mobility(b,t)<1),use=set.length?set:live.filter(b=>!b.root&&!b.gold&&b.host==null);for(const b of use){cen.x+=b.x;cen.y+=b.y;n++}if(n){cen.x/=n;cen.y/=n}else cen.y=cen.cy}
+  // repulsion only reaches 3L, so a grid of 3L cells means each circle checks its own and the 8 cells around it, not every circle
+  const L=Math.sqrt(4*W*H/Math.max(1,live.length)),rc=3*L,rg=new Map(),rk=(x,y)=>(x+512)*1024+y+512;
+  for(const o of live){o.mobF=mobility(o,t);if(o.gold||o.drag||o.host!=null)continue;const g=rk(Math.floor(o.x/rc),Math.floor(o.y/rc));(rg.get(g)||rg.set(g,[]).get(g)).push(o)}
   for(const b of live){
     if(b.root){b.x=0;b.y=-H+top-radius(b)+8;continue}
     if(b.host!=null)continue; // satellites are placed on their orbit below
@@ -830,10 +794,9 @@ function frame(t){
     const r=cr(b),p=liveParent(b);let fx=0,fy=0;
     if(b.gold){b.goldTY=-H+top+10+(b.goldY||0);fy=Math.max(-4000,Math.min(4000,(b.goldTY-b.y)*60));fx=Math.max(-4000,Math.min(4000,((b.goldX||0)-b.x)*60));b.vx*=.8}else{ // locked circles settle into their row at the top; everything else spreads below them
     // spread-to-fill layout: every pair repels by L²/d, each circle is pulled to its parent by d²/L, so the map spreads over the whole board
-    const L=Math.sqrt(4*W*H/Math.max(1,live.length));
     if(p&&!p.gold){const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy)||1,f=d*d/L;fx-=dx/d*f*.6;fy-=dy/d*f*.6}
-    const heavy=mobility(b,t)<1;for(const o of live){if(o===b||o.gold||o.drag||o.host!=null||(heavy&&mobility(o,t)===1))continue; // settled circles ignore newcomers; newcomers must find room
-      const dx=b.x-o.x,dy=b.y-o.y,d=Math.max(20,Math.hypot(dx,dy));if(d>3*L)continue;const f=L*L/d;fx+=dx/d*f*.6;fy+=dy/d*f*.6} // only near neighbours push, so circles stop piling on the walls
+    const heavy=b.mobF<1,gx=Math.floor(b.x/rc),gy=Math.floor(b.y/rc);for(let ox=-1;ox<2;ox++)for(let oy=-1;oy<2;oy++)for(const o of rg.get(rk(gx+ox,gy+oy))||[]){if(o===b||(heavy&&o.mobF===1))continue; // settled circles ignore newcomers; newcomers must find room
+      const dx=b.x-o.x,dy=b.y-o.y,d=Math.max(20,Math.hypot(dx,dy));if(d>rc)continue;const f=L*L/d;fx+=dx/d*f*.6;fy+=dy/d*f*.6} // only near neighbours push, so circles stop piling on the walls
     fx-=(cen.x)*1.5;fy-=(cen.y-cen.cy)*1.5; // move the whole cluster so its centre sits in the middle of the free area
     {const wl=W+b.x,wr=W-b.x,wt=b.y+H-top-gt,wb=H-b.y,k=L*L*.25; fx+=k/Math.max(10,wl)-k/Math.max(10,wr);fy+=k/Math.max(10,wt)-k/Math.max(10,wb)} // soft walls
     if(b.life<.55){const d=Math.hypot(b.x,b.y)||1;fx+=b.x/d*(.55-b.life)*140;fy+=b.y/d*(.55-b.life)*140}
@@ -846,34 +809,36 @@ function frame(t){
   }
   // hard collision pass: no two bubbles may overlap, the root stays put
   const clamp=b=>{if(b.root||b.host!=null)return;const r=cr(b);b.x=Math.max(-W+r+4,Math.min(W-r-4,b.x));b.y=Math.max(-H+r+top+(b.gold?0:gt)+10,Math.min(H-r-BOT,b.y))};
-  for(let k=0;k<12;k++){for(let i=0;i<live.length;i++)for(let j=i+1;j<live.length;j++){
-    const a=live[i],c=live[j];if(a.drag||c.drag||a.host!=null||c.host!=null)continue;let dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy);const min=cr(a)+cr(c)+16;
+  const col=live.filter(b=>b.host==null);let cs=16;for(const b of col){b.crF=cr(b);cs=Math.max(cs,2*b.crF+16)} // cell = widest overlap distance
+  for(let k=0;k<12;k++){let moved=false;const grid=new Map(),key=(x,y)=>(x+512)*1024+y+512;col.forEach((b,i)=>{b.ci=i;const g=key(Math.floor(b.x/cs),Math.floor(b.y/cs));(grid.get(g)||grid.set(g,[]).get(g)).push(b)});
+    for(let i=0;i<col.length;i++){const a=col[i],gx=Math.floor(a.x/cs),gy=Math.floor(a.y/cs);for(let ox=-1;ox<2;ox++)for(let oy=-1;oy<2;oy++)for(const c of grid.get(key(gx+ox,gy+oy))||[]){const j=c.ci;if(j<=i)continue;
+    if(a.drag||c.drag)continue;let dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy);const min=a.crF+c.crF+16;
     if(d>=min)continue;if(d<.01){dx=Math.cos(i+j);dy=Math.sin(i+j);d=1}
     const ux=dx/d,uy=dy/d,push=min-d;
     const fa=a.root||a.drag||a.pin>t,fc=c.root||c.drag||c.pin>t; // pinned circles never get shoved
     if(fa&&fc)continue;let wa=fa?0:mobility(a,t),wc=fc?0:mobility(c,t);const home=g=>g.gold&&Math.hypot(g.x-(g.goldX??g.x),g.y-(g.goldTY??g.y))<cr(g); // a locked idea that has reached its seat
     const rising=g=>g.gold&&!(g===a?fa:fc)&&!home(g);if(!a.root&&!c.root&&(rising(a)||rising(c)))continue; // a locked idea on its way to its seat slides past everything, other locked ideas and held circles included, so it can't get wedged; a held one still pushes others out
     if(a.gold!==c.gold&&!a.root&&!c.root&&(home(a)||home(c))){if(a.gold&&!fa){wa=0;wc=1}else if(c.gold&&!fc){wc=0;wa=1}} /* it holds its place and the other one makes room, even a held one, since the seat is fixed */else if(wa===1&&wc<1)wc=0;else if(wc===1&&wa<1)wa=0;if(!wa&&!wc)continue;const sh=push/(wa+wc);
-    a.x-=ux*sh*wa;a.y-=uy*sh*wa;c.x+=ux*sh*wc;c.y+=uy*sh*wc;
-    {const va=(a.vx||0)*ux+(a.vy||0)*uy,vc=(c.vx||0)*ux+(c.vy||0)*uy;if(va>0){a.vx-=ux*va;a.vy-=uy*va}if(vc<0){c.vx-=ux*vc;c.vy-=uy*vc}}} // no velocity left that drives them back together
-    live.forEach(clamp)}
+    a.x-=ux*sh*wa;a.y-=uy*sh*wa;c.x+=ux*sh*wc;c.y+=uy*sh*wc;moved=true;
+    {const va=(a.vx||0)*ux+(a.vy||0)*uy,vc=(c.vx||0)*ux+(c.vy||0)*uy;if(va>0){a.vx-=ux*va;a.vy-=uy*va}if(vc<0){c.vx-=ux*vc;c.vy-=uy*vc}}}} // no velocity left that drives them back together
+    col.forEach(clamp);if(!moved)break}
   // satellites circle their host slowly (still when motion is reduced)
   for(const [h,ks] of orbit){h.orb=(h.orb||0)+(reduced?0:dt*.35);ks.sort((x,y)=>x.id-y.id);const R=radius(h)+kidR(h)+6;
     ks.forEach((k,i)=>{if(k.drag)return;const a=h.orb+i*2*Math.PI/ks.length;k.x=h.x+Math.cos(a)*R;k.y=h.y+Math.sin(a)*R;k.vx=k.vy=0})}
   // graphite connector lines from each circle to its parent
-  const ln=[];for(const b of live){if(b.root)continue;const p=b.host!=null?S.live.get(b.host):liveParent(b);if(!p)continue;
-    const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy)||1,ra=radius(p),rb=radius(b);if(d<=ra+rb)continue;
-    ln.push(`<line x1="${(p.x+dx/d*ra).toFixed(1)}" y1="${(p.y+dy/d*ra).toFixed(1)}" x2="${(b.x-dx/d*rb).toFixed(1)}" y2="${(b.y-dy/d*rb).toFixed(1)}" opacity="${b.gold?.35:(.25+.75*b.life).toFixed(2)}"${b.gold?' stroke-dasharray="3 5"':""}/>`)}
-  for(const b of live){const q=b.parent2&&S.live.get(b.parent2);if(!q||b.root||(S.hover!==b.id&&S.hover!==q.id))continue; // second parent: dashed line, only while hovering either circle, to keep the board clean
-    const dx=b.x-q.x,dy=b.y-q.y,d=Math.hypot(dx,dy)||1,ra=radius(q),rb=radius(b);if(d<=ra+rb)continue;
-    ln.push(`<line x1="${(q.x+dx/d*ra).toFixed(1)}" y1="${(q.y+dy/d*ra).toFixed(1)}" x2="${(b.x-dx/d*rb).toFixed(1)}" y2="${(b.y-dy/d*rb).toFixed(1)}" opacity=".45" stroke-dasharray="2 4"/>`)}
-  links.setAttribute("viewBox",`${-W} ${-H} ${2*W} ${2*H}`);links.innerHTML=ln.join("");
-  for(const b of live){const r=radius(b);b.el.style.width=b.el.style.height=2*r+"px";
-    b.el.style.transform=`translate(${b.x-r}px,${b.y-r}px)`;
-    if(Math.abs(r-(b.fitR||0))>1.5)fit(b,r);
+  let nl=0;const put=(e,k,v)=>{if(e.getAttribute(k)!==v)v==null?e.removeAttribute(k):e.setAttribute(k,v)},
+    seg=(p,b,op,dash)=>{const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy)||1,ra=radius(p),rb=radius(b);if(d<=ra+rb)return;
+    const e=links.children[nl++]||links.appendChild(document.createElementNS("http://www.w3.org/2000/svg","line"));
+    put(e,"x1",(p.x+dx/d*ra).toFixed(1));put(e,"y1",(p.y+dy/d*ra).toFixed(1));put(e,"x2",(b.x-dx/d*rb).toFixed(1));put(e,"y2",(b.y-dy/d*rb).toFixed(1));put(e,"opacity",op);put(e,"stroke-dasharray",dash)};
+  for(const b of live){if(b.root)continue;const p=b.host!=null?S.live.get(b.host):liveParent(b);if(p)seg(p,b,b.gold?".35":(.25+.75*b.life).toFixed(2),b.gold?"3 5":null)}
+  for(const b of live){const q=b.parent2&&S.live.get(b.parent2);if(q&&!b.root&&(S.hover===b.id||S.hover===q.id))seg(q,b,".45","2 4")} // second parent: dashed line, only while hovering either circle, to keep the board clean
+  put(links,"viewBox",`${-W} ${-H} ${2*W} ${2*H}`);while(links.children.length>nl)links.lastChild.remove();
+  let fits8=8;for(const b of live){const r=radius(b),px=Math.round(2*r);if(b.px!==px){b.px=px;b.el.style.width=b.el.style.height=px+"px"}
+    const tf=`translate(${(b.x-r).toFixed(1)}px,${(b.y-r).toFixed(1)}px)`;if(b.tf!==tf){b.tf=tf;b.el.style.transform=tf}
+    if(Math.abs(r-(b.fitR||0))>1.5&&(fits8>0||!b.fitR)){fits8--;fit(b,r)}
     if(b.ringN){const k=b.prog!=null?Math.max(1,Math.ceil(b.ringN*b.prog)):b.gold||!CFG.fade||!S.started?b.ringN:Math.ceil(b.ringN*b.life);if(k!==b.ringK){b.ringK=k;ring(b,k)}}
   }
-  requestAnimationFrame(frame);
+  FR=null;requestAnimationFrame(frame);
 }
 
 // simulate
@@ -892,48 +857,35 @@ function renderSim(text,gold){
     if(/^[-*•]\s/.test(line)||/^\d+[.)]\s/.test(line)){if(!ul){ul=document.createElement("ul");sec.append(ul)}const li=document.createElement("li");li.textContent=line.replace(/^([-*•]|\d+[.)])\s*/,"");ul.append(li)}
     else{ul=null;const p=document.createElement("p");p.textContent=line;sec.append(p)}}
 }
-$("simBtn").onclick=async()=>{
+$("simBtn").onclick=()=>{const root=S.all.get(S.rootId);if(!root)return;
+  $("sheet").hidden=false;$("sheet").dataset.mode="plan";$("sheetTitle").textContent="Plan card";const out=$("simOut");
+  if(S.simDone){renderSim(S.plan,S.simGold||[]);askPrompt();return}
+  out.innerHTML=`<form class="pitch"><small class="lhint">Pick the ideas that matter most. A simulation is final for this board.</small><div class="pchips" id="simPick"></div><button class="btn primary" type="submit">Simulate these</button></form>`;
+  for(const b of [...S.live.values()].filter(b=>!b.root).sort((a,b)=>b.gold-a.gold)){const l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.value=b.text;i.checked=!!b.gold;l.append(i,b.text);$("simPick").append(l)}
+  out.querySelector("form").onsubmit=e=>{e.preventDefault();const gold=[...$("simPick").querySelectorAll(":checked")].map(i=>i.value);if(gold.length)simulate(root,gold);else toast("Pick at least one idea.")}};
+async function simulate(root,gold){
   const sample=await getSample();if(!sample){noAI();return}
-  const root=S.all.get(S.rootId),gold=[...S.live.values()].filter(b=>b.gold).map(b=>b.text);
-  $("sheet").hidden=false;$("sheet").dataset.mode="plan";$("sheetTitle").textContent="Plan card";$("simOut").innerHTML="<p style='color:var(--soft)'>combining your locked ideas…</p>";
+  $("simOut").innerHTML="<p style='color:var(--soft)'>combining the ideas you picked…</p>";
   simCtl?.abort();const my=simCtl=new AbortController();$("stopBtn").hidden=false;S.busy=true;stats();
-  const prompt=`Turn a brainstorm into one concrete, buildable concept.
-Starting sentence: "${root.text}"
-Ideas the person locked (use ALL of them, combine them into one coherent thing): ${JSON.stringify(gold)}
-Write in plain, direct language. Use exactly these headings, each on its own line starting with "# ":
-# Concept
-(a short name on its own line, then a one-sentence pitch on the next line)
-# Goal
-(one measurable goal for the first 90 days)
-# Who it's for
-(one sentence)
-# Budget
-(3 or 4 bullets starting with "- ", each a cost line in the local currency, then a last bullet "- Total: ...")
-# KPIs
-(3 bullets starting with "- ", each a number to track with a 90-day target)
-# Next steps
-(5 bullets starting with "- ", in order, each doable within two weeks)
-# Biggest risk
-(one or two sentences, plus how to test it cheaply)
-No markdown other than "# " headings and "- " bullets. ${CFG.style==="detailed"?"Be specific and thorough: keep the whole thing under 700 words.":"Keep the whole thing under 300 words so it fits on one page."}`;
+  const prompt={mode:"plan",root:root.text,gold};
   const w=waitUI($("sheetTitle"),"Writing…");
-  try{await sample(prompt,{signal:simCtl.signal,cache:false,onText:({text})=>{S.plan=text;renderSim(text,gold)}});w.done();askPrompt()}
+  try{await sample(prompt,{signal:simCtl.signal,cache:false,onText:({text})=>{S.plan=text;renderSim(text,gold)}});S.simDone=true;S.simGold=gold;saveBoard(true);w.done();askPrompt()}
   catch(e){if(e?.text){S.plan=e.text;renderSim(e.text,gold)}w.fail(e?.code==="cancelled"?"Stopped":"Didn't finish. Tap Simulate again.");if(e?.code!=="cancelled")toast(ERR[e?.code]||"The simulation was interrupted. Tap Simulate to try again.")}
   finally{if(simCtl===my){$("stopBtn").hidden=true;S.busy=false;stats()}}
-};
+}
 // ---------- Boardroom pitch: the person pitches their locked ideas to an AI board that says whether it would buy ----------
 const PERSONAS=["Skeptical investor","Visionary founder","Penny-pinching operator","Picky customer","Marketing pro","Tech expert"];
 // one nudge per board once it has plenty of ideas, pointing at the next step
 function nudge(g){if(S.nudged===S.rootId||openCount()+g<8||S.busy)return;S.nudged=S.rootId;
-  toast(g?"Nice board. Pitch your locked ideas to the board and see who'd buy it.":"Lots of ideas. Lock your favorites, then pitch them to the board.")}
+  toast(g?"Nice board. Simulate your locked ideas, then pitch the plan to the board.":"Lots of ideas. Lock your favorites, then pitch them to the board.")}
 $("pitchBtn").onclick=()=>{
-  const root=S.all.get(S.rootId),gold=[...S.live.values()].filter(b=>b.gold).map(b=>b.text);if(!root||!gold.length)return;
+  const root=S.all.get(S.rootId),gold=S.simGold||[];if(!root||!S.simDone)return;
   $("sheet").hidden=false;$("sheet").dataset.mode="pitch";$("sheetTitle").textContent="Boardroom";
-  const out=$("simOut");out.innerHTML=`<form class="pitch"><fieldset class="aseg"><legend>Who's on the board?</legend><label><input type="radio" name="pb" value="random" checked>Random experts</label><label><input type="radio" name="pb" value="pick">I'll pick</label></fieldset>
+  const out=$("simOut");if(S.pitch?.r){out.innerHTML='<div id="pOut"></div>';showPitch(S.pitch.r);return}out.innerHTML=`<form class="pitch"><fieldset class="aseg"><legend>Who's on the board?</legend><label><input type="radio" name="pb" value="random" checked>Random experts</label><label><input type="radio" name="pb" value="pick">I'll pick</label></fieldset>
 <small class="lhint" id="pbHint">Three people who've succeeded in your idea's field.</small><div class="pchips" id="pChips" hidden></div>
 <label class="ptext">Your pitch<textarea id="pText" rows="5" maxlength="900"></textarea></label><button class="btn primary" type="submit">Pitch to the board</button></form><div id="pOut"></div>`;
   const chips=$("pChips");for(const n of PERSONAS){const l=document.createElement("label");l.innerHTML=`<input type="checkbox" value="${n}">`;l.append(n);chips.append(l)}
-  $("pText").value=`${root.text}. ${gold.join(". ")}.`;if(S.pitch?.r){$("pText").value=S.pitch.text;showPitch(S.pitch.r)}
+  $("pText").value=`${root.text}. ${gold.join(". ")}.`;
   out.querySelector(".pitch").onchange=e=>{const pick=out.querySelector("[name=pb]:checked").value==="pick";chips.hidden=!pick;$("pbHint").textContent=pick?"Pick up to 3.":"Three people who've succeeded in your idea's field.";
     const on=chips.querySelectorAll(":checked");if(e.target.type==="checkbox"&&on.length>3)e.target.checked=false};
   out.querySelector(".pitch").onsubmit=e=>{e.preventDefault();pitch(root.text,gold)}};
@@ -943,56 +895,49 @@ async function pitch(topic,gold){
   if(!text){$("pText").focus();return}if(pick&&!picked.length){toast("Pick at least one board member.");return}
   const po=$("pOut");po.innerHTML="<p style='color:var(--soft)'>The board is listening…</p>";
   simCtl?.abort();const my=simCtl=new AbortController();$("stopBtn").hidden=false;S.busy=true;stats();const w=waitUI($("sheetTitle"),"Deciding…");
-  const prompt=`Role-play a boardroom. A person pitches a product idea to a board of ${pick?picked.length:3} people who decide whether they would buy it or back it.
-Brainstorm topic: "${topic}"
-Ideas the person locked: ${JSON.stringify(gold)}
-Their pitch: """${text}"""
-Board: ${pick?`one member for each of these personalities, in this order: ${JSON.stringify(picked)}`:"three different people who have each been successful in the field this idea belongs to (for example a founder, an investor and a buyer from that industry)"}.
-Every member is an invented person: never a real or famous person. React honestly in character; at least one member should push back if the idea has a real weakness.
-Return JSON only: {"members":[{"name":"first and last name","role":"one short line, e.g. Former CEO of a meal-kit startup","verdict":"buy" or "pass","reaction":"2 or 3 sentences in their voice","question":"the one question they'd want answered"}],"advice":"one sentence: the single change that would win over the doubters"}`;
+  const prompt={mode:"pitch",root:topic,gold,plan:S.plan.slice(0,1800),pitch:text,picked:pick?picked:[]};
   try{const r=await sample.json(prompt,{signal:my.signal,cache:false});if(!(Array.isArray(r?.members)&&r.members.length))throw{code:"invalid_json"};
-    S.pitch={text,r};if(!paid()){CFG.trialPitch=1;saveCfg()}saveBoard(true);const h=showPitch(r);w.done();h.scrollIntoView({block:"start",behavior:"smooth"})}
+    S.pitch={text,r};$("simOut").querySelector(".pitch")?.remove();if(!paid()&&tourI<0){CFG.trialPitch=1;saveCfg()}saveBoard(true);const h=showPitch(r);w.done();h.scrollIntoView({block:"start",behavior:"smooth"})}
   catch(e){po.innerHTML="";w.fail(e?.code==="cancelled"?"Stopped":"Didn't finish. Pitch again.");if(e?.code!=="cancelled")toast(ERR[e?.code]||"The board couldn't answer. Try the pitch again.")}
   finally{if(simCtl===my){$("stopBtn").hidden=true;S.busy=false;stats()}}}
-function showPitch(r){const po=$("pOut"),ms=r.members.slice(0,6);
-    const yes=ms.filter(m=>m.verdict==="buy").length,h=document.createElement("h3");h.textContent=`${yes} of ${ms.length} would buy`;po.replaceChildren(h);
+function showPitch(r){const po=$("pOut"),ms=r.members.slice(0,6),sc=Math.min(10,Math.max(1,Math.round(+r.score)||0));
+    const yes=ms.filter(m=>m.verdict==="buy").length,h=document.createElement("h3");h.textContent=(sc?`Board score: ${sc}/10 · `:"")+`${yes} of ${ms.length} would buy`;po.replaceChildren(h);
+    if(r.why){const y=document.createElement("p");y.className="padv";y.textContent=String(r.why);po.append(y)}
     for(const m of ms){const c=document.createElement("section");c.className="pmem";const top=document.createElement("div"),n=document.createElement("b"),v=document.createElement("span");
       n.textContent=String(m.name||"Board member");v.className="pv "+(m.verdict==="buy"?"buy":"pass");v.textContent=m.verdict==="buy"?"Buy":"Pass";top.append(n,v);
       const ro=document.createElement("small"),re=document.createElement("p"),q=document.createElement("p");ro.textContent=String(m.role||"");re.textContent=String(m.reaction||"");q.className="pq";q.textContent=m.question?"Asks: "+m.question:"";
       c.append(top,ro,re,q);po.append(c)}
     if(r.advice){const a=document.createElement("p");a.className="padv";a.textContent="To win them over: "+r.advice;po.append(a)}return h}
-function askPrompt(){const d=document.createElement("div");d.className="fask";d.style.marginTop="16px";
-  const q=document.createElement("p");q.textContent="Generate a build prompt for this idea?";
+function askPrompt(again){const d=document.createElement("div");d.className="fask";d.style.marginTop="16px";
+  const q=document.createElement("p");q.textContent=again?"Want a fresh version of this prompt?":"Generate a build prompt for this idea?";
   const y=document.createElement("button");y.type="button";y.dataset.a="gen";y.textContent="Yes";y.onclick=()=>sitePrompt();
   const n=document.createElement("button");n.type="button";n.textContent="No";n.onclick=()=>d.remove();
   d.append(q,y,n);$("simOut").append(d)}
 // Build prompt: one ready-to-paste brief, written from the final plan card and the locked ideas
 async function sitePrompt(){
   const sample=await getSample();if(!sample){noAI();return}
-  const root=S.all.get(S.rootId),gold=[...S.live.values()].filter(g=>g.gold).map(g=>g.text);
+  const root=S.all.get(S.rootId),gold=S.simGold||[...S.live.values()].filter(g=>g.gold).map(g=>g.text);
   $("sheet").hidden=false;$("sheet").dataset.mode="site";$("sheetTitle").textContent="Build prompt";
   const out=$("simOut");out.innerHTML="";
   const idea=document.createElement("div");idea.className="ingredients";for(const t of gold){const sp=document.createElement("span");sp.textContent=t;idea.append(sp)}
   const pre=document.createElement("pre");pre.className="siteout";pre.textContent="writing your prompt…";out.append(idea,pre);
   simCtl?.abort();const my=simCtl=new AbortController();$("stopBtn").hidden=false;S.busy=true;stats();
-  const prompt=`Write a ready-to-paste prompt that a person will give to an AI builder or a developer to build this idea as an app or website.
-Brainstorm sentence: "${root?.text||""}"
-Ideas they locked: ${JSON.stringify(gold)}
-The final plan to build (follow it): """${S.plan}"""
-Write it as the person talking to the builder, in plain sentences. Do not name any product, tool or platform. Use these sections, each starting with its name and a colon on its own line:
-Goal:
-Audience:
-Pages: (a "- " bullet per page with what is on it)
-Features: (a "- " bullet each)
-Style: (look, colors, tone)
-Data: (what the site stores, and sign-in if needed)
-${CFG.style==="detailed"?"Keep it under 600 words, with concrete detail.":"Keep it under 250 words."} No markdown symbols other than "- " bullets. Reply with the prompt only.`;
+  const prompt={mode:"build",root:root?.text||"",gold,plan:S.plan};
   const w=waitUI($("sheetTitle"),"Writing…");
-  try{await sample(prompt,{signal:my.signal,cache:false,onText:({text})=>pre.textContent=text});w.done()}
+  try{await sample(prompt,{signal:my.signal,cache:false,onText:({text})=>pre.textContent=text});w.done();askPrompt(true)}
   catch(e){if(e?.text)pre.textContent=e.text;w.fail(e?.code==="cancelled"?"Stopped":"Didn't finish. Tap Yes again.");if(e?.code!=="cancelled")toast(ERR[e?.code]||"The prompt was interrupted. Run Simulate idea again.")}
   finally{if(simCtl===my){$("stopBtn").hidden=true;S.busy=false;stats()}}
 }
 $("stopBtn").onclick=()=>simCtl?.abort();
+// focus timer: tap starts 25 minutes, tap again stops
+let fT=0;$("timerBtn").onclick=()=>{const b=$("timerBtn"),end=Date.now()+1500e3,off=()=>{clearInterval(fT);fT=0;b.textContent="Focus 25:00";b.classList.remove("primary")};
+  if(fT)return off();b.classList.add("primary");const tick=()=>{const t=Math.max(0,Math.round((end-Date.now())/1e3));b.textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")} left`;if(!t){off();toast("Focus session done. Take a 5-minute break.")}};tick();fT=setInterval(tick,1e3)};
+// focus tones: generated 14 Hz binaural beat (200/214 Hz), off by default, soft fade in and out
+let tone=null;$("toneBtn").onclick=()=>{const b=$("toneBtn"),on=!tone;b.textContent=on?"Tones on":"Tones off";b.setAttribute("aria-pressed",on);
+  if(!on){const t=tone;tone=null;t.g.gain.setTargetAtTime(0,t.c.currentTime,.3);setTimeout(()=>t.c.close(),1500);return}
+  const c=new AudioContext(),g=c.createGain();g.gain.value=0;g.connect(c.destination);
+  for(const[f,p]of[[200,-1],[214,1]]){const o=c.createOscillator(),pn=c.createStereoPanner();o.frequency.value=f;pn.pan.value=p;o.connect(pn).connect(g);o.start()}
+  g.gain.setTargetAtTime(.05,c.currentTime,.6);tone={c,g}};
 $("closeBtn").onclick=()=>$("sheet").hidden=true;
 $("copyBtn").onclick=async()=>{const t=($("simOut").querySelector(".siteout")||$("simOut")).innerText;try{await navigator.clipboard.writeText(t);toast("Copied")}catch{const r=document.createRange();r.selectNodeContents($("simOut"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Selected. Press Cmd+C to copy.")}};
 
@@ -1026,7 +971,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!addF.hidden){togAd
 addF.onsubmit=e=>{e.preventDefault();const v=$("addText").value.trim();if(!v)return;
   if(!S.rootId||!S.live.has(S.rootId)){toast("Write a sentence and press Start first.");return}
   if(!fits(1)){board.classList.add("full");toast(FULL);return}
-  TF.mine=true;const b=make(v,"mine",S.rootId,{a:Math.PI/2+(Math.random()-.5)*1.6});start();prefetch([b]);$("addText").value="";togAdd(false);
+  TF.mine=true;const b=make(v,"mine",S.rootId,{a:Math.PI/2+(Math.random()-.5)*1.6});start();if(paid())prefetch([b]);$("addText").value="";togAdd(false);
   if(!reduced)b.el.animate([{scale:.2,opacity:0},{scale:1,opacity:1}],{duration:500,easing:"cubic-bezier(.2,.8,.3,1)"})};
 
 // ---------- Tap menu ----------
@@ -1055,13 +1000,12 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrop();closeMe
 
 // ---------- Boards: always saved on this device; also saved to the cloud once signed in ----------
 const SB_URL="https://vjhuzpharcpxajvagjpg.supabase.co",SB_KEY="sb_publishable_Ug6Zchr3bLItgBBlHNeddw_MRWZjPgs"; // publishable key: safe in the page, RLS limits each user to their own boards
-const ADMIN_EMAIL="adityapareek0934@gmail.com"; // dashboard-only account; the database also keeps it off boards
 const sb=SB_URL&&window.supabase?supabase.createClient(SB_URL,SB_KEY):null;
 let user=null,boardId=null,savedKey="",savedAt=0;
 const newId=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 function localBoards(){try{return JSON.parse(localStorage.getItem("bs-boards")||"{}")}catch{return {}}}
 function snapshot(){const root=S.all.get(S.rootId);if(!root)return null;
-  return {v:1,seq:S.seq,plan:S.plan||"",pitch:S.pitch||null,
+  return {v:1,seq:S.seq,plan:S.plan||"",pitch:S.pitch||null,simDone:!!S.simDone,simGold:S.simGold||null,
     nodes:[...S.live.values()].filter(b=>!b.pendingMerge).map(b=>({id:b.id,text:b.text,angle:b.angle,parent:b.parent,parent2:b.parent2,gold:b.gold,root:b.root,type:b.type,host:b.host??null,life:+b.life.toFixed(2),x:Math.round(b.x),y:Math.round(b.y)})),
     compost:[...S.all.values()].filter(b=>b.composted).map(b=>({id:b.id,text:b.text,angle:b.angle,parent:b.parent}))}}
 async function saveBoard(force){
@@ -1080,7 +1024,7 @@ function restore(id,d){
   for(const n of d.nodes.filter(n=>!n.root).sort((a,b)=>a.id-b.id)){const b=make(n.text,n.angle,n.parent,{id:n.id,parent2:n.parent2,type:n.type,host:n.host??null});
     Object.assign(b,{x:n.x,y:n.y,life:n.life??1,born:0});if(n.gold){b.gold=true;b.el.classList.add("gold")}}
   for(const c of [...(d.compost||[])].reverse()){const b={...c,parent2:null,gold:false,root:false,life:1,x:0,y:0,vx:0,vy:0,dead:true,composted:true};S.all.set(b.id,b);compostChip(b)}
-  S.seq=Math.max(S.seq,d.seq||0);S.plan=d.plan||"";S.pitch=d.pitch||null;S.started=true;$("seed").value="";stats();
+  S.seq=Math.max(S.seq,d.seq||0);S.plan=d.plan||"";S.pitch=d.pitch||null;S.simDone=d.simDone??!!d.plan;S.simGold=d.simGold||null;S.started=true;$("seed").value="";stats();
   savedKey="";savedAt=Date.now();
 }
 async function listBoards(){
@@ -1107,8 +1051,12 @@ document.addEventListener("pointerdown",e=>{if(!bP.hidden&&!bP.contains(e.target
 $("newBoard").onclick=()=>{saveBoard(true);togBoards(false);$("seed").value="";$("seed").focus();toast("Write a sentence and press Start. This board stays saved.")};
 $("pUp").onclick=()=>{togBoards(false);showSignin()};$("pIn").onclick=()=>{togBoards(false);showSignin("",false,true)};
 const sP=$("signin"),aP=$("acctPage"),S_HI="Create an account to start your free trial: 1 board and 1 pitch.";
-const isAdmin=em=>(em||"").trim().toLowerCase()===ADMIN_EMAIL,ADMIN_MSG="That email is for the admin dashboard, not this site. Use another email.";
 const busy=(b,on,t)=>{b.disabled=on;b.textContent=t};
+// free stand-in for Supabase's paid leaked-password check: k-anonymity range lookup, only the first 5 SHA-1 hex characters leave the browser.
+// shortcut: runs in the page, so a direct API call skips it; it only protects people from their own breached passwords. Fails open if the service is down.
+async function leaked(pw){try{const h=[...new Uint8Array(await crypto.subtle.digest("SHA-1",new TextEncoder().encode(pw)))].map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase();
+  const r=await fetch("https://api.pwnedpasswords.com/range/"+h.slice(0,5));if(!r.ok)return false;const tail=h.slice(5)+":";return (await r.text()).split("\n").some(l=>l.startsWith(tail))}catch{return false}}
+const LEAKED="That password has shown up in a data breach. Pick a different one.";
 const authErr=e=>{const t=(e.code||"")+" "+(e.message||"");return e.status===429?"Too many tries. Wait a minute, then try again.":/already|exists/i.test(t)?"That email already has an account. Sign in instead.":/invalid_credentials|invalid login/i.test(t)?"Wrong email or password.":/not_confirmed|not confirmed/i.test(t)?"Confirm your email first, then sign in.":/weak|password/i.test(t)?"Pick a stronger password: at least 8 characters.":"Something went wrong. Check your details and try again."};
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch{return ""}})();
 let PROFILE=null;
@@ -1135,7 +1083,8 @@ function sTab(up){$("tUp").setAttribute("aria-selected",String(up));$("tIn").set
 function showSignin(msg,err,signIn){if(!sb||user)return false;sNote(msg||S_HI,err);sTab(!signIn);sP.hidden=false;(signIn?$("iEmail"):$("uName")).focus();return true}
 $("tUp").onclick=()=>{sTab(true);sNote(S_HI);$("uName").focus()};$("tIn").onclick=()=>{sTab(false);sNote("Welcome back.");$("iEmail").focus()};
 document.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{const i=$(b.dataset.show),on=i.type==="password";i.type=on?"text":"password";b.textContent=on?"Hide":"Show";b.setAttribute("aria-label",on?"Hide password":"Show password")});
-$("upForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const em=$("uEmail").value.trim(),b=$("uGo");if(isAdmin(em))return sNote(ADMIN_MSG,true);busy(b,true,"Creating account…");
+$("upForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const em=$("uEmail").value.trim(),b=$("uGo");busy(b,true,"Creating account…");
+  if(await leaked($("uPass").value)){busy(b,false,"Create account");return sNote(LEAKED,true)}
   const {data,error}=await sb.auth.signUp({email:em,password:$("uPass").value,options:{data:{name:$("uName").value.trim(),purpose:$("uPurpose").value,role:$("uRole").value.trim(),lang:CFG.lang,region:CFG.region,tz:TZ},emailRedirectTo:location.origin+location.pathname}});
   busy(b,false,"Create account");
   if(error)return sNote(authErr(error),true);
@@ -1155,60 +1104,67 @@ $("cResend").onclick=async()=>{if($("cResend").disabled)return;const {error}=awa
 $("cBack").onclick=()=>{sTab(true);sNote(S_HI);$("uEmail").focus()};
 function hello(u){const n=((PROFILE?.name||u?.user_metadata?.name||"").trim().split(/\s+/)[0]||"").slice(0,24);sP.hidden=true;$("hTitle").textContent=n?`Welcome, ${n}`:"Welcome";$("hello").hidden=false;$("hTour").focus()}
 $("hTour").onclick=()=>{$("hello").hidden=true;tour(0)};$("hGo").onclick=()=>{$("hello").hidden=true;CFG.tourSeen=true;saveCfg();$("seed").focus()};
-$("inForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const em=$("iEmail").value.trim(),b=$("iGo");if(isAdmin(em))return sNote(ADMIN_MSG,true);busy(b,true,"Signing in…");
+$("inForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const em=$("iEmail").value.trim(),b=$("iGo");busy(b,true,"Signing in…");
   const {error}=await sb.auth.signInWithPassword({email:em,password:$("iPass").value});
   busy(b,false,"Sign in");if(!error)return;
   if(/not_confirmed|not confirmed/i.test((error.code||"")+" "+(error.message||""))){await sb.auth.resend({type:"signup",email:em});return showCode(em,"Your email isn't confirmed yet. We sent a new code.")}
   sNote(authErr(error),true)};
-$("iForgot").onclick=async()=>{const em=$("iEmail").value.trim();if(!em)return sNote("Type your email above, then tap Forgot password.",true);if(isAdmin(em))return sNote(ADMIN_MSG,true);
+$("iForgot").onclick=async()=>{const em=$("iEmail").value.trim();if(!em)return sNote("Type your email above, then tap Forgot password.",true);
   const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
   error?sNote(authErr(error),true):sNote(`If ${em} has an account, a link to set a new password is on its way.`)};
 function showNewPw(){sNote("Choose a new password for your account.");$("sTabs").hidden=$("upForm").hidden=$("inForm").hidden=$("codeForm").hidden=true;$("pwForm").hidden=false;sP.hidden=false;$("pNew").focus()}
-$("pwForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const b=$("pGo");busy(b,true,"Saving…");const {error}=await sb.auth.updateUser({password:$("pNew").value});busy(b,false,"Save password");
+$("pwForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const b=$("pGo");busy(b,true,"Saving…");if(await leaked($("pNew").value)){busy(b,false,"Save password");return sNote(LEAKED,true)}const {error}=await sb.auth.updateUser({password:$("pNew").value});busy(b,false,"Save password");
   if(error)return sNote(authErr(error),true);sP.hidden=true;toast("Password saved. You're signed in.")};
 $("acctBtn").onclick=()=>{if(!user)return;togBoards(false);const p=PROFILE||{};$("aName").value=p.name||user.user_metadata?.name||"";$("aEmail").value=user.email;$("aPurpose").value=p.purpose||"";$("aRole").value=p.role||"";
   document.querySelector(`input[name=aStyle][value=${p.idea_style==="detailed"?"detailed":"short"}]`).checked=true;$("aPass").value="";$("aTz").textContent=TZ?`Time zone: ${TZ.replace(/_/g," ")}, set from this device.`:"";
   $("aForm").querySelectorAll("[aria-invalid]").forEach(x=>fieldErr(x,""));aNote(PROFILE?"":"Couldn't load your details. Check your connection.",!PROFILE);paintPlan();aP.hidden=false;$("aName").focus()};
 $("aForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const b=$("aSave"),pw=$("aPass").value,style=document.querySelector("input[name=aStyle]:checked").value;busy(b,true,"Saving…");
+  if(pw&&await leaked(pw)){busy(b,false,"Save changes");return aNote(LEAKED,true)}
   let {error}=await saveProfile({name:$("aName").value.trim(),purpose:$("aPurpose").value,role:$("aRole").value.trim(),idea_style:style,lang:CFG.lang,region:CFG.region,time_zone:TZ||null});
   if(!error){CFG.style=style;saveCfg();if(pw)({error}=await sb.auth.updateUser({password:pw}))}
   busy(b,false,"Save changes");if(error)return aNote(error.code==="23514"?"One of the fields isn't valid. Check it and try again.":authErr(error),true);$("aPass").value="";aNote("Saved.");paintBoards()};
 // Paywall: one version; a free trial, then a one-time $9.99 Stripe Payment Link (hosted checkout); card details never reach this page or the database
-const PAY={link:"https://buy.stripe.com/cNi5kE4kd9U41DR4eJak000",portal:""}; 
-// one price for everyone for now (Sir, Nov 30). To add a country later: a currency price on the Stripe price plus e.g. IN:["INR",299] here
-const PRICES={};
-const money=([c,n])=>{const o={style:"currency",currency:c,maximumFractionDigits:n%1?2:0};try{return new Intl.NumberFormat(CFG.lang+"-"+CFG.region,o).format(n)}catch{return new Intl.NumberFormat("en",o).format(n)}};
-const proPrice=()=>PRICES[CFG.region]?money(PRICES[CFG.region]):"$9.99"; // shortcut: empty hides Upgrade. Set link = the https://buy.stripe.com/... Payment Link once it exists; portal stays empty (one-time purchase, Stripe emails the receipt)
+const PAY={link:"https://buy.stripe.com/cNi5kE4kd9U41DR4eJak000"};
+const proPrice=()=>"$9.99"; // one price for everyone (Sir, Nov 30)
 const paid=()=>PROFILE?.plan==="pro";
-function trialUsed(k){if(!sb||window.claude||paid()||!CFG[k])return false;paywall();return true} // shortcut: counted per browser; the database caps trial AI use per account too
+function trialUsed(k){if(!sb||paid()||!CFG[k])return false;paywall();return true} // shortcut: counted per browser; the database caps trial AI use per account too
 function paywall(){$("payGo").textContent="Unlock everything, "+proPrice();$("payPage").hidden=false;$("payGo").focus()}
 function paintPlan(){const p=paid();$("planName").textContent=p?"Full access":"Free trial";
-  const pr=proPrice(),where=PRICES[CFG.region]?` in ${RN.of(CFG.region)}`:"";
+  const pr=proPrice(),where="";
   $("planNote").textContent=p?"Everything is unlocked and your boards save to your account. Thanks for backing Bubblestorm.":`Your trial includes 1 board and 1 pitch. ${pr}${where}, once, unlocks everything and saves your boards to your account. Checkout is run by Stripe, so your card never touches Bubblestorm.`;$("aUpgrade").textContent="Unlock everything, "+pr;
-  $("aUpgrade").hidden=p||!PAY.link;$("aBilling").hidden=!p||!PAY.portal}
+  $("aUpgrade").hidden=p||!PAY.link}
 function checkout(){if(!PAY.link)return;if(!user){$("payPage").hidden=true;showSignin();return}const u=new URL(PAY.link);
   u.search=new URLSearchParams({client_reference_id:user.id,prefilled_email:user.email});location.assign(u)} // the link's after-payment redirect is /?checkout=paid
 $("aUpgrade").onclick=$("payGo").onclick=checkout;$("payNo").onclick=()=>{$("payPage").hidden=true};
-$("aBilling").onclick=()=>window.open(PAY.portal,"_blank","noopener");
 {const q=new URLSearchParams(location.search);if(q.get("checkout")){history.replaceState(null,"",location.pathname);
-  q.get("checkout")==="paid"?(toast("Payment received. Your account unlocks in a few seconds."),setTimeout(()=>user&&loadProfile(user).then(()=>saveBoard(true)),6000)):toast("The payment didn't go through. You can try again from Settings.")}}
-// first-run tour: each card unlocks Next only once its step is done; skippable, replayed from Settings
+  q.get("checkout")==="paid"?(toast("Payment received. Unlocking your account…"),(async()=>{for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,3000));if(!user)continue;await loadProfile(user);
+    if(paid()){toast("You're unlocked. Your boards now save to your account.");saveBoard(true);return}}toast("Payment received. The unlock is taking longer than usual: refresh in a minute.")})()):toast("The payment didn't go through. You can try again from Settings.")}}
+// first-run tour: every step can be skipped with Next; replayed from Settings
 const TAP=matchMedia("(hover:none)").matches,TF={},TOUR=[
   {t:"Start with one idea",x:"Type a sentence at the top and press Start. Ideas grow out of it as circles.",el:"#seed",ok:()=>S.rootId!=null},
   {t:"Add your own idea",x:"Tap + Your idea, type an idea of your own and press Add. It joins the board as a bubble.",el:"#addBtn",ok:()=>TF.mine},
-  {t:TAP?"Tap a circle":"Hover a circle",x:`${TAP?"Tap":"Hover"} any idea to see what you can do: Open, Grow more ideas from it, Lock it, or Trash it.`,top:1,ok:()=>TF.peek},
-  {t:"Lock what you like",x:"Press Lock on an idea you like. Locked ideas stay; the rest fade after about 3 minutes into the strip at the bottom.",top:1,ok:()=>[...S.live.values()].some(b=>b.gold)},
-  {t:"Merge two ideas",x:"Drag one circle onto another, then pick Merge to combine them, or Attach to keep one as a satellite.",top:1,ok:()=>TF.drop},
-  {t:"See the Neural map",x:"Switch to Neural map to see how every idea grew and connects.",el:'[data-view="neural"]',top:1,ok:()=>NM.on},
-  {t:"Pitch it to the board",x:"With a few locked ideas, Pitch to board has a panel of AI experts say whether they'd buy it. Simulate idea writes a one-page plan.",el:"#pitchBtn"}];
+  {t:TAP?"Tap a circle":"Hover a circle",x:`${TAP?"Tap":"Hover"} any idea to see what you can do: Open, Grow more ideas from it, Lock it, or Trash it.`,el:".bub:not(.root)",top:1,ok:()=>TF.peek},
+  {t:"Lock what you like",x:"Press Lock on an idea you like. Locked ideas stay; the rest fade after about 3 minutes into the strip at the bottom.",el:".bub:not(.root):not(.gold)",top:1,ok:()=>[...S.live.values()].some(b=>b.gold)},
+  {t:"Merge two ideas",x:"Drag one circle onto another, then pick Merge to combine them, or Attach to keep one as a satellite.",el:".bub:not(.root)",top:1,ok:()=>TF.drop},
+  {t:"Simulate the idea",x:"Press Simulate idea, pick the ideas that matter most, and get a one-page plan. A simulation is final.",el:"#simBtn"},
+  {t:"Pitch it to the board",x:"Then press Pitch to board. A panel of AI experts scores it out of 10 and says why.",el:"#pitchBtn"}];
 document.addEventListener("pointerover",e=>{if(e.target.closest?.(".bub"))TF.peek=true});
 let tourI=-1,tourT=0;
+// sit the card beside its target with an arrow; no visible target keeps the old top/bottom spot
+function tourPlace(el){const t=$("tour"),r=el?.getBoundingClientRect();
+  if(!r||!r.width){t.classList.remove("pin","below","above");t.style.left=t.style.top="";return}
+  const w=t.offsetWidth,h=t.offsetHeight,g=14,below=r.bottom+g+h<innerHeight-8||r.top-g-h<8,x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8);
+  t.classList.add("pin");t.classList.toggle("below",below);t.classList.toggle("above",!below);
+  t.style.left=x+"px";t.style.top=Math.max(8,below?r.bottom+g:r.top-g-h)+"px";t.querySelector(".tarr").style.left=Math.min(Math.max(14,r.left+r.width/2-x-7),w-28)+"px"}
 function tour(i){document.querySelector(".tour-hi")?.classList.remove("tour-hi");clearInterval(tourT);
   if(i<0||i>=TOUR.length){tourI=-1;$("tour").hidden=true;CFG.tourSeen=true;saveCfg();$("seed").focus();return}
   tourI=i;const s=TOUR[i];$("tTitle").textContent=s.t;$("tText").textContent=s.x;$("tour").classList.toggle("top",!!s.top);
-  $("tBack").hidden=!i;$("tNext").textContent=i===TOUR.length-1?"Start brainstorming":"Next";if(s.el)document.querySelector(s.el)?.classList.add("tour-hi");$("tour").hidden=false;
-  const gate=()=>{const done=!s.ok||s.ok();$("tNext").disabled=!done;$("tStep").textContent=`${i+1} of ${TOUR.length}`+(done?"":" · do this step to unlock Next");return done};
-  if(gate())$("tNext").focus();else{(s.el&&document.querySelector(s.el))?.focus?.();tourT=setInterval(()=>{if(gate()){clearInterval(tourT);$("tNext").focus()}},300)}}
+  $("tBack").hidden=!i;$("tNext").textContent=i===TOUR.length-1?"Start brainstorming":"Next";$("tour").hidden=false;
+  const hi=()=>{const el=s.el&&document.querySelector(s.el),o=document.querySelector(".tour-hi");if(o!==el){o?.classList.remove("tour-hi");el?.classList.add("tour-hi")}tourPlace(el)};
+  const gate=()=>{const done=!s.ok||s.ok();$("tNext").disabled=false;$("tStep").textContent=`${i+1} of ${TOUR.length}`+(done?"":" · try it, or press Next to skip");return done};
+  let done=gate();hi();$("tNext").focus();
+  // re-place every 300ms (bubbles move, re-renders drop the class); move on by itself once the step is done
+  tourT=setInterval(()=>{hi();if(!done&&gate()){done=true;setTimeout(()=>{if(tourI===i)tour(i+1)},700)}},300)}
 $("tNext").onclick=()=>tour(tourI+1);$("tBack").onclick=()=>tour(tourI-1);$("tSkip").onclick=()=>tour(-1);
 $("tourBtn").onclick=()=>{togBoards(false);tour(0)};$("aTour").onclick=()=>{aP.hidden=true;tour(0)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&tourI>=0)tour(-1)});
@@ -1219,112 +1175,29 @@ $("sSkip").onclick=()=>{sP.hidden=true;$("seed").focus()};
 {// a sign-in link that failed comes back with error_code in the hash or query
  const q=new URLSearchParams(location.hash.slice(1)+"&"+location.search.slice(1)),code=q.get("error_code");
  if(code){history.replaceState(null,"",location.pathname);showSignin(code==="otp_expired"?"That link expired or was already used. Sign in, or tap Forgot password for a new one.":"That link didn't work. Sign in, or tap Forgot password for a new one.",true)}}
-sb?.auth.onAuthStateChange((e,s)=>{if(isAdmin(s?.user?.email)){setTimeout(()=>sb.auth.signOut());return}/* later tick: auth calls inside this callback can deadlock */user=s?.user||null;
+sb?.auth.onAuthStateChange((e,s)=>{/* later tick: auth calls inside this callback can deadlock */user=s?.user||null;$("demoBtn").hidden=!!user||S.rootId!=null;
   if(e==="PASSWORD_RECOVERY")setTimeout(showNewPw);else if(user&&!sP.hidden){sP.hidden=true;$("seed").focus()}
   if(user&&(e==="SIGNED_IN"||e==="INITIAL_SESSION"))setTimeout(()=>loadProfile(user));if(!user){PROFILE=null;aP.hidden=true}if(!bP.hidden)paintBoards()});
-{const last=(()=>{try{return localStorage.getItem("bs-last")}catch{return null}})(),d=last&&localBoards()[last];if(d)restore(last,d.data)} // reopen the last board
+{const last=(()=>{try{return localStorage.getItem("bs-last")}catch{return null}})(),d=last&&localBoards()[last];if(d)restore(last,d.data);else $("demoBtn").hidden=!!user} // reopen the last board
+// example board: no AI, not saved (no board id); growing it asks the visitor to sign up
+const DEMO={v:1,seq:9,simDone:true,simGold:["Quiet zones you can book","Day pass with fast Wi-Fi"],
+  plan:"# Concept\nA café built for people who work from it: bookable quiet zones and a day pass, so laptop guests pay for the hours they stay.\n# Who it's for\n- Remote workers and freelancers within a 15-minute walk\n- Small teams who need a place to meet once a week\n# First 30 days\n1. Turn the back room into 3 bookable quiet zones\n2. Sell a day pass with fast Wi-Fi and unlimited drip coffee\n3. Track seat hours against coffee sales each week\n# Risks\n- Laptop campers who buy one drink and stay all day\n- Noise from the coffee bar reaching the quiet zones\n# Next step\nTest the day pass for two weeks at one price, then adjust.",
+  pitch:{text:"A coffee shop for remote workers.",r:{score:7,why:"The board likes that seat hours finally pay their way. They want proof that enough people will book quiet zones before the build-out.",
+    members:[{name:"Maya Ortiz",role:"Founder of a three-site café group",verdict:"buy",reaction:"Day passes fix the one-coffee-all-day problem I fight every week. I'd pay to see the numbers after a month.",question:"What do the seat hours earn per square foot?"},
+      {name:"Daniel Reyes",role:"Seed investor in hospitality",verdict:"pass",reaction:"Coworking spaces already sell this. I need to know why people would pick a café over them.",question:"Why would a member choose you over a coworking desk?"},
+      {name:"Priya Nair",role:"Facilities buyer at a 200-person company",verdict:"buy",reaction:"Our hybrid staff need somewhere near home on office-free days. A team booking would sell.",question:"Can a company buy passes for its staff in bulk?"}],
+    advice:"Run the day-pass test first and bring real booking numbers to show the doubters."}},
+  nodes:[{id:1,text:"A coffee shop for remote workers",root:true,x:0,y:0},
+    {id:2,text:"Quiet zones you can book",angle:"practical",parent:1,type:"idea",gold:true,x:-160,y:-60},
+    {id:3,text:"Day pass with fast Wi-Fi",angle:"practical",parent:1,type:"idea",gold:true,x:160,y:-60},
+    {id:4,text:"Who pays for long stays?",angle:"contrarian",parent:1,type:"question",x:-240,y:80},
+    {id:5,text:"Partner with coworking apps",angle:"wild",parent:1,type:"task",x:0,y:120},
+    {id:6,text:"Laptop campers block tables",angle:"contrarian",parent:1,type:"risk",x:240,y:80},
+    {id:7,text:"Phone booths for calls",angle:"wild",parent:2,type:"idea",x:-300,y:10},
+    {id:8,text:"Monthly membership tier",angle:"practical",parent:3,type:"idea",x:300,y:10},
+    {id:9,text:"Free first hour",angle:"wild",parent:3,type:"idea",x:120,y:180}],compost:[]};
+$("demoBtn").onclick=()=>{restore(null,DEMO);toast("This is an example board. Sign up to grow your own and run Simulate and Pitch on it.")};
 
-// ---------- Neural map: the same ideas drawn as a layered neural network ----------
-// Layers = generations (sentence → first ideas → their children…); synapses = parent links,
-// cross-pollination links (second parents) and merges. Signals flow outward and gather at locked ideas.
-const NM={on:false,cv:$("neural"),pos:new Map(),sel:[],hover:null,pulses:[],last:0};
-function nmTokens(){const c=getComputedStyle(document.documentElement),g=k=>c.getPropertyValue(k).trim();
-  return {ink:g("--ink"),board:g("--board"),soft:g("--soft"),rule:g("--rule"),graphite:g("--graphite"),syn:g("--synapse"),red:g("--red")}}
-function nmGraph(){
-  const nodes=[...S.live.values()],ids=new Set(nodes.map(n=>n.id)),edges=[];
-  const depth=new Map();const d=n=>{if(depth.has(n.id))return depth.get(n.id);if(n.root)return depth.set(n.id,0),0;const p=liveParent(n);const v=p?d(p)+1:1;depth.set(n.id,v);return v};
-  nodes.forEach(d);
-  for(const n of nodes){if(n.root)continue;const p=liveParent(n);if(p&&ids.has(p.id))edges.push({a:p.id,b:n.id,kind:"grow"});
-    if(n.parent2&&ids.has(n.parent2))edges.push({a:n.parent2,b:n.id,kind:n.angle==="merge"?"merge":"cross"})}
-  return {nodes,edges,depth}
-}
-function nmLayout(G,W,H){
-  // layered layout: one band per generation; a crowded band splits into staggered sub-columns so neurons never touch
-  const L=Math.max(1,...G.depth.values()),layers=[];for(const n of G.nodes){const k=G.depth.get(n.id);(layers[k]||=[]).push(n)}
-  const padL=Math.max(60,W*.06),padR=Math.min(190,W*.2),padY=28,bottom=78,ROW=30,target=new Map(),meta=new Map();
-  const band=(W-padL-padR)/L,availH=H-padY-bottom;
-  for(let k=0;k<=L;k++){const lay=layers[k]||[];
-    if(k>0)lay.sort((a,b)=>bary(a)-bary(b));
-    function bary(n){const ins=G.edges.filter(e=>e.b===n.id).map(e=>target.get(e.a)?.y).filter(v=>v!=null);return ins.length?ins.reduce((s,v)=>s+v,0)/ins.length:H/2}
-    const cols=Math.max(1,Math.ceil(lay.length/Math.max(1,Math.floor(availH/ROW)))),rows=Math.ceil(lay.length/cols);
-    const sub=cols>1?Math.min(band/cols,band*.5):0,gap=availH/Math.max(1,rows),x0=padL+band*k;
-    lay.forEach((n,i)=>{const col=i%cols,row=Math.floor(i/cols);
-      target.set(n.id,{x:x0+(col-(cols-1)/2)*sub,y:rows===1&&lay.length===1?padY+availH/2:padY+gap*(row+.5)});
-      meta.set(n.id,{rmax:Math.max(4,Math.min(13,gap/2-4)),labelW:(cols>1?sub:(k===L?padR:band))-30})})}
-  NM.meta=meta;return target
-}
-function nmPath(G,a,b){const adj=new Map();for(const e of G.edges){(adj.get(e.a)||adj.set(e.a,[]).get(e.a)).push(e.b);(adj.get(e.b)||adj.set(e.b,[]).get(e.b)).push(e.a)}
-  const prev=new Map([[a,null]]),q=[a];while(q.length){const c=q.shift();if(c===b)break;for(const n of adj.get(c)||[])if(!prev.has(n)){prev.set(n,c);q.push(n)}}
-  if(!prev.has(b))return null;const p=[];for(let c=b;c!=null;c=prev.get(c))p.unshift(c);return p}
-function nmCurve(p,q){const mx=(p.x+q.x)/2;return [p.x,p.y,mx,p.y,mx,q.y,q.x,q.y]}
-function bez(c,t){const u=1-t;return {x:u*u*u*c[0]+3*u*u*t*c[2]+3*u*t*t*c[4]+t*t*t*c[6],y:u*u*u*c[1]+3*u*u*t*c[3]+3*u*t*t*c[5]+t*t*t*c[7]}}
-function nmSize(){const r=NM.cv.getBoundingClientRect(),dpr=devicePixelRatio||1;if(NM.cv.width!==Math.round(r.width*dpr)){NM.cv.width=Math.round(r.width*dpr);NM.cv.height=Math.round(r.height*dpr)}return {W:r.width,H:r.height,dpr}}
-function nmFrame(t){
-  if(!NM.on)return;requestAnimationFrame(nmFrame);
-  const {W,H,dpr}=nmSize(),ctx=NM.cv.getContext("2d"),C=nmTokens(),G=nmGraph(),dt=Math.min(.05,(t-(NM.last||t))/1000);NM.last=t;
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-  $("nmEmpty").hidden=G.nodes.length>1;
-  const tgt=nmLayout(G,W,H);
-  for(const n of G.nodes){const p=NM.pos.get(n.id),g=tgt.get(n.id);if(!p)NM.pos.set(n.id,{...g});else{p.x+=(g.x-p.x)*.12;p.y+=(g.y-p.y)*.12}}
-  for(const k of NM.pos.keys())if(!S.live.has(k))NM.pos.delete(k);
-  NM.sel=NM.sel.filter(id=>S.live.has(id));
-  const path=NM.sel.length===2?nmPath(G,NM.sel[0],NM.sel[1]):null,onPath=new Set(),pathEdge=new Set();
-  if(path){path.forEach(id=>onPath.add(id));for(let i=1;i<path.length;i++){pathEdge.add(path[i-1]+">"+path[i]);pathEdge.add(path[i]+">"+path[i-1])}}
-  const hv=NM.hover,near=new Set();if(hv!=null){near.add(hv);for(const e of G.edges){if(e.a===hv)near.add(e.b);if(e.b===hv)near.add(e.a)}}
-  const P=id=>NM.pos.get(id),node=id=>S.live.get(id);
-  // synapses
-  for(const e of G.edges){const a=P(e.a),b=P(e.b);if(!a||!b)continue;const c=nmCurve(a,b),inPath=pathEdge.has(e.a+">"+e.b),lit=hv!=null&&(e.a===hv||e.b===hv);
-    const life=Math.min(node(e.a)?.gold?1:node(e.a)?.life??1,node(e.b)?.gold?1:node(e.b)?.life??1);
-    ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.bezierCurveTo(c[2],c[3],c[4],c[5],c[6],c[7]);
-    ctx.setLineDash(e.kind==="grow"?[]:[3,5]);
-    ctx.strokeStyle=inPath?C.syn:e.kind==="grow"?C.graphite:C.syn;
-    ctx.globalAlpha=(inPath||lit)?1:(hv!=null?.12:(e.kind==="grow"?.55:.35))*(.35+.65*life);
-    ctx.lineWidth=inPath?2.5:(e.kind==="merge"?1.6:1);ctx.stroke()}
-  ctx.setLineDash([]);ctx.globalAlpha=1;
-  // signals: spawn pulses from the sentence outward; locked ideas and the selected path fire more often
-  if(!reduced){for(const e of G.edges){const toGold=node(e.b)?.gold||node(e.a)?.gold,inPath=pathEdge.has(e.a+">"+e.b);
-      const rate=inPath?2.2:toGold?.9:.18;if(Math.random()<rate*dt)NM.pulses.push({e,t:0,v:inPath?.9:.45+Math.random()*.3,c:inPath?C.syn:(e.kind==="grow"?C.ink:C.syn)})}
-    NM.pulses=NM.pulses.filter(p=>{p.t+=p.v*dt;if(p.t>=1)return false;const a=P(p.e.a),b=P(p.e.b);if(!a||!b)return false;
-      const q=bez(nmCurve(a,b),p.t),gr=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,7);gr.addColorStop(0,p.c);gr.addColorStop(1,"transparent");
-      ctx.globalAlpha=Math.sin(Math.PI*p.t);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(q.x,q.y,7,0,7);ctx.fill();return true});ctx.globalAlpha=1}
-  // neurons
-  const outDeg=new Map();for(const e of G.edges)outDeg.set(e.a,(outDeg.get(e.a)||0)+1);
-  ctx.font="500 12px "+getComputedStyle(document.body).getPropertyValue("--ui");ctx.textBaseline="middle";
-  for(const n of G.nodes){const p=P(n.id);if(!p)continue;const m=NM.meta?.get(n.id),r=n.root?11:Math.min(m?.rmax??13,5+2*(outDeg.get(n.id)||0)),sel=NM.sel.includes(n.id),dim=hv!=null&&!near.has(n.id)&&!onPath.has(n.id);
-    ctx.globalAlpha=dim?.25:(n.gold||n.root?1:.35+.65*n.life);
-    if(n.gold||sel||onPath.has(n.id)){const gl=ctx.createRadialGradient(p.x,p.y,r,p.x,p.y,r+14);gl.addColorStop(0,sel||onPath.has(n.id)?C.syn:C.ink);gl.addColorStop(1,"transparent");ctx.fillStyle=gl;ctx.globalAlpha*=.35;ctx.beginPath();ctx.arc(p.x,p.y,r+14,0,7);ctx.fill();ctx.globalAlpha=dim?.25:1}
-    ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fillStyle=n.gold||n.root?C.ink:C.board;ctx.fill();
-    ctx.lineWidth=sel?2.5:1.25;ctx.strokeStyle=sel?C.syn:C.ink;ctx.stroke();
-    if(n.angle==="merge"){ctx.beginPath();ctx.arc(p.x,p.y,r+3.5,0,7);ctx.lineWidth=1;ctx.stroke()}
-    const label=n.root?S.all.get(S.rootId)?.text:n.text;
-    if(label){const maxW=n.root?140:Math.max(40,(m?.labelW??120)-r);let txt=label;
-      if(ctx.measureText(txt).width>maxW){while(txt.length>1&&ctx.measureText(txt+"…").width>maxW)txt=txt.slice(0,-1);txt=txt.trimEnd()+"…"} // fit the label to its column
-      let tx=p.x+r+7,ty=p.y;ctx.textAlign="left";
-      if(n.root){ctx.textAlign="center";tx=p.x;ty=p.y+r+14}
-      if(hv===n.id||NM.sel.includes(n.id))txt=label; // full text for the idea you're pointing at
-      ctx.lineJoin="round";ctx.lineWidth=4;ctx.strokeStyle=C.board;ctx.strokeText(txt,tx,ty); // halo keeps labels readable over synapses
-      ctx.fillStyle=C.ink;ctx.fillText(txt,tx,ty)}}
-  ctx.globalAlpha=1;
-  // path readout
-  const bar=$("nmBar");bar.hidden=NM.sel.length===0;
-  if(NM.sel.length===1)$("nmMsg").textContent=`“${node(NM.sel[0])?.text}” selected. Pick a second idea to connect them.`;
-  else if(NM.sel.length===2)$("nmMsg").textContent=path?`Connected in ${path.length-1} step${path.length>2?"s":""}: ${path.filter(id=>!node(id)?.root).map(id=>node(id)?.text).join(" → ")}`:"These two aren't connected yet. Merge them to link them.";
-  $("nmMerge").hidden=NM.sel.length!==2;
-}
-function nmHit(e){const r=NM.cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=18;
-  for(const [id,p] of NM.pos){const n=S.live.get(id);if(!n||n.root)continue;const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=id}}return best}
-NM.cv.addEventListener("pointermove",e=>{NM.hover=nmHit(e);NM.cv.style.cursor=NM.hover!=null?"pointer":"default"});
-NM.cv.addEventListener("pointerleave",()=>NM.hover=null);
-NM.cv.addEventListener("click",e=>{const id=nmHit(e);if(id==null){NM.sel=[];return}
-  if(NM.sel.includes(id))NM.sel=NM.sel.filter(x=>x!==id);else NM.sel=[...NM.sel.slice(-1),id]});
-$("nmClear").onclick=()=>NM.sel=[];
-$("nmMerge").onclick=()=>{const [a,c]=NM.sel.map(id=>S.live.get(id));if(a&&c){NM.sel=[];merge(a,c)}};
-function setView(v){NM.on=v==="neural";document.body.classList.toggle("neural-view",NM.on);
-  for(const b of document.querySelectorAll("#viewTabs button"))b.setAttribute("aria-selected",String(b.dataset.view===v));
-  $("neuralWrap").hidden=!NM.on;if(NM.on){NM.last=0;requestAnimationFrame(nmFrame)}
-  try{localStorage.setItem("bs-view",v)}catch{}}
-for(const b of document.querySelectorAll("#viewTabs button"))b.onclick=()=>setView(b.dataset.view);
-if(location.hash==="#neural")setView("neural");
 </script>
 
 </body></html>
