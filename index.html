@@ -48,7 +48,7 @@ header{position:relative}
 .iconbtn svg{width:18px;height:18px}
 .iconbtn:hover,.iconbtn[aria-expanded="true"]{color:var(--ink);border-color:var(--ink)}
 @media (pointer:coarse){.iconbtn{width:44px;height:44px}}
-.stats{order:1}#addBtn,#pitchBtn,#simBtn,.focus{order:2}.focus{display:flex;gap:6px}#toneBtn[aria-pressed=true]{border-color:var(--ink)}
+.stats{order:1}#addBtn,#pitchBtn,#simBtn,.focus{order:2}.focus{display:flex;gap:6px}#mood{cursor:pointer}#vol{width:80px;accent-color:var(--ink)}#muteBtn[aria-pressed=true]{border-color:var(--ink)}
 #addForm{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:calc(100% + 6px);z-index:8;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:12px;border-radius:14px;background:var(--board);border:1px solid var(--rule);box-shadow:0 18px 40px -16px var(--shade);flex:none}
 #addText{flex:1;min-width:0;font:15px var(--ui);padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--board);color:var(--ink)}
 @media (max-width:720px){.stats{margin-left:0}}
@@ -93,7 +93,7 @@ main{background:radial-gradient(circle,#1d1d1d 1px,transparent 1.6px) 0 0/22px 2
 #sentence{all:unset;position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:3;max-width:min(90%,38ch);text-align:center;cursor:pointer;font-family:var(--script);font-weight:900;font-size:clamp(20px,2.6vw,30px);line-height:1.55;color:var(--ink);padding:0 12px;text-wrap:balance;background:var(--board)}
 #sentence:focus-visible{outline:2px solid var(--ink)}
 #sentence.loading{animation:breathe 1s ease-in-out infinite}
-.bub,.pop,.seedchip{--tint:var(--ink)}
+.bub,.pop{--tint:var(--ink)}
 .bub{position:absolute;left:50%;top:50%;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--board)}
 .bub{will-change:transform} /* each circle on its own GPU layer: measured 33 -> 66 FPS at 100 moving circles */
 .bub .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -183,13 +183,6 @@ body.dragging .bub .hov{opacity:0;pointer-events:none}
 @keyframes breathe{50%{opacity:.4}}
 .pop{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid var(--ink);pointer-events:none;animation:pop .45s ease-out forwards}
 @keyframes pop{from{opacity:.6;scale:1}to{opacity:0;scale:1.3}}
-footer{padding-block:8px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;gap:14px;align-items:center;min-height:44px;
-  background:linear-gradient(var(--frame-hi),var(--frame) 70%,var(--frame-lo));border-top:1px solid var(--frame-lo)}
-.ftitle{font:600 13px var(--ui);color:var(--frame-text);white-space:nowrap}
-#compost{display:flex;gap:8px;overflow-x:auto;flex:1;min-width:0;padding-block:2px}
-#compost:empty::after{content:"Faded ideas land here. Tap one to bring it back.";color:var(--frame-text);opacity:.8;font:13px/1.35 var(--ui)}
-@media (max-width:640px){#compost:empty::after{content:"Faded ideas land here. Tap to restore."}}
-.seedchip{font:13px var(--ui);min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--frame-lo);background:var(--board);color:var(--ink);cursor:pointer;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;flex:none}
 #sheet{position:absolute;top:0;right:0;bottom:0;width:min(500px,100%);background:var(--board);border-left:1px solid var(--rule);z-index:5;display:flex;flex-direction:column;box-shadow:-24px 0 40px -30px rgba(30,40,60,.5)}
 .sheet-head{display:flex;gap:8px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--rule)}
 .sheet-head h2{font-family:var(--script);font-weight:900;font-style:normal;font-size:22px;margin:0;flex:1}
@@ -275,7 +268,7 @@ body:has(#toast:not([hidden])) #typeKey{visibility:hidden}
   #trash{right:max(12px,env(safe-area-inset-right,0px));bottom:14px;height:44px}
   #sentence{font-size:18px;max-width:94%;top:2px}
   .note.hint{display:none}
-  footer{min-height:40px;gap:8px}.ftitle{display:none}
+
   #boards,#addForm{right:12px}
   .bub .tag{font-size:8px;line-height:12px;padding:0 5px;bottom:-7px}
   #toast{bottom:68px}
@@ -371,12 +364,12 @@ body:has(#toast:not([hidden])) #typeKey{visibility:hidden}
       <div class="set-row"><label for="fadeOn">Fade unused ideas</label><input type="checkbox" id="fadeOn" class="switch" checked></div>
       <div class="set-row"><span>Quick tour</span><button class="btn" id="tourBtn" type="button">Show tutorial</button></div>
     </div>
-    <div class="stats"><span><b id="sLive">0</b> open</span><span><b id="sGold">0</b> locked</span><span hidden><b id="sSeed">0</b></span></div>
+    <div class="stats"><span><b id="sLive">0</b> open</span><span><b id="sGold">0</b> locked</span></div>
     <button class="btn" id="addBtn" type="button" aria-expanded="false" title="Add your own idea as a bubble">+ Your idea</button>
     <form id="addForm" hidden><input id="addText" maxlength="80" placeholder="your own idea…" autocomplete="off" aria-label="Your idea"><button class="btn primary" type="submit">Add</button></form>
     <button class="btn primary" id="simBtn" disabled title="Lock at least one idea, then turn the ideas you pick into a one-page plan">Simulate idea</button>
     <button class="btn" id="pitchBtn" type="button" disabled title="Simulate first, then pitch the plan to a board of AI experts">Pitch to board</button>
-    <div class="focus"><button class="btn" id="timerBtn" type="button" title="25-minute focus timer. Tap again to stop.">Focus 25:00</button><button class="btn" id="toneBtn" type="button" aria-pressed="false" title="Focus tones, best with headphones">Tones off</button></div>
+    <div class="focus"><span class="btn" id="sesT" hidden title="Time spent on this brainstorm">0:00</span><select class="btn" id="mood" aria-label="Music" title="Background music, made live in your browser"><option value="">Music off</option><option value="lofi">Lo-fi</option><option value="ambient">Ambient</option><option value="deep">Deep focus</option><option value="upbeat">Upbeat</option><option value="rain">Rain and café</option></select><input type="range" id="vol" min="0" max="1" step="0.05" value="0.6" aria-label="Music volume" hidden><button class="btn" id="muteBtn" type="button" aria-pressed="false" hidden>Mute</button></div>
   </header>
   <main>
     <div class="note" id="note">write one sentence up top to begin</div>
@@ -397,7 +390,6 @@ body:has(#toast:not([hidden])) #typeKey{visibility:hidden}
     <div id="toast" hidden></div>
     <button id="trash" type="button" aria-label="Trash: drag a circle here to delete it" title="Drag a circle here to delete it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class="lid"><path d="M4 7h16M9 7V4.5h6V7"/></g><path d="M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg><span>Drop to delete</span></button>
   </main>
-  <footer><span class="ftitle">Compost</span><div id="compost"></div></footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
@@ -434,10 +426,11 @@ function guessType(t){return /\?$/.test(t)?"question":/\b(risk|fail|burnout|laws
 function setType(b,t){b.type=t;for(const T of TYPES)b.el?.classList.toggle("t-"+T,T===t)}
 
 function make(text,angle,parent,o={}){
+  if(!o.root)mzFx("idea");
   const id=o.id??++S.seq, p=parent!=null?S.all.get(parent):null;
   const b=S.all.get(id)||{id,text,angle,parent,parent2:o.parent2??null,gold:false,root:!!o.root,life:1,x:0,y:0,vx:0,vy:0,el:null};
   if(!b.root){b.type=TYPES.includes(o.type)?o.type:b.type||guessType(text);if(o.host!==undefined)b.host=o.host}
-  b.life=1;b.dead=false;b.composted=false;b.born=performance.now();
+  b.life=1;b.dead=false;b.born=performance.now();
   if(b.hue==null&&!b.root){ // each branch off the root gets its own hue; descendants drift a little from their parent
     const BR=[188,330,262,96,28,212];
     b.hue=p&&!p.root&&p.hue!=null?(p.hue+Math.random()*30-15+360)%360:BR[[...S.all.values()].filter(c=>c.parent===parent&&c.id!==id).length%BR.length];
@@ -485,32 +478,12 @@ function hasGold(){for(const g of S.live.values())if(g.gold)return true;return f
 function pop(b){
   b.dead=true;S.live.delete(b.id);
   const r=radius(b),el=b.el;b.el=null;el.style.pointerEvents="none";
-  if(reduced)el.remove();else{ // break into pixels that drop into the compost
+  if(reduced)el.remove();else{ // break into pixels that fall away
     const col=getComputedStyle(el).getPropertyValue("--a-ln").trim()||"#f2f2f2",H=board.clientHeight/2;
     el.animate([{opacity:1,scale:1},{opacity:0,scale:.85}],{duration:280,easing:"ease-in",fill:"forwards"}).finished.then(()=>el.remove(),()=>el.remove());
     for(let i=0;i<22;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*r*.9,x=b.x+Math.cos(a)*d,y=b.y+Math.sin(a)*d,p=document.createElement("div");
       p.className="px";Object.assign(p.style,{width:"4px",height:"4px",background:col,transform:`translate(${x-2}px,${y-2}px)`});board.append(p);
       p.animate([{translate:"0 0",opacity:1},{translate:`${(Math.random()-.5)*40}px ${H-y+20}px`,opacity:.3}],{duration:650+Math.random()*450,delay:Math.random()*220,easing:"cubic-bezier(.5,0,1,1)",fill:"backwards"}).finished.then(()=>p.remove(),()=>p.remove())}}
-  b.composted=true;compostChip(b);
-}
-function oldBurst(b,el,r){if(true)return;{
-    // swell, then burst: the circle snaps out, a ring spreads, droplets fly off, one seed falls to the compost
-    el.animate([{scale:1,opacity:1},{scale:1.14,opacity:1,offset:.4},{scale:.15,opacity:0}],{duration:380,easing:"cubic-bezier(.4,0,.7,1)"}).finished.then(()=>el.remove(),()=>el.remove());
-    const fx=(cls,css)=>{const d=document.createElement("div");d.className=cls;Object.assign(d.style,css);board.append(d);return d};
-    const ring=fx("pop",{width:2*r+"px",height:2*r+"px",transform:`translate(${b.x-r}px,${b.y-r}px)`});
-    setTimeout(()=>ring.remove(),550);
-    for(let i=0;i<10;i++){const a=i/10*Math.PI*2+Math.random()*.4,dist=r*(1.15+Math.random()*.6),s=3+Math.random()*4;
-      const d=fx("drop",{width:s+"px",height:s+"px",transform:`translate(${b.x-s/2}px,${b.y-s/2}px)`});
-      d.animate([{translate:`${Math.cos(a)*r*.7}px ${Math.sin(a)*r*.7}px`,opacity:0},{translate:`${Math.cos(a)*r*.8}px ${Math.sin(a)*r*.8}px`,opacity:1,offset:.15},{translate:`${Math.cos(a)*dist}px ${Math.sin(a)*dist+12}px`,opacity:0}],{duration:520+Math.random()*200,delay:140,easing:"cubic-bezier(.2,.7,.4,1)",fill:"backwards"}).finished.then(()=>d.remove(),()=>d.remove())}
-    const seed=fx("drop",{width:"9px",height:"9px",transform:`translate(${b.x-4.5}px,${b.y-4.5}px)`}),fall=board.clientHeight/2-b.y+30;
-    seed.animate([{translate:"0 0",opacity:0},{translate:"0 0",opacity:1,offset:.2},{translate:`0 ${fall}px`,opacity:.9}],{duration:500+fall*.6,delay:200,easing:"cubic-bezier(.5,0,1,1)",fill:"backwards"}).finished.then(()=>seed.remove(),()=>seed.remove());
-  }
-}
-function compostChip(b){
-  const chip=document.createElement("button");
-  chip.className="seedchip";chip.textContent=b.text;chip.title="Bring back: "+b.text;
-  chip.onclick=()=>{if(!fits(1)){board.classList.add("full");toast(FULL);return}chip.remove();const p=liveParent(b);make(b.text,b.angle,p?.id??S.rootId,{id:b.id});stats()};
-  $("compost").prepend(chip);stats();
 }
 
 const IC={grow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>',
@@ -536,12 +509,12 @@ function toggleGold(b){
 
 function stats(){
   const g=[...S.live.values()].filter(b=>b.gold).length;
-  $("sLive").textContent=openCount();if(fits(3))board.classList.remove("full");$("sGold").textContent=g;$("sSeed").textContent=$("compost").children.length;
+  $("sLive").textContent=openCount();if(fits(3))board.classList.remove("full");$("sGold").textContent=g;
   $("pitchBtn").disabled=!S.simDone||S.busy;$("pitchBtn").textContent=S.pitch?.r?"Board verdict":"Pitch to board";nudge(g);
   const sb=$("simBtn");sb.disabled=(!S.simDone&&g<1)||S.busy;sb.textContent=S.simDone?"View plan":"Simulate idea";
 }
 
-function start(){if(!S.started){S.started=true;if(S.example)$("note").innerHTML="<b>Evaporation is on.</b> Ideas you leave alone fade and drift into the compost below. Tap one there to bring it back."}}
+function start(){if(!S.started){S.started=true;if(S.example)$("note").innerHTML="<b>Evaporation is on.</b> Ideas you leave alone fade away. Lock or attach the ones you want to keep."}}
 
 let toastT;
 function undoable(b){toast("Deleted");const u=document.createElement("button");u.textContent="Undo";
@@ -607,8 +580,8 @@ function closeDrop(){const d=S.drop;if(!d)return;S.drop=null;$("dropAsk").hidden
 $("dropAsk").onclick=e=>{const k=e.target.closest("button")?.dataset.a,d=S.drop;if(!k||!d)return;closeDrop();if(d.a.dead||d.c.dead)return;k==="attach"?attach(d.a,d.c):merge(d.a,d.c)};
 function attach(a,c){const h=c.host!=null?S.live.get(c.host):c;if(!h||h===a)return; // one level: dropping on a satellite attaches to its host
   for(const k of S.live.values())if(k.host===a.id)k.host=h.id; // a's own satellites move over with it
-  a.host=h.id;a.life=1;a.gold=false;a.el.classList.remove("gold");a.el.classList.add("kid");h.life=1;start();stats()}
-function detach(b){b.host=null;b.born=performance.now();b.life=1;b.el?.classList.remove("kid");toast("Detached")}
+  a.host=h.id;a.life=1;h.next=null;a.gold=false;a.el.classList.remove("gold");a.el.classList.add("kid");h.life=1;start();stats();mzFx("attach")}
+function detach(b){const h=S.live.get(b.host);if(h)h.next=null;b.host=null;b.born=performance.now();b.life=1;b.el?.classList.remove("kid");toast("Detached")}
 function vanish(o){if(S.menu===o)closeMenu();o.dead=true;S.live.delete(o.id);const el=o.el;o.el=null;
   if(reduced||!el)el?.remove();else{el.style.pointerEvents="none";el.animate([{opacity:1,scale:1},{opacity:0,scale:.6}],{duration:450,easing:"ease-in"}).finished.then(()=>el.remove(),()=>el.remove())}}
 // merge: the AI rewrites the two as one idea; it keeps the bigger one's colour and spot, takes both sets of satellites, and Undo splits them back
@@ -696,14 +669,15 @@ async function fetchKids(list){
   if(!sample)throw{code:"no_ai"};
   const gold=[...S.live.values()].filter(g=>g.gold).map(g=>g.text);
   // rule: circles under the sentence grow from the sentence; every later idea crosses the tapped circle with a second circle on the board
-  for(const b of list)if(!b.root&&b.partner==null){const used=new Set([...S.all.values()].map(c=>c.partnerOf).filter(Boolean)),br=branch(b);
+  const sats=b=>[...S.live.values()].filter(k=>k.host===b.id).sort((x,y)=>x.id-y.id).map(k=>k.text);
+  for(const b of list)if(!b.root&&b.partner==null&&!sats(b).length){const used=new Set([...S.all.values()].map(c=>c.partnerOf).filter(Boolean)),br=branch(b);
     let pool=[...S.live.values()].filter(o=>!o.root&&o!==b&&!used.has(o.id)&&branch(o)!==br);if(!pool.length)pool=[...S.live.values()].filter(o=>!o.root&&o!==b&&o.id!==b.parent&&o.parent!==b.id);
     const locked=pool.filter(o=>o.gold);const pick=(locked.length&&Math.random()<.5?locked:pool);b.partner=pick.length?pick[Math.floor(Math.random()*pick.length)].id:0;if(b.partner)b.partnerOf=b.partner}
   const all=[...S.all.values()].filter(c=>!c.root&&!c.pendingMerge).map(c=>c.text).slice(-80); // shortcut: last 80 labels only, raise if long sessions repeat
-  const items=list.map(b=>{const pt=b.partner?S.all.get(b.partner):null;return {id:String(b.id),idea:b.text,...(pt?{crossWith:pt.text}:{})}});
+  const items=list.map(b=>{const cl=sats(b);b.ck=cl.join("|");if(cl.length)return {id:String(b.id),idea:b.text,cluster:cl};const pt=b.partner?S.all.get(b.partner):null;return {id:String(b.id),idea:b.text,...(pt?{crossWith:pt.text}:{})}});
   const res=await sample.json({mode:"kids",root:pathOf(list[0])[0],gold,items,avoid:all});
   for(const b of list){
-    const arr=Array.isArray(res?.[b.id])?res[b.id]:[];
+    const arr=Array.isArray(res?.[b.id])&&b.ck===sats(b).join("|")?res[b.id]:[]; // attached ideas changed while waiting: ask again on the next tap
     b.next=arr.filter(x=>x&&typeof x.text==="string"&&x.text.trim()).slice(0,3)
       .map((x,i)=>({text:x.text.trim().split(/\s+/).slice(0,5).join(" "),angle:ANGLES.includes(x.angle)?x.angle:ANGLES[i%3],type:x.type}));
     if(!b.next.length)b.next=null;
@@ -718,7 +692,7 @@ function prefetch(list){
 }
 
 async function expand(b,label){
-  if(b.waiting)return;
+  if(b.waiting)return;mzFx("grow");
   if(!fits(3)){board.classList.add("full");toast(FULL);return}
   start();b.life=1;b.cd=null;if(b.cdEl)b.cdEl.hidden=true;
   if(!b.next){
@@ -747,13 +721,13 @@ async function expand(b,label){
 
 function reset(text,id){
   for(const b of S.live.values())b.el?.remove();
-  S.all.clear();S.live.clear();$("compost").innerHTML="";S.example=false;S.started=false;$("demoBtn").hidden=true;
+  S.all.clear();S.live.clear();S.example=false;S.started=false;$("demoBtn").hidden=true;
   $("note").innerHTML=(matchMedia("(hover:none)").matches?"Tap a circle for open, grow, lock and trash, or double tap to open it.":"Hover a circle for open, grow, lock and trash, or double click to open it.")+" Drag one onto another to attach or merge.";
   const sen=$("sentence");sen.textContent=/[.!?]$/.test(text)?text:text+".";sen.hidden=false;$("note").classList.add("hint");
   const r=make(text,null,null,{root:true,id});return r;
 }
 
-$("seedForm").onsubmit=e=>{e.preventDefault();const v=$("seed").value.trim();if(!v||trialUsed("trialBoards"))return;if(user&&!paid()&&tourI<0){CFG.trialBoards=1;saveCfg()}$("sheet").hidden=true;closeMenu();S.plan="";S.pitch=null;S.simDone=false;S.simGold=null;boardId=newId();expand(reset(v))};
+$("seedForm").onsubmit=e=>{e.preventDefault();const v=$("seed").value.trim();if(!v||trialUsed("trialBoards"))return;if(user&&!paid()&&tourI<0){CFG.trialBoards=1;saveCfg()}$("sheet").hidden=true;closeMenu();endSession();saveBoard(true);S.plan="";S.pitch=null;S.simDone=false;S.simGold=null;S.t0=Date.now();S.took=0;boardId=newId();expand(reset(v))};
 
 // physics + decay
 let last=performance.now();
@@ -772,11 +746,12 @@ function frame(t){
     if(!h||h.host!=null){b.host=null;b.born=t;b.el?.classList.remove("kid");continue} // host gone: it floats free
     h.nk++;(orbit.get(h)||orbit.set(h,[]).get(h)).push(b)}
   if(S.started&&$("sheet").hidden)for(const b of bs){ // decay pauses while the simulation sheet is open
-    if(b.root||b.gold||b.host!=null||S.hover===b.id||b.el?.classList.contains("loading"))continue;
+    if(b.host!=null||b.nk){b.life=1;continue} // attached ideas and the idea they hang on stop fading; the ring stays full
+    if(b.root||b.gold||S.hover===b.id||b.el?.classList.contains("loading"))continue;
     if(gold&&!(t-(b.ngT||0)<500)){b.ngT=t;b.ng=nearGold(b)}const f=gold?(b.ng?.35:1.45):1;
     if(!CFG.fade)continue;
     b.life-=DECAY_OF()*f*dt*(document.hidden?0:1);
-    // fully faded: it drifts quietly into the compost, one circle at a time, never all at once
+    // fully faded: it breaks up and leaves the board, one circle at a time, never all at once
     if(b.life<=0){b.life=0;if(t-(S.lastDrift||0)>1400){S.lastDrift=t;pop(b)}}
   }
   const live=[...S.live.values()];
@@ -869,7 +844,7 @@ async function simulate(root,gold){
   simCtl?.abort();const my=simCtl=new AbortController();$("stopBtn").hidden=false;S.busy=true;stats();
   const prompt={mode:"plan",root:root.text,gold};
   const w=waitUI($("sheetTitle"),"Writing…");
-  try{await sample(prompt,{signal:simCtl.signal,cache:false,onText:({text})=>{S.plan=text;renderSim(text,gold)}});S.simDone=true;S.simGold=gold;saveBoard(true);w.done();askPrompt()}
+  try{await sample(prompt,{signal:simCtl.signal,cache:false,onText:({text})=>{S.plan=text;renderSim(text,gold)}});S.simDone=true;S.simGold=gold;endSession();saveBoard(true);w.done();askPrompt()}
   catch(e){if(e?.text){S.plan=e.text;renderSim(e.text,gold)}w.fail(e?.code==="cancelled"?"Stopped":"Didn't finish. Tap Simulate again.");if(e?.code!=="cancelled")toast(ERR[e?.code]||"The simulation was interrupted. Tap Simulate to try again.")}
   finally{if(simCtl===my){$("stopBtn").hidden=true;S.busy=false;stats()}}
 }
@@ -929,15 +904,48 @@ async function sitePrompt(){
   finally{if(simCtl===my){$("stopBtn").hidden=true;S.busy=false;stats()}}
 }
 $("stopBtn").onclick=()=>simCtl?.abort();
-// focus timer: tap starts 25 minutes, tap again stops
-let fT=0;$("timerBtn").onclick=()=>{const b=$("timerBtn"),end=Date.now()+1500e3,off=()=>{clearInterval(fT);fT=0;b.textContent="Focus 25:00";b.classList.remove("primary")};
-  if(fT)return off();b.classList.add("primary");const tick=()=>{const t=Math.max(0,Math.round((end-Date.now())/1e3));b.textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")} left`;if(!t){off();toast("Focus session done. Take a 5-minute break.")}};tick();fT=setInterval(tick,1e3)};
-// focus tones: generated 14 Hz binaural beat (200/214 Hz), off by default, soft fade in and out
-let tone=null;$("toneBtn").onclick=()=>{const b=$("toneBtn"),on=!tone;b.textContent=on?"Tones on":"Tones off";b.setAttribute("aria-pressed",on);
-  if(!on){const t=tone;tone=null;t.g.gain.setTargetAtTime(0,t.c.currentTime,.3);setTimeout(()=>t.c.close(),1500);return}
-  const c=new AudioContext(),g=c.createGain();g.gain.value=0;g.connect(c.destination);
-  for(const[f,p]of[[200,-1],[214,1]]){const o=c.createOscillator(),pn=c.createStereoPanner();o.frequency.value=f;pn.pan.value=p;o.connect(pn).connect(g);o.start()}
-  g.gain.setTargetAtTime(.05,c.currentTime,.6);tone={c,g}};
+// session clock: starts on the first sentence, stops when the plan is made or a new board starts, then says how long it took
+const mmss=ms=>{const t=Math.round(ms/1e3),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=String(t%60).padStart(2,"0");return h?`${h}:${String(m).padStart(2,"0")}:${x}`:`${m}:${x}`};
+const inWords=ms=>{const m=Math.round(ms/6e4);return m<1?"under a minute":m<60?`${m} minute${m>1?"s":""}`:`${Math.floor(m/60)} h ${m%60} min`};
+function endSession(){if(!S.t0||S.took)return;S.took=Math.max(1,Date.now()-S.t0);toast(`This brainstorm took ${inWords(S.took)}.`)}
+setInterval(()=>{const t=$("sesT");t.hidden=!S.t0;if(S.t0)t.textContent=mmss(S.took||Date.now()-S.t0)},1e3);
+// music: made live with Web Audio (no files, nothing to license); nothing plays until a mood is picked
+const MOODS={lofi:{bpm:76,wave:"triangle",cut:1400,root:57,prog:[[0,3,7,10],[5,8,12,15],[-2,2,5,9],[3,7,10,14]],hat:1},
+  ambient:{bpm:50,wave:"sine",cut:900,root:52,prog:[[0,7,14,16],[5,12,16,19],[-3,4,9,12],[2,9,14,17]]},
+  deep:{bpm:44,wave:"sine",cut:600,root:45,prog:[[0,7,12],[0,5,12],[0,7,10],[0,3,12]]},
+  upbeat:{bpm:112,wave:"sawtooth",cut:2200,root:60,prog:[[0,4,7,11],[9,12,16,19],[5,9,12,16],[7,11,14,17]],hat:1},
+  rain:{bpm:60,wave:"sine",cut:800,root:55,prog:[[0,4,7,11],[5,9,12,16]],rain:1}};
+const mz={ac:null,out:null,mood:"",beat:0,next:0,tick:0,last:0,noise:null,rain:null},hz=n=>440*2**((n-69)/12);
+function mzInit(){if(mz.ac)return;const ac=mz.ac=new AudioContext();mz.out=ac.createGain();mz.out.connect(ac.createDynamicsCompressor()).connect(ac.destination);
+  const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}mz.noise=b;mzVol()} // soft brown noise for rain and hats
+function mzVol(){if(mz.out)mz.out.gain.setTargetAtTime(CFG.muted?0:(CFG.vol??.6)*.5,mz.ac.currentTime,.1)}
+function tone(f,t,dur,{wave="sine",vol=.1,cut=2000,att=.02}={}){const ac=mz.ac,o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();
+  o.type=wave;o.frequency.value=f;fl.frequency.value=cut;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(1e-4,t+dur);
+  o.connect(fl).connect(g).connect(mz.out);o.start(t);o.stop(t+dur+.05)}
+function hiss(t,dur,vol){const ac=mz.ac,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=mz.noise;f.type="highpass";f.frequency.value=7000;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(1e-4,t+dur);s.connect(f).connect(g).connect(mz.out);s.start(t,Math.random());s.stop(t+dur+.05)}
+const fullness=()=>S.live.size+[...S.live.values()].filter(b=>b.host!=null).length; // more ideas, and attached ones, fill the track out
+function mzStep(){const m=MOODS[mz.mood],ac=mz.ac;if(!m)return;const spb=60/m.bpm,n=fullness();if(mz.next<ac.currentTime)mz.next=ac.currentTime+.02; // a hidden tab skips ahead, no burst
+  while(mz.next<ac.currentTime+.3){const t=mz.next,i=mz.beat,ch=m.prog[(i>>3)%m.prog.length],r=m.root;
+    if(i%8===0)ch.forEach(x=>tone(hz(r+x),t,spb*8.2,{wave:m.wave,vol:.05,cut:m.cut,att:spb*1.5})); // pad: always
+    if(n>=4&&i%4===0)tone(hz(r+ch[0]-12),t,spb*3.5,{wave:"triangle",vol:.12,cut:500}); // bass from 4 ideas
+    if(n>=8&&i%2)tone(hz(r+12+ch[(i>>1)%ch.length]),t,spb*1.6,{vol:.05,cut:m.cut*1.5}); // arpeggio from 8
+    if(n>=14){if(m.hat)hiss(t,.05,.08);else if(i%4===2)tone(hz(r+24+ch[i%ch.length]),t,spb*3,{vol:.025})} // hats or shimmer from 14
+    if(n>=22&&m.hat&&i%4===0)tone(60,t,.25,{vol:.25,cut:200}); // soft kick from 22
+    mz.next+=spb;mz.beat++}}
+function mzRain(on){const ac=mz.ac;if(mz.rain){const r=mz.rain;mz.rain=null;r.g.gain.setTargetAtTime(0,ac.currentTime,.5);setTimeout(()=>r.s.stop(),2500)}
+  if(!on)return;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=mz.noise;s.loop=true;f.type="highpass";f.frequency.value=900;g.gain.value=0;g.gain.setTargetAtTime(.35,ac.currentTime,1);s.connect(f).connect(g).connect(mz.out);s.start();mz.rain={s,g}}
+function mzPlay(mood){mzInit();mz.ac.resume();mz.mood=mood;mz.beat=0;mz.next=mz.ac.currentTime+.05;mzRain(MOODS[mood]?.rain);clearInterval(mz.tick);if(mood)mz.tick=setInterval(mzStep,100)}
+// reactions: a new idea chimes, attaching adds a rising layer, Grow swells
+function mzFx(k){if(!mz.mood||!mz.ac)return;const ac=mz.ac,t=ac.currentTime+.01,r=MOODS[mz.mood].root;
+  if(k==="idea"){if(t-mz.last<.15)return;mz.last=t;tone(hz(r+24+[0,4,7,12][Math.random()*4|0]),t,1.4,{vol:.06,att:.005});tone(hz(r+36),t,.8,{vol:.02,att:.005})}
+  if(k==="attach"){tone(hz(r+12),t,.6,{wave:"triangle",vol:.07});tone(hz(r+19),t+.12,.9,{wave:"triangle",vol:.07})}
+  if(k==="grow"){const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type="sawtooth";o.frequency.value=hz(r);f.frequency.setValueAtTime(200,t);f.frequency.exponentialRampToValueAtTime(3000,t+1.2);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+1);g.gain.exponentialRampToValueAtTime(1e-4,t+2.2);o.connect(f).connect(g).connect(mz.out);o.start(t);o.stop(t+2.3)}}
+const muteLbl=()=>{$("muteBtn").textContent=CFG.muted?"Unmute":"Mute";$("muteBtn").setAttribute("aria-pressed",!!CFG.muted)};
+$("mood").onchange=e=>{const v=e.target.value;$("vol").hidden=$("muteBtn").hidden=!v;$("vol").value=CFG.vol??.6;muteLbl();mzPlay(v)};
+$("vol").oninput=e=>{CFG.vol=+e.target.value;saveCfg();mzVol()};
+$("muteBtn").onclick=()=>{CFG.muted=!CFG.muted;saveCfg();muteLbl();mzVol()};
 $("closeBtn").onclick=()=>$("sheet").hidden=true;
 $("copyBtn").onclick=async()=>{const t=($("simOut").querySelector(".siteout")||$("simOut")).innerText;try{await navigator.clipboard.writeText(t);toast("Copied")}catch{const r=document.createRange();r.selectNodeContents($("simOut"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Selected. Press Cmd+C to copy.")}};
 
@@ -1005,12 +1013,11 @@ let user=null,boardId=null,savedKey="",savedAt=0;
 const newId=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 function localBoards(){try{return JSON.parse(localStorage.getItem("bs-boards")||"{}")}catch{return {}}}
 function snapshot(){const root=S.all.get(S.rootId);if(!root)return null;
-  return {v:1,seq:S.seq,plan:S.plan||"",pitch:S.pitch||null,simDone:!!S.simDone,simGold:S.simGold||null,
-    nodes:[...S.live.values()].filter(b=>!b.pendingMerge).map(b=>({id:b.id,text:b.text,angle:b.angle,parent:b.parent,parent2:b.parent2,gold:b.gold,root:b.root,type:b.type,host:b.host??null,life:+b.life.toFixed(2),x:Math.round(b.x),y:Math.round(b.y)})),
-    compost:[...S.all.values()].filter(b=>b.composted).map(b=>({id:b.id,text:b.text,angle:b.angle,parent:b.parent}))}}
+  return {v:1,seq:S.seq,el:S.t0&&!S.took?Date.now()-S.t0:0,took:S.took||0,plan:S.plan||"",pitch:S.pitch||null,simDone:!!S.simDone,simGold:S.simGold||null,
+    nodes:[...S.live.values()].filter(b=>!b.pendingMerge).map(b=>({id:b.id,text:b.text,angle:b.angle,parent:b.parent,parent2:b.parent2,gold:b.gold,root:b.root,type:b.type,host:b.host??null,life:+b.life.toFixed(2),x:Math.round(b.x),y:Math.round(b.y)}))}}
 async function saveBoard(force){
   const d=snapshot();if(!d||!boardId)return;
-  const key=JSON.stringify([d.plan,d.compost,d.nodes.map(n=>[n.id,n.text,n.gold])]);
+  const key=JSON.stringify([d.plan,d.nodes.map(n=>[n.id,n.text,n.gold])]);
   if(!force&&key===savedKey&&Date.now()-savedAt<60000)return;
   const title=S.all.get(S.rootId).text,updated=new Date().toISOString();
   const all=localBoards();all[boardId]={title,updated,data:d};try{localStorage.setItem("bs-boards",JSON.stringify(all));localStorage.setItem("bs-last",boardId)}catch{}
@@ -1021,10 +1028,10 @@ setInterval(()=>saveBoard(false),5000);addEventListener("pagehide",()=>saveBoard
 function restore(id,d){
   const root=d?.nodes?.find(n=>n.root);if(!root)return;closeMenu();$("sheet").hidden=true;
   reset(root.text,root.id);boardId=id;
-  for(const n of d.nodes.filter(n=>!n.root).sort((a,b)=>a.id-b.id)){const b=make(n.text,n.angle,n.parent,{id:n.id,parent2:n.parent2,type:n.type,host:n.host??null});
+  const ids=new Set(d.nodes.map(n=>n.id)); // a faded idea is gone, so its children hang on the starting sentence
+  for(const n of d.nodes.filter(n=>!n.root).sort((a,b)=>a.id-b.id)){const b=make(n.text,n.angle,ids.has(n.parent)?n.parent:root.id,{id:n.id,parent2:n.parent2,type:n.type,host:n.host??null});
     Object.assign(b,{x:n.x,y:n.y,life:n.life??1,born:0});if(n.gold){b.gold=true;b.el.classList.add("gold")}}
-  for(const c of [...(d.compost||[])].reverse()){const b={...c,parent2:null,gold:false,root:false,life:1,x:0,y:0,vx:0,vy:0,dead:true,composted:true};S.all.set(b.id,b);compostChip(b)}
-  S.seq=Math.max(S.seq,d.seq||0);S.plan=d.plan||"";S.pitch=d.pitch||null;S.simDone=d.simDone??!!d.plan;S.simGold=d.simGold||null;S.started=true;$("seed").value="";stats();
+  S.seq=Math.max(S.seq,d.seq||0);S.plan=d.plan||"";S.pitch=d.pitch||null;S.simDone=d.simDone??!!d.plan;S.simGold=d.simGold||null;S.took=d.took||0;S.t0=S.took?1:d.el?Date.now()-d.el:0; // time away from a board does not countS.started=true;$("seed").value="";stats();
   savedKey="";savedAt=Date.now();
 }
 async function listBoards(){
@@ -1144,7 +1151,7 @@ const TAP=matchMedia("(hover:none)").matches,TF={},TOUR=[
   {t:"Start with one idea",x:"Type a sentence at the top and press Start. Ideas grow out of it as circles.",el:"#seed",ok:()=>S.rootId!=null},
   {t:"Add your own idea",x:"Tap + Your idea, type an idea of your own and press Add. It joins the board as a bubble.",el:"#addBtn",ok:()=>TF.mine},
   {t:TAP?"Tap a circle":"Hover a circle",x:`${TAP?"Tap":"Hover"} any idea to see what you can do: Open, Grow more ideas from it, Lock it, or Trash it.`,el:".bub:not(.root)",top:1,ok:()=>TF.peek},
-  {t:"Lock what you like",x:"Press Lock on an idea you like. Locked ideas stay; the rest fade after about 3 minutes into the strip at the bottom.",el:".bub:not(.root):not(.gold)",top:1,ok:()=>[...S.live.values()].some(b=>b.gold)},
+  {t:"Lock what you like",x:"Press Lock on an idea you like. Locked and attached ideas stay; the rest fade away after about 3 minutes.",el:".bub:not(.root):not(.gold)",top:1,ok:()=>[...S.live.values()].some(b=>b.gold)},
   {t:"Merge two ideas",x:"Drag one circle onto another, then pick Merge to combine them, or Attach to keep one as a satellite.",el:".bub:not(.root)",top:1,ok:()=>TF.drop},
   {t:"Simulate the idea",x:"Press Simulate idea, pick the ideas that matter most, and get a one-page plan. A simulation is final.",el:"#simBtn"},
   {t:"Pitch it to the board",x:"Then press Pitch to board. A panel of AI experts scores it out of 10 and says why.",el:"#pitchBtn"}];
@@ -1195,7 +1202,7 @@ const DEMO={v:1,seq:9,simDone:true,simGold:["Quiet zones you can book","Day pass
     {id:6,text:"Laptop campers block tables",angle:"contrarian",parent:1,type:"risk",x:240,y:80},
     {id:7,text:"Phone booths for calls",angle:"wild",parent:2,type:"idea",x:-300,y:10},
     {id:8,text:"Monthly membership tier",angle:"practical",parent:3,type:"idea",x:300,y:10},
-    {id:9,text:"Free first hour",angle:"wild",parent:3,type:"idea",x:120,y:180}],compost:[]};
+    {id:9,text:"Free first hour",angle:"wild",parent:3,type:"idea",x:120,y:180}]};
 $("demoBtn").onclick=()=>{restore(null,DEMO);toast("This is an example board. Sign up to grow your own and run Simulate and Pitch on it.")};
 
 </script>
