@@ -15,8 +15,10 @@
   --ui:"Space Mono",ui-monospace,Menlo,monospace;
   --placeholder:#777; --shade:rgba(0,0,0,.7); --frame-text:#b5b5b5;
   --p-ln:oklch(0.70 0.20 10); --w-ln:oklch(0.70 0.20 130); --c-ln:oklch(0.70 0.20 250);--k-ln:oklch(0.80 0.16 80);
+  --iso:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 620' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%232e2e2e' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='0 7' vector-effect='non-scaling-stroke'%3E%3Cellipse cx='500' cy='330' rx='70' ry='42'/%3E%3Cellipse cx='500' cy='330' rx='148' ry='89'/%3E%3Cellipse cx='500' cy='330' rx='226' ry='136'/%3E%3Cellipse cx='500' cy='330' rx='304' ry='182'/%3E%3Cellipse cx='500' cy='330' rx='382' ry='229'/%3E%3Cellipse cx='500' cy='330' rx='460' ry='276'/%3E%3Cellipse cx='500' cy='330' rx='538' ry='323'/%3E%3Cellipse cx='500' cy='330' rx='616' ry='370'/%3E%3Cellipse cx='500' cy='330' rx='694' ry='416'/%3E%3Cellipse cx='500' cy='330' rx='772' ry='463'/%3E%3Cellipse cx='500' cy='330' rx='850' ry='510'/%3E%3Cellipse cx='500' cy='330' rx='928' ry='557'/%3E%3C/g%3E%3C/svg%3E");
   color-scheme:dark;
 }
+:root[data-theme=paper]{--wall:#e9e5dc;--board:#f6f3ec;--ink:#151515;--graphite:#bdb7aa;--soft:#625d54;--rule:#dcd6c9;--frame-hi:#e4dfd4;--frame:#d8d2c5;--frame-lo:#cbc4b6;--gold:#151515;--gold-wash:#151515;--placeholder:#8a857b;--shade:rgba(0,0,0,.18);--frame-text:#555;--p-ln:oklch(0.57 0.21 10);--w-ln:oklch(0.55 0.17 135);--c-ln:oklch(0.52 0.19 255);--k-ln:oklch(0.62 0.16 65);--iso:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 620' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23cfc8b9' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='0 7' vector-effect='non-scaling-stroke'%3E%3Cellipse cx='500' cy='330' rx='70' ry='42'/%3E%3Cellipse cx='500' cy='330' rx='148' ry='89'/%3E%3Cellipse cx='500' cy='330' rx='226' ry='136'/%3E%3Cellipse cx='500' cy='330' rx='304' ry='182'/%3E%3Cellipse cx='500' cy='330' rx='382' ry='229'/%3E%3Cellipse cx='500' cy='330' rx='460' ry='276'/%3E%3Cellipse cx='500' cy='330' rx='538' ry='323'/%3E%3Cellipse cx='500' cy='330' rx='616' ry='370'/%3E%3Cellipse cx='500' cy='330' rx='694' ry='416'/%3E%3Cellipse cx='500' cy='330' rx='772' ry='463'/%3E%3Cellipse cx='500' cy='330' rx='850' ry='510'/%3E%3Cellipse cx='500' cy='330' rx='928' ry='557'/%3E%3C/g%3E%3C/svg%3E");color-scheme:light}
 html,body{height:100%}
 body{background:var(--wall);color:var(--ink);font-family:var(--book);font-style:normal;font-weight:400;overflow:hidden}
 @media (min-width:700px){body{padding:14px;box-sizing:border-box}}
@@ -55,9 +57,9 @@ header{position:relative}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);padding:2px;border-radius:9px;background:var(--rule)}
 .seg button{font:500 13px var(--ui);min-height:30px;border:0;border-radius:7px;background:transparent;color:var(--ink);cursor:pointer}
 .seg button[aria-checked="true"]{background:var(--board);box-shadow:0 1px 3px var(--shade);font-weight:700}
-select[data-loc]{font:13px var(--ui);color:var(--ink);background:#000;border:1px solid var(--rule);border-radius:8px;min-height:32px;padding:0 6px;max-width:190px}
+select[data-loc]{font:13px var(--ui);color:var(--ink);background:var(--board);border:1px solid var(--rule);border-radius:8px;min-height:32px;padding:0 6px;max-width:190px}
 #seedForm{flex-wrap:wrap;row-gap:0}
-.gate{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:24px;box-sizing:border-box;background:radial-gradient(circle,#1d1d1d 1px,transparent 1.6px) 0 0/22px 22px,#000;color:var(--ink);text-align:center}
+.gate{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:24px;box-sizing:border-box;background:radial-gradient(circle,var(--rule) 1px,transparent 1.6px) 0 0/22px 22px,var(--board);color:var(--ink);text-align:center}
 .gate[hidden]{display:none}
 .gate .wmark{display:flex;align-items:baseline;gap:.28em;font-size:clamp(40px,10vw,104px)}
 .gate .wdots{height:.77em;width:.77em;flex:none;margin-bottom:-.036em;order:1}
@@ -67,7 +69,7 @@ select[data-loc]{font:13px var(--ui);color:var(--ink);background:#000;border:1px
 .gate label{display:flex;flex-direction:column;gap:6px;font:700 12px var(--ui);color:var(--soft);text-align:left;min-width:0}
 .gate select{max-width:none;min-height:40px;font-size:14px}
 .gate .btn{min-height:54px;padding:0 32px;font-size:17px;font-weight:700;margin-top:6px}
-.pct{position:absolute;left:50%;top:calc(100% + 6px);translate:-50% 0;white-space:nowrap;font:700 11px/16px var(--ui);color:#000;background:var(--a-ln,var(--ink));padding:1px 8px;border-radius:999px;z-index:3;pointer-events:none}
+.pct{position:absolute;left:50%;top:calc(100% + 6px);translate:-50% 0;white-space:nowrap;font:700 11px/16px var(--ui);color:var(--board);background:var(--a-ln,var(--ink));padding:1px 8px;border-radius:999px;z-index:3;pointer-events:none}
 .pct.bad{background:var(--red);color:#fff}
 #sheetTitle .pct{position:static;translate:none;display:inline-block;margin-left:10px;vertical-align:middle;font-size:12px}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;font-weight:700}
@@ -83,7 +85,7 @@ main{position:relative;flex:1;min-height:0;overflow:hidden}
 #board{position:absolute;inset:0}
 #links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #links line{stroke:#555;stroke-width:2;stroke-dasharray:0 6;stroke-linecap:round}
-main{background:radial-gradient(circle,#1d1d1d 1px,transparent 1.6px) 0 0/22px 22px}
+main{background:radial-gradient(circle,var(--rule) 1px,transparent 1.6px) 0 0/22px 22px}
 .note{position:absolute;left:0;right:0;top:40%;text-align:center;font-family:var(--script);font-style:normal;font-weight:900;font-size:22px;color:var(--soft);pointer-events:none;padding-inline:16px}
 .note b{font-weight:400}
 .note.hint{top:auto;bottom:26px;left:max(20px,env(safe-area-inset-left,0px));right:120px;text-align:left;font-family:var(--ui);font-size:13px;color:var(--soft);padding:0}
@@ -104,7 +106,7 @@ main{background:radial-gradient(circle,#1d1d1d 1px,transparent 1.6px) 0 0/22px 2
 .px{position:absolute;left:50%;top:50%;pointer-events:none;z-index:3}
 .bub.root{visibility:hidden;pointer-events:none}
 .bub.gold{background:radial-gradient(circle,color-mix(in oklch,var(--a-ln,var(--ink)) 60%,transparent) 1.3px,transparent 1.8px) center/7px 7px,var(--board)}
-.bub.gold .txt span{color:var(--ink);font-weight:700;text-shadow:0 0 3px #000,0 0 6px #000}
+.bub.gold .txt span{color:var(--ink);font-weight:700;text-shadow:0 0 3px var(--board),0 0 6px var(--board)}
 .bub .txt{all:unset;cursor:pointer;overflow:hidden;border-radius:50%;width:100%;height:100%;display:grid;place-items:center}
 .bub .txt span{display:block;font-family:var(--book);font-style:normal;font-weight:400;line-height:1.15;color:var(--ink);text-wrap:balance;padding-inline:1px}
 .bub .txt:focus-visible{outline:2px solid var(--ink)}
@@ -114,12 +116,12 @@ main{background:radial-gradient(circle,#1d1d1d 1px,transparent 1.6px) 0 0/22px 2
 #typeKey{position:absolute;right:96px;bottom:30px;z-index:3;display:flex;gap:14px;font:500 12px var(--ui);color:var(--soft);pointer-events:none}
 #typeKey span{display:flex;align-items:center;gap:6px}#typeKey i{width:10px;height:10px;border-radius:50%;border:2px dotted var(--a-ln)}
 @media (max-width:640px){#typeKey{right:auto;left:50%;translate:-50% 0;bottom:70px;gap:10px;font-size:11px}#tbar:not(:empty)~#typeKey{visibility:hidden}}
-#dropAsk{position:absolute;z-index:9;display:flex;gap:6px;padding:6px;translate:-50% calc(-100% - 14px);background:#000;border:1px solid var(--rule);border-radius:999px}
-#dropAsk button{font:700 14px var(--ui);color:var(--ink);background:#000;border:1.5px solid var(--ink);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
-#dropAsk button:hover,#dropAsk button:focus-visible{background:var(--ink);color:#000;outline:none}
+#dropAsk{position:absolute;z-index:9;display:flex;gap:6px;padding:6px;translate:-50% calc(-100% - 14px);background:var(--board);border:1px solid var(--rule);border-radius:999px}
+#dropAsk button{font:700 14px var(--ui);color:var(--ink);background:var(--board);border:1.5px solid var(--ink);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+#dropAsk button:hover,#dropAsk button:focus-visible{background:var(--ink);color:var(--board);outline:none}
 #tapMenu .types{width:min(1100px,100%);margin:12px auto 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 13px var(--ui);color:var(--soft)}
-#tapMenu .types button{font:700 13px var(--ui);color:var(--ink);background:#000;border:1.5px dotted var(--a-ln);border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer}
-#tapMenu .types button[aria-pressed="true"]{background:var(--a-ln);color:#000;border-style:solid}
+#tapMenu .types button{font:700 13px var(--ui);color:var(--ink);background:var(--board);border:1.5px dotted var(--a-ln);border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer}
+#tapMenu .types button[aria-pressed="true"]{background:var(--a-ln);color:var(--board);border-style:solid}
 #focusKids{width:min(1100px,100%);margin:10px auto 0;font:500 14px var(--ui);color:var(--soft)}
 .bub .tag{position:absolute;left:50%;bottom:-9px;translate:-50% 0;padding:1px 7px;border-radius:999px;border:1px solid var(--a-ln,var(--rule));background:var(--board);color:var(--a-ln,var(--soft));font:700 10px/14px var(--ui);letter-spacing:.02em;text-transform:capitalize;white-space:nowrap;pointer-events:none}
 .bub .tag{width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}/* item 26: color alone shows the type; word kept for screen readers */
@@ -167,16 +169,16 @@ body.dragging #trash{transform:scale(1.06)}
 .bub:hover .hov,.bub:focus-within .hov,.bub.show .hov{opacity:1;pointer-events:auto}
 .bub:hover,.bub:focus-within,.bub.show{z-index:6}
 body.dragging .bub .hov{opacity:0;pointer-events:none}
-.hov button{all:unset;box-sizing:border-box;height:34px;padding:0 11px 0 9px;border-radius:999px;display:flex;align-items:center;gap:6px;cursor:pointer;background:#000;color:var(--ink);border:1.5px solid var(--a-ln,var(--ink));font:700 12px var(--ui);white-space:nowrap}
+.hov button{all:unset;box-sizing:border-box;height:34px;padding:0 11px 0 9px;border-radius:999px;display:flex;align-items:center;gap:6px;cursor:pointer;background:var(--board);color:var(--ink);border:1.5px solid var(--a-ln,var(--ink));font:700 12px var(--ui);white-space:nowrap}
 .hov button svg{width:16px;height:16px}
-.hov button:hover,.hov button:focus-visible{background:var(--a-ln,var(--ink));color:#000}
+.hov button:hover,.hov button:focus-visible{background:var(--a-ln,var(--ink));color:var(--board)}
 .hov [data-a="trash"]:hover,.hov [data-a="trash"]:focus-visible{background:var(--red);border-color:var(--red)}
-.hov [aria-pressed="true"]{background:var(--a-ln,var(--ink));color:#000}
+.hov [aria-pressed="true"]{background:var(--a-ln,var(--ink));color:var(--board)}
 @media (pointer:coarse){.hov button{height:40px}}
 /* phone: the tapped circle's icons sit in one bar at the bottom, so they never cover the crowded board */
 #demoBtn{position:absolute;left:50%;top:calc(40% + 46px);translate:-50% 0;z-index:3}
 #tbar{position:absolute;left:50%;bottom:64px;translate:-50% 0;z-index:8}
-#tbar .hov{display:flex;gap:8px;position:static;translate:none;flex-direction:row;padding:6px;opacity:1;pointer-events:auto;background:#000;border:1px solid var(--rule);border-radius:999px}
+#tbar .hov{display:flex;gap:8px;position:static;translate:none;flex-direction:row;padding:6px;opacity:1;pointer-events:auto;background:var(--board);border:1px solid var(--rule);border-radius:999px}
 #tbar .hov{gap:6px;max-width:calc(100vw - 24px);box-sizing:border-box}#tbar .hov button{height:44px;padding:0 10px 0 8px}
 @media (hover:none){.bub.show .ring{filter:brightness(1.6)}}
 .bub.loading .txt{animation:breathe 1s ease-in-out infinite}
@@ -206,7 +208,7 @@ body:has(#toast:not([hidden])) #typeKey{visibility:hidden}
 
 /* tap menu: tap a circle for Grow / Lock / Trash */
 .btn#addBtn{white-space:nowrap}
-#tapMenu{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;gap:22px;box-sizing:border-box;padding:max(18px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:radial-gradient(circle,#1d1d1d 1px,transparent 1.6px) 0 0/22px 22px,#000;color:var(--ink);overflow:auto}
+#tapMenu{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;gap:22px;box-sizing:border-box;padding:max(18px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:radial-gradient(circle,var(--rule) 1px,transparent 1.6px) 0 0/22px 22px,var(--board);color:var(--ink);overflow:auto}
 #tapMenu[hidden]{display:none}
 #tapMenu .fback{align-self:flex-start;font:700 14px var(--ui);color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
 #tapMenu .fhead{width:min(1100px,100%);margin:auto auto 0;border-top:4px dotted var(--a-ln,var(--ink));padding-top:22px}
@@ -214,13 +216,13 @@ body:has(#toast:not([hidden])) #typeKey{visibility:hidden}
 #focusFrom{margin:0 0 14px;font:13px var(--ui);color:var(--soft)}
 #focusFull{margin:14px 0 0;font:16px/1.55 var(--ui);color:var(--soft);max-width:70ch;overflow-wrap:anywhere}
 #tapMenu .facts{width:min(1100px,100%);margin:0 auto auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-#tapMenu .facts button{font:700 15px var(--ui);color:var(--ink);background:#000;border:1.5px solid var(--a-ln,var(--ink));border-radius:14px;min-height:56px;padding:0 16px;cursor:pointer;text-align:left}
-#tapMenu .facts button:hover,#tapMenu .facts button:focus-visible{background:var(--a-ln,var(--ink));color:#000;outline:none}
+#tapMenu .facts button{font:700 15px var(--ui);color:var(--ink);background:var(--board);border:1.5px solid var(--a-ln,var(--ink));border-radius:14px;min-height:56px;padding:0 16px;cursor:pointer;text-align:left}
+#tapMenu .facts button:hover,#tapMenu .facts button:focus-visible{background:var(--a-ln,var(--ink));color:var(--board);outline:none}
 .fask{width:min(1100px,100%);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px;box-sizing:border-box;border:1.5px dotted var(--a-ln,var(--ink));border-radius:14px}
 .fask[hidden]{display:none}
 .fask p{flex:1 1 220px;margin:0;font:700 15px var(--ui)}
-.fask button{font:700 15px var(--ui);min-height:44px;min-width:72px;border-radius:999px;cursor:pointer;border:1.5px solid var(--ink);background:#000;color:var(--ink)}
-.fask [data-a="gen"]{background:var(--ink);color:#000}
+.fask button{font:700 15px var(--ui);min-height:44px;min-width:72px;border-radius:999px;cursor:pointer;border:1.5px solid var(--ink);background:var(--board);color:var(--ink)}
+.fask [data-a="gen"]{background:var(--ink);color:var(--board)}
 #tapMenu .facts [data-a="trash"]{border-color:var(--rule);color:var(--soft)}
 .bub.menu{box-shadow:0 0 0 4px var(--board),0 0 0 5.5px var(--a-ln,var(--ink))}
 /* boards popover */
@@ -241,7 +243,7 @@ body:has(#toast:not([hidden])) #typeKey{visibility:hidden}
 .pchips{display:flex;flex-wrap:wrap;gap:6px}.pchips label:has(input:checked),#simOut .pitch .aseg label:has(input:checked){border-color:var(--ink)}
 #simOut .ptext{display:flex;flex-direction:column;gap:6px;font:700 13px var(--ui)}#pText{font:14px/1.5 var(--ui);padding:10px;border:1px solid var(--rule);border-radius:10px;background:var(--board);color:var(--ink);resize:vertical}
 .pmem{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:0 0 10px}.pmem>div{display:flex;justify-content:space-between;gap:8px;align-items:center}.pmem small{color:var(--soft);font:12px var(--ui)}.pmem p{font-size:15px;margin:6px 0 0}
-.pv{font:700 11px var(--ui);padding:2px 10px;border-radius:999px;text-transform:uppercase}.pv.buy{background:#73b500;color:#000}.pv.pass{background:var(--red);color:#000}.pq{color:var(--soft)}.padv{font-weight:700}
+.pv{font:700 11px var(--ui);padding:2px 10px;border-radius:999px;text-transform:uppercase}.pv.buy{background:#73b500;color:var(--board)}.pv.pass{background:var(--red);color:var(--board)}.pq{color:var(--soft)}.padv{font-weight:700}
 /* one-page plan card */
 .siteout{white-space:pre-wrap;font:14px/1.6 var(--ui);margin:0;padding:14px;border:1px solid var(--rule);border-radius:12px}
 #simOut .plan{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -281,12 +283,12 @@ body:has(#toast:not([hidden])) #typeKey{visibility:hidden}
 .gate .atabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .gate .aform{display:flex;flex-direction:column;align-items:stretch;gap:14px;width:min(400px,100%);flex:none !important;order:0 !important;text-align:left}
 .gate .aform[hidden]{display:none}
-.gate .aform input{min-height:48px;box-sizing:border-box;font:16px var(--ui);padding:0 16px;border:1px solid var(--graphite);border-radius:12px;background:#000;color:var(--ink);width:100%}
+.gate .aform input{min-height:48px;box-sizing:border-box;font:16px var(--ui);padding:0 16px;border:1px solid var(--graphite);border-radius:12px;background:var(--board);color:var(--ink);width:100%}
 .gate .aform input:focus{outline:none;border-color:var(--ink)}
 .gate .aform input[readonly]{color:var(--soft);border-style:dashed}
 .gate .aform select{min-height:48px;border-radius:12px;font-size:15px;width:100%}
 .gate .aform>*{align-self:stretch;width:100%;box-sizing:border-box}
-.gate .aform select{appearance:none;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--ink);border:1px solid var(--graphite);padding:0 40px 0 16px;font-family:var(--ui);box-sizing:border-box}
+.gate .aform select{appearance:none;background:var(--board) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--ink);border:1px solid var(--graphite);padding:0 40px 0 16px;font-family:var(--ui);box-sizing:border-box}
 .gate .aform select:focus{outline:none;border-color:var(--ink)}
 .gate .aform .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gate .aform .btn{width:100%;margin-top:4px}
@@ -320,7 +322,7 @@ body:has(#toast:not([hidden])) #typeKey{visibility:hidden}
 .plan{display:flex;flex-wrap:wrap;align-items:center;gap:12px;width:min(400px,100%);box-sizing:border-box;padding:14px 16px;border:1px solid var(--graphite);border-radius:16px;text-align:left}
 .plan .ptext{flex:1 1 180px;display:flex;flex-direction:column;gap:2px}.plan b{font:700 15px var(--ui)}.plan small{font:12px/1.5 var(--ui);color:var(--soft)}
 .plan .btn{flex:1 1 auto;margin:0}
-#tour{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:25;width:min(420px,calc(100% - 32px));box-sizing:border-box;padding:18px 18px 12px;background:#0b0b0b;border:1px solid var(--graphite);border-radius:20px;box-shadow:0 20px 50px -20px #000;color:var(--ink);font-family:var(--ui)}
+#tour{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:25;width:min(420px,calc(100% - 32px));box-sizing:border-box;padding:18px 18px 12px;background:var(--board);border:1px solid var(--graphite);border-radius:20px;box-shadow:0 20px 50px -20px var(--board);color:var(--ink);font-family:var(--ui)}
 #tour[hidden]{display:none}#tour.top{bottom:auto;top:max(12px,env(safe-area-inset-top,0px))}#tour .btn:disabled{opacity:.4;cursor:not-allowed}
 #tour .tstep{margin:0 0 6px;font:700 12px var(--ui);color:var(--soft)}
 #tour h2{margin:0 0 6px;font:700 18px/1.3 var(--ui)}
@@ -331,10 +333,44 @@ body:has(#toast:not([hidden])) #typeKey{visibility:hidden}
 .tour-hi{outline:2px solid var(--ink) !important;outline-offset:5px;border-radius:14px;animation:tourpulse 1.6s ease-in-out infinite}
 @keyframes tourpulse{50%{outline-color:transparent}}
 #tour.pin{left:0;bottom:auto;translate:none;transition:left .25s,top .25s}.bub.tour-hi{border-radius:50%}
-#tour .tarr{display:none;position:absolute;width:14px;height:14px;background:#0b0b0b;border:1px solid var(--graphite);rotate:45deg}
+#tour .tarr{display:none;position:absolute;width:14px;height:14px;background:var(--board);border:1px solid var(--graphite);rotate:45deg}
 #tour.pin .tarr{display:block}#tour.below .tarr{top:-8px;border-right:0;border-bottom:0}#tour.above .tarr{bottom:-8px;border-left:0;border-top:0}
 @media (prefers-reduced-motion:reduce){.tour-hi{animation:none}}
 @media (max-width:420px){.gate .aform .two{grid-template-columns:1fr}.gate{justify-content:flex-start;overflow-y:auto;padding-top:40px}.gate .wmark{font-size:44px}}
+/* round 13: void opening, isobar contours, hold-to-fuse, timeline, receipt */
+#void{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;box-sizing:border-box;background:radial-gradient(circle,var(--rule) 1px,transparent 1.6px) 0 0/22px 22px}
+#void[hidden],#tl[hidden],.note[hidden]{display:none}
+#void h1{margin:0;font:900 clamp(40px,7.5vw,92px)/1 var(--script);color:var(--ink);text-align:center}
+#void input{width:min(640px,92%);box-sizing:border-box;font:20px var(--ui);color:var(--ink);background:transparent;border:0;border-bottom:2px dotted var(--soft);border-radius:0;padding:10px 4px;text-align:center;caret-color:var(--p-ln);outline:none}
+#void input:focus{border-bottom-color:var(--ink)}#void input::placeholder{color:var(--placeholder)}
+.vchips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:720px}
+.vchips button{font:700 13px var(--ui);color:var(--ink);background:var(--board);border:1.5px dotted var(--c-ln);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+.vchips button:nth-child(2){border-color:var(--w-ln)}.vchips button:nth-child(3){border-color:var(--p-ln)}.vchips button:nth-child(4){border-color:var(--k-ln)}
+.vchips button:hover,.vchips button:focus-visible{border-style:solid;outline:none}
+#demoBtn{z-index:5;top:auto;bottom:12%}
+#board.storm::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--iso) center/cover no-repeat;will-change:transform} /* dotted isobars: one static picture, so they cost nothing per frame */
+.bub.mergeto::before{content:"Attach · hold to fuse"}.bub.fuse::before{content:"Let go to fuse"}
+.bub.mergeto::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px dotted var(--ink);pointer-events:none;animation:hold 1.2s linear forwards}
+.bub.fuse::after{border-style:solid;box-shadow:0 0 18px var(--ink);animation:none}
+@keyframes hold{from{scale:1.45;opacity:.15}to{scale:1;opacity:1}}
+#dropAsk{align-items:center;max-width:min(560px,calc(100vw - 24px));box-sizing:border-box;border-radius:20px}
+#fuseTxt{font:900 18px/1.2 var(--script);color:var(--ink);padding:0 8px 0 10px}
+#tl{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:12px;z-index:3;display:flex;align-items:center;gap:10px;max-width:calc(50% - 22ch - 40px)}
+#tl .btn{min-height:28px;padding:0 10px;font-size:12px}
+#tlDots{display:flex;gap:4px;overflow:hidden;pointer-events:none}
+#tlDots i,#typeKey i{flex:none}#tlDots i{width:7px;height:7px;border-radius:50%;background:var(--w-ln)}
+#tlDots .k-idea{background:var(--c-ln)}#tlDots .k-question{background:var(--w-ln)}#tlDots .k-task{background:var(--p-ln)}#tlDots .k-risk{background:var(--k-ln)}
+@media (max-width:1000px){#tl{top:auto;bottom:16px;left:12px;max-width:calc(100% - 96px)}}
+#simOut .plan{display:block;position:relative;background:var(--ink);color:var(--board);padding:44px 22px 40px;font-family:var(--ui);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
+#simOut .plan::before{content:"BUBBLESTORM \B7  STORM REPORT";position:absolute;top:16px;left:0;right:0;text-align:center;font:900 15px var(--script);letter-spacing:.12em}
+#simOut .plan .rcpt{text-align:center;font-size:13px;margin:0 0 4px;max-width:none;opacity:.75}
+#simOut .plan section{border:0;border-top:1.5px dashed currentColor;border-radius:0;padding:14px 0}
+#simOut .plan section.lead{border-color:currentColor}
+#simOut .plan h3{color:inherit;opacity:.6}
+#simOut .plan section.lead p:first-of-type{font:900 26px/1.2 var(--script)}
+#simOut .plan a{color:inherit}
+@media (prefers-reduced-motion:reduce){.bub.mergeto::after{animation:none}}
 </style>
 
 <div id="welcome" class="gate" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="wTitle">Bubblestorm</h1></div><p>Type one idea. Watch it branch into a board you can grow, question, and stress-test.</p><button class="btn primary" id="wGo" type="button">Get started</button></div>
@@ -350,6 +386,7 @@ body:has(#toast:not([hidden])) #typeKey{visibility:hidden}
       <input id="seed" maxlength="200" placeholder="your idea in one sentence…" autocomplete="off">
       <button class="btn primary" id="go" type="submit">Start</button>
     </form>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="Paper white background" aria-pressed="false" title="Switch between black and paper white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
     <button class="iconbtn" id="boardsBtn" type="button" aria-label="Settings" aria-expanded="false" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
     <div id="boards" hidden role="dialog" aria-label="Settings">
       <div class="set-row"><label>Language</label><select data-loc="lang" aria-label="Language"></select></div>
@@ -373,12 +410,14 @@ body:has(#toast:not([hidden])) #typeKey{visibility:hidden}
   </header>
   <main>
     <div class="note" id="note">write one sentence up top to begin</div>
+    <form id="void" hidden><h1>what's brewing?</h1><input id="vseed" maxlength="200" placeholder="your idea in one sentence…" autocomplete="off" aria-label="Your idea in one sentence"><div class="vchips" aria-label="Starters"><button type="button">a cozy café for remote workers</button><button type="button">a podcast about failed startups</button><button type="button">an app that plans weekly meals</button><button type="button">a side hustle selling prints</button></div></form>
+    <div id="tl" hidden><button type="button" class="btn" id="replayBtn" title="Play the ideas back in the order they appeared">Replay</button><div id="tlDots" aria-hidden="true"></div></div>
     <button class="btn" id="demoBtn" type="button" hidden>See an example board</button>
     <button id="sentence" hidden title="Tap for more ideas"></button>
     <div id="board"><svg id="links" aria-hidden="true"></svg></div>
     <div id="tbar"></div>
     <div id="typeKey" aria-label="Colour key"><span><i class="k-idea"></i>Idea</span><span><i class="k-question"></i>Question</span><span><i class="k-task"></i>Task</span><span><i class="k-risk"></i>Risk</span></div>
-    <div id="dropAsk" hidden role="dialog" aria-label="Attach or merge"><button type="button" data-a="attach">Attach</button><button type="button" data-a="merge">Merge</button></div>
+    <div id="dropAsk" hidden role="dialog" aria-label="Fuse preview"><span id="fuseTxt"></span><button type="button" data-a="fuse">Fuse</button><button type="button" data-a="cancel">Cancel</button></div>
     <div id="tapMenu" hidden role="dialog" aria-modal="true" aria-labelledby="focusTxt"><button type="button" class="fback" data-a="back">&larr; Board</button><div class="fhead"><p id="focusFrom"></p><h2 id="focusTxt"></h2><p id="focusFull" hidden></p></div><div class="facts"><button type="button" data-a="grow">Grow</button><button type="button" data-a="split">Split</button><button type="button" data-a="lock">Lock</button><button type="button" data-a="trash">Trash</button></div><div class="types" role="group" aria-label="Type">Type<button type="button" data-t="idea" class="k-idea">Idea</button><button type="button" data-t="question" class="k-question">Question</button><button type="button" data-t="task" class="k-task">Task</button><button type="button" data-t="risk" class="k-risk">Risk</button></div><p id="focusKids" hidden></p></div>
     <aside id="sheet" hidden>
       <div class="sheet-head"><h2 id="sheetTitle">Plan card</h2>
@@ -426,10 +465,9 @@ function guessType(t){return /\?$/.test(t)?"question":/\b(risk|fail|burnout|laws
 function setType(b,t){b.type=t;for(const T of TYPES)b.el?.classList.toggle("t-"+T,T===t)}
 
 function make(text,angle,parent,o={}){
-  if(!o.root)mzFx("idea");
   const id=o.id??++S.seq, p=parent!=null?S.all.get(parent):null;
   const b=S.all.get(id)||{id,text,angle,parent,parent2:o.parent2??null,gold:false,root:!!o.root,life:1,x:0,y:0,vx:0,vy:0,el:null};
-  if(!b.root){b.type=TYPES.includes(o.type)?o.type:b.type||guessType(text);if(o.host!==undefined)b.host=o.host}
+  if(!b.root){b.type=TYPES.includes(o.type)?o.type:b.type||guessType(text);if(o.host!==undefined)b.host=o.host;mzFx("idea",b.type)}
   b.life=1;b.dead=false;b.born=performance.now();
   if(b.hue==null&&!b.root){ // each branch off the root gets its own hue; descendants drift a little from their parent
     const BR=[188,330,262,96,28,212];
@@ -508,6 +546,8 @@ function toggleGold(b){
 }
 
 function stats(){
+  {const on=S.rootId==null;$("void").hidden=!on;$("note").hidden=on;board.classList.toggle("storm",!on);$("tl").hidden=on;
+   const L=[...S.live.values()].filter(b=>!b.root).sort((x,y)=>x.id-y.id).slice(-60),d=$("tlDots");d.replaceChildren(...L.map(b=>{const i=document.createElement("i");i.className="k-"+(b.type||"idea");return i}))}
   const g=[...S.live.values()].filter(b=>b.gold).length;
   $("sLive").textContent=openCount();if(fits(3))board.classList.remove("full");$("sGold").textContent=g;
   $("pitchBtn").disabled=!S.simDone||S.busy;$("pitchBtn").textContent=S.pitch?.r?"Board verdict":"Pitch to board";nudge(g);
@@ -564,20 +604,24 @@ function dragify(b,handle){
     if(!on&&Math.hypot(e.clientX-sx,e.clientY-sy)>7){on=true;b.drag=true;document.body.classList.add("dragging");b.el.classList.add("lifted")}
     if(!on)return;const r=board.getBoundingClientRect();b.x=e.clientX-r.left-r.width/2;b.y=e.clientY-r.top-r.height/2;b.vx=b.vy=0;
     const hb=overBin(e.clientX,e.clientY);bin().classList.toggle("hot",hb);b.el.classList.toggle("over",hb);
-    const t=b.mt=hb?null:target(b);for(const o of S.live.values())o.el?.classList.toggle("mergeto",o===t)});
+    const t=b.mt=hb?null:target(b);for(const o of S.live.values())o.el?.classList.toggle("mergeto",o===t);
+    if(t!==b.ht){clearTimeout(b.holdT);b.ht?.el?.classList.remove("fuse");b.ht=t;b.fuse=false; // fusing only ever happens by holding one circle on another, never by itself
+      if(t)b.holdT=setTimeout(()=>{if(b.drag&&b.ht===t&&!t.dead){b.fuse=true;t.el?.classList.add("fuse");mzFx("attach")}},HOLD)}});
   const end=e=>{if(sx==null)return;sx=null;if(!on)return;b.drag=false;b.dragged=true;setTimeout(()=>b.dragged=false,300);
     document.body.classList.remove("dragging");b.el?.classList.remove("lifted");bin().classList.remove("hot");
-    const t=b.mt&&S.live.has(b.mt.id)?b.mt:null;b.mt=null;for(const o of S.live.values())o.el?.classList.remove("mergeto"); // use the circle that was highlighted
-    if(overBin(e.clientX,e.clientY))trash(b,.6);else if(t)askDrop(b,t,e.clientX,e.clientY);else if(b.host!=null){const h=S.live.get(b.host);if(h&&Math.hypot(b.x-h.x,b.y-h.y)>radius(h)+radius(b)*4)detach(b)}};
+    const t=b.mt&&S.live.has(b.mt.id)?b.mt:null,fz=b.fuse;b.mt=null;clearTimeout(b.holdT);b.ht=null;b.fuse=false;for(const o of S.live.values())o.el?.classList.remove("mergeto","fuse"); // use the circle that was highlighted
+    if(overBin(e.clientX,e.clientY))trash(b,.6);else if(t){TF.drop=true;if(fz)merge(b,t,e.clientX,e.clientY);else{attach(b,t);toast("Attached. Hold it on a circle to fuse instead.")}}else if(b.host!=null){const h=S.live.get(b.host);if(h&&Math.hypot(b.x-h.x,b.y-h.y)>radius(h)+radius(b)*4)detach(b)}};
   handle.addEventListener("pointerup",end);handle.addEventListener("pointercancel",end);
 }
 function target(b){let best=null,bd=1e9;for(const o of S.live.values()){if(o===b||o.root||o.pendingMerge||o.host===b.id||o.id===b.host)continue;const d=Math.hypot(o.x-b.x,o.y-b.y);if(d<radius(o)+radius(b)*.8&&d<bd){bd=d;best=o}}return best} // nearest overlapping circle
-// drop one circle on another: a small choice, Attach (it orbits the other as a satellite) or Merge (the two become one)
-function askDrop(a,c,x,y){TF.drop=true;const d=$("dropAsk"),r=board.parentElement.getBoundingClientRect();S.drop={a,c};const hold=performance.now()+6e4;a.pin=c.pin=hold;
-  d.hidden=false;const w=d.offsetWidth/2,h=d.offsetHeight; // keep the choice on screen near the drop point
-  d.style.left=Math.max(w+8,Math.min(r.width-w-8,x-r.left))+"px";d.style.top=Math.max(h+22,y-r.top)+"px";d.querySelector("button").focus()}
-function closeDrop(){const d=S.drop;if(!d)return;S.drop=null;$("dropAsk").hidden=true;d.a.pin=d.c.pin=0}
-$("dropAsk").onclick=e=>{const k=e.target.closest("button")?.dataset.a,d=S.drop;if(!k||!d)return;closeDrop();if(d.a.dead||d.c.dead)return;k==="attach"?attach(d.a,d.c):merge(d.a,d.c)};
+// fuse preview: the AI proposes one idea for the pair; nothing changes until the user picks Fuse
+const HOLD=1200;
+function askFuse(a,c,text,x,y){closeDrop();const d=$("dropAsk"),r=board.parentElement.getBoundingClientRect();a.pin=c.pin=performance.now()+6e4;$("fuseTxt").textContent="\u201c"+text+"\u201d";
+  d.hidden=false;const w=d.offsetWidth/2,h=d.offsetHeight; // keep the preview on screen near the drop point
+  d.style.left=Math.max(w+8,Math.min(r.width-w-8,x-r.left))+"px";d.style.top=Math.max(h+22,y-r.top)+"px";d.querySelector("button").focus();
+  return new Promise(res=>{S.drop={a,c,res}})}
+function closeDrop(ok=false){const d=S.drop;if(!d)return;S.drop=null;$("dropAsk").hidden=true;d.a.pin=d.c.pin=0;d.res(ok)}
+$("dropAsk").onclick=e=>{const k=e.target.closest("button")?.dataset.a;if(k)closeDrop(k==="fuse")};
 function attach(a,c){const h=c.host!=null?S.live.get(c.host):c;if(!h||h===a)return; // one level: dropping on a satellite attaches to its host
   for(const k of S.live.values())if(k.host===a.id)k.host=h.id; // a's own satellites move over with it
   a.host=h.id;a.life=1;h.next=null;a.gold=false;a.el.classList.remove("gold");a.el.classList.add("kid");h.life=1;start();stats();mzFx("attach")}
@@ -585,13 +629,14 @@ function detach(b){const h=S.live.get(b.host);if(h)h.next=null;b.host=null;b.bor
 function vanish(o){if(S.menu===o)closeMenu();o.dead=true;S.live.delete(o.id);const el=o.el;o.el=null;
   if(reduced||!el)el?.remove();else{el.style.pointerEvents="none";el.animate([{opacity:1,scale:1},{opacity:0,scale:.6}],{duration:450,easing:"ease-in"}).finished.then(()=>el.remove(),()=>el.remove())}}
 // merge: the AI rewrites the two as one idea; it keeps the bigger one's colour and spot, takes both sets of satellites, and Undo splits them back
-async function merge(a,c){
+async function merge(a,c,x,y){
   if(c.waiting||a.waiting)return;const sample=await getSample();if(!sample){noAI();return}
   const big=cr(a)>cr(c)?a:c,small=big===a?c:a;c.waiting=true;c.el?.classList.add("loading");const w=waitUI(c.el,"Merging…",c);let res;
   try{res=await sample.json({mode:"merge",root:pathOf(c)[0],a:big.text,b:small.text})}catch(e){res=null}
   c.waiting=false;c.el?.classList.remove("loading");
   const text=typeof res?.text==="string"&&res.text.trim()?res.text.trim().split(/\s+/).slice(0,5).join(" "):"";
-  if(!text||a.dead||c.dead){w.fail();toast("Couldn't merge those two. Try again.");return}w.done();
+  if(!text||a.dead||c.dead){w.fail();toast("Couldn't fuse those two. Try again.");return}w.done();
+  if(!await askFuse(a,c,text,x??innerWidth/2,y??innerHeight/2)||a.dead||c.dead)return;
   const pair=new Set([a.id,c.id]);let p=liveParent(big);if(p&&pair.has(p.id))p=liveParent(p);
   const was={a:{...a},c:{...c},kids:[],sons:[]};
   const n=make(text,big.angle,p?.id??S.rootId,{type:TYPES.includes(res.type)?res.type:big.type,host:big.host!=null&&!pair.has(big.host)?big.host:null});
@@ -599,7 +644,7 @@ async function merge(a,c){
   for(const k of S.live.values()){if(pair.has(k.host)){was.kids.push([k.id,k.host]);k.host=n.id}if(pair.has(k.parent)&&k!==n){was.sons.push([k.id,k.parent]);k.parent=n.id}}
   if(!reduced)n.el.animate([{scale:.4,opacity:0},{scale:1,opacity:1}],{duration:500,easing:"cubic-bezier(.2,.8,.3,1)"});
   vanish(a);vanish(c);stats();
-  toast("Merged");const u=document.createElement("button");u.textContent="Undo";$("toast").append(u);
+  toast("Fused");const u=document.createElement("button");u.textContent="Undo";$("toast").append(u);
   u.onclick=()=>{$("toast").hidden=true;if(!S.live.has(n.id))return;vanish(n);
     for(const o of [was.a,was.c]){const b=make(o.text,o.angle,o.parent,{id:o.id,type:o.type,host:o.host,parent2:o.parent2});Object.assign(b,{x:o.x,y:o.y,born:0});if(o.gold){b.gold=true;b.el.classList.add("gold")}}
     for(const [id,h] of was.kids){const k=S.live.get(id);if(k)k.host=h}for(const [id,q] of was.sons){const k=S.live.get(id);if(k)k.parent=q}stats()};
@@ -613,29 +658,7 @@ async function split(b){
   const parts=(Array.isArray(res?.parts)?res.parts:[]).filter(x=>typeof x?.text==="string"&&x.text.trim()).slice(0,3);
   if(!parts.length||b.dead){w.fail();toast("Couldn't split that one. Try again.");return}w.done();
   for(const x of parts){const k=make(x.text.trim().split(/\s+/).slice(0,5).join(" "),b.angle,b.id,{type:x.type,host:b.id});k.x=b.x;k.y=b.y}
-  b.life=1;start();stats();if(paid())relate(true)}
-// magnet: one quick AI call names related pairs (they drift together) and at most one overlapping pair to suggest merging
-async function relate(force){
-  const t=performance.now();if(S.relBusy||(!force&&t-(S.relAt||0)<25000))return;
-  const list=[...S.live.values()].filter(b=>!b.root&&b.host==null).slice(-40);if(list.length<5)return;
-  const sample=await getSample();if(!sample)return;S.relBusy=true;S.relAt=t;let res;
-  try{res=await sample.json({mode:"relate",board:list.map(b=>({id:String(b.id),idea:b.text}))})}catch(e){res=null}finally{S.relBusy=false}
-  const ok=q=>Array.isArray(q)&&q.length===2&&q.every(id=>S.live.has(+id))&&q[0]!==q[1];
-  S.rel=(Array.isArray(res?.related)?res.related:[]).filter(ok).map(q=>q.map(Number));S.relOf=new Set(S.rel.flat());
-  const ov=(Array.isArray(res?.overlap)?res.overlap:[]).find(ok);if(!ov)return;
-  const [a,c]=ov.map(id=>S.live.get(+id));const n=innerWidth<=640?14:22,cut=x=>x.length>n?x.slice(0,n-1).trimEnd()+"…":x;toast(`“${cut(a.text)}” and “${cut(c.text)}” overlap`);const u=document.createElement("button");u.textContent="Merge";
-  u.onclick=()=>{$("toast").hidden=true;if(S.live.has(a.id)&&S.live.has(c.id))merge(a,c)};$("toast").append(u);clearTimeout(toastT);toastT=setTimeout(()=>$("toast").hidden=true,9000)}
-// a full board stays readable: past 25 main circles (14 on phone) the oldest childless ideas tuck into their parent as satellites; drag one out to free it
-function tidy(){if(board.clientWidth<600)return; // phone already stops at "board is full"; orbits need room it lacks
-  const cap=25,L=[...S.live.values()].filter(b=>!b.root&&b.host==null);let n=L.length-cap,done=0;
-  for(const b of L.sort((x,y)=>x.id-y.id)){if(n<=0)break;const p=liveParent(b);
-    if(b.gold||b.angle==="mine"||b.waiting||b.drag||!p||p.root||p.host!=null||[...S.live.values()].some(k=>k.parent===b.id||k.host===b.id))continue;
-    b.host=p.id;b.el?.classList.add("kid");n--;done++}
-  if(done)toast(`Tucked ${done} older idea${done>1?"s":""} into ${done>1?"their":"its"} parent to make room. Drag one out to free it.`)}
-function magnet(b){let fx=0,fy=0;if(!S.relOf?.has(b.id)||b.gold||b.host!=null)return [0,0];
-  for(const [i,j] of S.rel){const o=S.live.get(i===b.id?j:j===b.id?i:-1);if(!o||o.gold||o.host!=null)continue;
-    const dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy)||1,want=cr(b)+cr(o)+gap();if(d>want){fx+=dx/d*(d-want)*4;fy+=dy/d*(d-want)*4}}
-  return [fx,fy]}
+  b.life=1;start();stats()}
 function trash(b,s0=1){
   b.dead=true;S.live.delete(b.id);const el=b.el;b.el=null;el.style.pointerEvents="none";
   const t=bin();stats();
@@ -716,13 +739,13 @@ async function expand(b,label){
   for(const o of S.live.values()){if(o.root||o.gold||o===b||isAnc(o,b)||isAnc(b,o)||nearGold(o))continue;o.life=Math.max(.02,o.life-.12)}
   let a=S.all.get(b.parent);while(a){if(!a.dead)a.life=Math.max(a.life,.9);a=S.all.get(a.parent)}
   if(paid())prefetch(kids); // paid only: get the next level ready before the next tap
-  tidy();stats();if(paid())relate();
+  stats();
 }
 
 function reset(text,id){
   for(const b of S.live.values())b.el?.remove();
   S.all.clear();S.live.clear();S.example=false;S.started=false;$("demoBtn").hidden=true;
-  $("note").innerHTML=(matchMedia("(hover:none)").matches?"Tap a circle for open, grow, lock and trash, or double tap to open it.":"Hover a circle for open, grow, lock and trash, or double click to open it.")+" Drag one onto another to attach or merge.";
+  $("note").innerHTML=(matchMedia("(hover:none)").matches?"Tap a circle for open, grow, lock and trash, or double tap to open it.":"Hover a circle for open, grow, lock and trash, or double click to open it.")+" Drag one onto another to attach it, or hold it there until the ring closes to fuse them.";
   const sen=$("sentence");sen.textContent=/[.!?]$/.test(text)?text:text+".";sen.hidden=false;$("note").classList.add("hint");
   const r=make(text,null,null,{root:true,id});return r;
 }
@@ -763,9 +786,7 @@ function frame(t){
   for(const b of live){
     if(b.root){b.x=0;b.y=-H+top-radius(b)+8;continue}
     if(b.host!=null)continue; // satellites are placed on their orbit below
-    if(b.drag||b.pin>t||mobility(b,t)<1){b.vx=b.vy=0; // settled circles stay put; only an overlap or the magnet can move them
-      if(!b.drag&&!(b.pin>t)&&S.relOf?.has(b.id)){const [mx,my]=magnet(b),r=cr(b),k=Math.min(.012,7/(Math.hypot(mx,my)||1));b.vx=mx*k;b.vy=my*k;b.x+=b.vx;b.y+=b.vy;b.x=Math.max(-W+r+4,Math.min(W-r-4,b.x));b.y=Math.max(-H+r+top+gt+10,Math.min(H-r-BOT,b.y))}
-      continue}
+    if(b.drag||b.pin>t||mobility(b,t)<1){b.vx=b.vy=0;continue} // settled circles stay put; only an overlap can move them
     const r=cr(b),p=liveParent(b);let fx=0,fy=0;
     if(b.gold){b.goldTY=-H+top+10+(b.goldY||0);fy=Math.max(-4000,Math.min(4000,(b.goldTY-b.y)*60));fx=Math.max(-4000,Math.min(4000,((b.goldX||0)-b.x)*60));b.vx*=.8}else{ // locked circles settle into their row at the top; everything else spreads below them
     // spread-to-fill layout: every pair repels by L²/d, each circle is pulled to its parent by d²/L, so the map spreads over the whole board
@@ -777,7 +798,7 @@ function frame(t){
     if(b.life<.55){const d=Math.hypot(b.x,b.y)||1;fx+=b.x/d*(.55-b.life)*140;fy+=b.y/d*(.55-b.life)*140}
     }
     if(!reduced&&!b.gold){fx+=Math.sin(t/900+b.id)*6;fy+=Math.cos(t/1100+b.id*1.7)*6}
-    const mob=mobility(b,t);fx*=mob;fy*=mob;if(!b.gold){const [mx,my]=magnet(b);fx+=mx;fy+=my} // locked ideas keep their seat; settled circles are heavy: new ideas make room, old ones stay put
+    const mob=mobility(b,t);fx*=mob;fy*=mob; // locked ideas keep their seat; settled circles are heavy: new ideas make room, old ones stay put
     const fm=Math.hypot(fx,fy),cap=4000;if(fm>cap){fx*=cap/fm;fy*=cap/fm}
     b.vx=(b.vx+fx*dt)*.9;b.vy=(b.vy+fy*dt)*.9;b.x+=b.vx*dt*8;b.y+=b.vy*dt*8;
     b.x=Math.max(-W+r+4,Math.min(W-r-4,b.x));b.y=Math.max(-H+r+top+(b.gold?0:gt)+10,Math.min(H-r-BOT,b.y));
@@ -823,6 +844,7 @@ function renderSim(text,gold){
   const ing=document.createElement("div");ing.className="ingredients";
   gold.forEach(g=>{const s=document.createElement("span");s.textContent=g;ing.append(s)});out.append(ing);
   const card=document.createElement("div");card.className="plan";out.append(card);
+  {const rc=document.createElement("p");rc.className="rcpt";const n=[...S.live.values()].filter(b=>!b.root).length,ms=S.took||(S.t0?Date.now()-S.t0:0);rc.textContent=`${n} ideas · ${gold.length} locked`+(ms?` · ${inWords(ms)}`:"");card.append(rc)}
   let sec=null,ul=null;
   const open=h=>{sec=document.createElement("section");const k=h.toLowerCase();sec.className=k.startsWith("concept")?"lead wide":/next|risk/.test(k)?"wide":"";
     const e=document.createElement("h3");e.textContent=h;sec.append(e);card.append(sec)};
@@ -937,8 +959,8 @@ function mzRain(on){const ac=mz.ac;if(mz.rain){const r=mz.rain;mz.rain=null;r.g.
   if(!on)return;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=mz.noise;s.loop=true;f.type="highpass";f.frequency.value=900;g.gain.value=0;g.gain.setTargetAtTime(.35,ac.currentTime,1);s.connect(f).connect(g).connect(mz.out);s.start();mz.rain={s,g}}
 function mzPlay(mood){mzInit();mz.ac.resume();mz.mood=mood;mz.beat=0;mz.next=mz.ac.currentTime+.05;mzRain(MOODS[mood]?.rain);clearInterval(mz.tick);if(mood)mz.tick=setInterval(mzStep,100)}
 // reactions: a new idea chimes, attaching adds a rising layer, Grow swells
-function mzFx(k){if(!mz.mood||!mz.ac)return;const ac=mz.ac,t=ac.currentTime+.01,r=MOODS[mz.mood].root;
-  if(k==="idea"){if(t-mz.last<.15)return;mz.last=t;tone(hz(r+24+[0,4,7,12][Math.random()*4|0]),t,1.4,{vol:.06,att:.005});tone(hz(r+36),t,.8,{vol:.02,att:.005})}
+function mzFx(k,ty){if(!mz.mood||!mz.ac)return;const ac=mz.ac,t=ac.currentTime+.01,r=MOODS[mz.mood].root;
+  if(k==="idea"){if(t-mz.last<.15)return;mz.last=t;tone(hz(r+24+[0,4,7,11][Math.max(0,TYPES.indexOf(ty))]),t,1.4,{vol:.06,att:.005});tone(hz(r+36),t,.8,{vol:.02,att:.005})}
   if(k==="attach"){tone(hz(r+12),t,.6,{wave:"triangle",vol:.07});tone(hz(r+19),t+.12,.9,{wave:"triangle",vol:.07})}
   if(k==="grow"){const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type="sawtooth";o.frequency.value=hz(r);f.frequency.setValueAtTime(200,t);f.frequency.exponentialRampToValueAtTime(3000,t+1.2);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+1);g.gain.exponentialRampToValueAtTime(1e-4,t+2.2);o.connect(f).connect(g).connect(mz.out);o.start(t);o.stop(t+2.3)}}
@@ -950,7 +972,13 @@ $("closeBtn").onclick=()=>$("sheet").hidden=true;
 $("copyBtn").onclick=async()=>{const t=($("simOut").querySelector(".siteout")||$("simOut")).innerText;try{await navigator.clipboard.writeText(t);toast("Copied")}catch{const r=document.createRange();r.selectNodeContents($("simOut"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Selected. Press Cmd+C to copy.")}};
 
 stats();requestAnimationFrame(frame);
-$("seed").focus();
+$("seed").focus();if(S.rootId==null)$("vseed").focus();
+$("void").onsubmit=e=>{e.preventDefault();const v=$("vseed").value.trim();if(!v)return;$("seed").value=v;$("seedForm").requestSubmit()};
+$("void").querySelector(".vchips").onclick=e=>{const b=e.target.closest("button");if(b){$("vseed").value=b.textContent;$("vseed").focus()}};
+const theme=()=>{document.documentElement.dataset.theme=CFG.paper?"paper":"";$("themeBtn").setAttribute("aria-pressed",!!CFG.paper)};
+$("themeBtn").onclick=()=>{CFG.paper=!CFG.paper;saveCfg();theme()};theme();
+$("replayBtn").onclick=()=>{const L=[...S.live.values()].filter(b=>!b.root&&b.el).sort((x,y)=>x.id-y.id),step=Math.min(220,6000/Math.max(1,L.length)); // replay: ideas reappear in the order they were born
+  if(reduced)return;L.forEach((b,i)=>{b.el.animate([{opacity:0,scale:.3},{opacity:1,scale:1}],{duration:450,delay:i*step,fill:"backwards",easing:"cubic-bezier(.2,.8,.3,1)"});setTimeout(()=>mzFx("idea",b.type),i*step)})};
 // settings: only the fade switch lives here now, next to Your boards
 function saveCfg(){try{localStorage.setItem("bs-cfg",JSON.stringify(CFG))}catch{}}
 $("fadeOn").checked=CFG.fade;
@@ -1152,7 +1180,7 @@ const TAP=matchMedia("(hover:none)").matches,TF={},TOUR=[
   {t:"Add your own idea",x:"Tap + Your idea, type an idea of your own and press Add. It joins the board as a bubble.",el:"#addBtn",ok:()=>TF.mine},
   {t:TAP?"Tap a circle":"Hover a circle",x:`${TAP?"Tap":"Hover"} any idea to see what you can do: Open, Grow more ideas from it, Lock it, or Trash it.`,el:".bub:not(.root)",top:1,ok:()=>TF.peek},
   {t:"Lock what you like",x:"Press Lock on an idea you like. Locked and attached ideas stay; the rest fade away after about 3 minutes.",el:".bub:not(.root):not(.gold)",top:1,ok:()=>[...S.live.values()].some(b=>b.gold)},
-  {t:"Merge two ideas",x:"Drag one circle onto another, then pick Merge to combine them, or Attach to keep one as a satellite.",el:".bub:not(.root)",top:1,ok:()=>TF.drop},
+  {t:"Attach or fuse",x:"Drag one circle onto another to attach it as a satellite. Hold it there until the ring closes, then let go to fuse them. You see the fused idea before anything changes.",el:".bub:not(.root)",top:1,ok:()=>TF.drop},
   {t:"Simulate the idea",x:"Press Simulate idea, pick the ideas that matter most, and get a one-page plan. A simulation is final.",el:"#simBtn"},
   {t:"Pitch it to the board",x:"Then press Pitch to board. A panel of AI experts scores it out of 10 and says why.",el:"#pitchBtn"}];
 document.addEventListener("pointerover",e=>{if(e.target.closest?.(".bub"))TF.peek=true});
