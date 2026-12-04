@@ -65,8 +65,8 @@ body:not(.paid) #outBar .pro::after,body:not(.paid) #musPop .pro::after{content:
 .vtime{position:absolute;left:0;right:0;top:500px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .vtime button{all:unset;cursor:pointer;font:12px "Space Mono",monospace;letter-spacing:.08em;padding:7px 14px;border-radius:999px;border:1px solid var(--dim);color:var(--mut)}
 .vtime button[aria-pressed=true]{border-color:var(--fg);color:var(--fg)}.vtime button:focus-visible{outline:2px solid var(--fg)}
-#void #vTpl{top:552px}#void .vstreak{top:600px}
-@media(max-width:700px){.vtime{top:calc(34% + 128px);padding:0 16px}#void #vTpl{top:calc(34% + 214px)}#void .vstreak{top:calc(34% + 290px)}}
+#void #vTpl{top:552px}#void .vstreak{top:600px}body #demoBtn{top:644px}
+@media(max-width:700px){.vtime{top:calc(34% + 128px);padding:0 16px}#void #vTpl{top:calc(34% + 214px)}#void .vstreak{top:calc(34% + 354px)}body #demoBtn{top:calc(34% + 384px)}}
 #tRing{position:fixed;z-index:3;pointer-events:none;display:none;overflow:visible;filter:drop-shadow(0 0 5px var(--w))}
 #tRing circle{fill:none;stroke:var(--w);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .3s linear}
 #hud .rail .tbtn{font:600 9px/1.15 "Space Mono",monospace;letter-spacing:.06em;text-align:center}#hud .rail .tbtn[hidden]{display:none}
