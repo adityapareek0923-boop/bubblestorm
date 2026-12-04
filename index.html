@@ -1,4 +1,102 @@
-<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://vjhuzpharcpxajvagjpg.supabase.co https://api.pwnedpasswords.com wss://vjhuzpharcpxajvagjpg.supabase.co data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://vjhuzpharcpxajvagjpg.supabase.co https://api.pwnedpasswords.com wss://vjhuzpharcpxajvagjpg.supabase.co data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+.lgate{position:fixed;inset:0;z-index:60;overflow:auto;background:var(--bg);color:var(--fg);padding:24px 16px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.lgate[hidden]{display:none}
+.lnav{width:100%;max-width:960px;display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.14em}
+.lgate h1{font-size:clamp(30px,6vw,56px);line-height:1.05;margin:24px 0 0;max-width:15ch;font-weight:700;letter-spacing:-.02em}
+.lsub{max-width:52ch;color:var(--mut);margin:0;font-size:17px;line-height:1.45}
+#lAnim{width:min(860px,100%);height:min(46vh,380px);flex:none}
+#hAnim{width:100%;height:190px;display:block;margin:8px 0}
+.lbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.lproof{color:var(--mut);font-size:14px;margin:0}
+.lplans{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(640px,100%);text-align:left;margin-top:8px}
+.lplans>div{border:1px solid var(--dim);border-radius:14px;padding:16px}.lplans .pro{border-color:var(--fg)}
+.lplans h3{margin:0;font-size:16px}.lplans small{color:var(--mut)}.lplans ul{margin:10px 0 0;padding-left:18px;line-height:1.7;font-size:14px}
+.lfoot{font-size:12px;color:var(--mut);margin-top:18px}.lfoot a{color:inherit}
+@media(max-width:560px){.lplans{grid-template-columns:1fr}}
+.sfor{color:var(--mut);margin:4px 0 8px;font-size:14px}
+.consent{display:flex!important;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.4;color:var(--mut);text-align:left}
+.consent input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--fg)}.consent a{color:var(--fg)}
+.soc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 2px}.soc .btn{font-size:13px}
+.sskip{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+#rateBox{border:1px solid var(--dim);border-radius:12px;padding:10px 12px;margin:8px 0}#rateBox p{margin:0 0 6px;font-size:14px}
+#rateBox .rate{display:flex;gap:6px}#rateBox .rate button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;border:1px solid var(--dim);display:grid;place-items:center}
+#rateBox .rate button:hover:not(:disabled),#rateBox .rate button:focus-visible{border-color:var(--fg)}#rateBox small a{color:var(--fg)}
+.vtpl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0;align-items:center}
+.vtpl small{color:var(--mut);font-size:12px}
+.vtpl button{all:unset;cursor:pointer;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--dim)}
+.vtpl button:hover,.vtpl button:focus-visible{border-color:var(--fg)}
+.vstreak{color:var(--mut);font-size:13px;margin:10px 0 0}
+#void #vTpl{position:absolute;left:0;right:0;top:500px}#void .vstreak{position:absolute;left:0;right:0;top:548px;text-align:center;font:12px "Space Mono",monospace}
+@media(max-width:700px){#void #vTpl{top:calc(34% + 120px);padding:0 16px}#void .vstreak{top:calc(34% + 200px);padding:0 16px}}
+#void #vInvite{all:unset;position:absolute;right:44px;bottom:42px;cursor:pointer;font:12px "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--fg)}#void #vInvite:hover,#void #vInvite:focus-visible{text-decoration:underline}
+@media(max-width:700px){#void #vInvite{right:16px;bottom:64px}}
+.ghost{position:fixed;left:50%;top:50%;translate:-50% -50%;font-size:28px;font-weight:700;pointer-events:none;z-index:40;color:var(--fg);white-space:nowrap}
+@keyframes bshim{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--fg) 0%,transparent)}50%{box-shadow:0 0 22px 4px color-mix(in srgb,var(--fg) 22%,transparent)}}
+.bub.loading{animation:bshim 1.2s ease-in-out infinite;border-radius:50%}
+@media(prefers-reduced-motion:reduce){.bub.loading{animation:none}}
+@media(max-width:640px){#orbit button{min-width:48px;min-height:48px}}
+#grLeft{color:var(--mut)}
+#upCard{position:fixed;left:50%;bottom:96px;translate:-50% 0;z-index:35;background:var(--bg);border:1px solid var(--fg);border-radius:16px;padding:16px;width:min(380px,calc(100% - 32px));display:grid;gap:10px;text-align:center}
+#upCard[hidden]{display:none}#upCard p{margin:0;font-size:15px;line-height:1.4}
+#mCancel{position:fixed;left:50%;top:18px;translate:-50% 0;z-index:34;all:unset;position:fixed;left:50%;top:18px;translate:-50% 0;z-index:34;cursor:pointer;padding:9px 16px;border-radius:999px;border:1px solid var(--fg);background:var(--bg);color:var(--fg);font-size:14px}
+#mCancel[hidden]{display:none}
+#fuseBA{display:block;color:var(--mut);font-size:13px;margin-bottom:6px}
+#outBar{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:12;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 140px)}
+#outBar[hidden]{display:none}body:not(.storm) #outBar{display:none}
+#outBar button{all:unset;cursor:pointer;font-size:12.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--dim);background:var(--bg);color:var(--fg)}
+#outBar button:hover,#outBar button:focus-visible{border-color:var(--fg)}
+body:not(.paid) #outBar .pro::after,body:not(.paid) #musPop .pro::after{content:" · PRO";color:var(--mut);font-size:.85em}
+#sharePop small{color:var(--mut);font-size:12px}
+#shareOut{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);display:grid;place-items:center;padding:16px}
+#shareOut[hidden]{display:none}
+.sobox{display:grid;gap:12px;justify-items:center}.sobox img,.sobox video{max-height:72vh;max-width:min(420px,90vw);border-radius:14px;border:1px solid var(--dim)}
+.sorow{display:flex;gap:8px;align-items:center}
+#hud .tll #vidBtn{left:auto;right:0;top:-22px}@media(max-width:420px){html body #hud .tll{letter-spacing:.04em;font-size:10px}}
+.ftable table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}.ftable th,.ftable td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--dim)}
+.ftable th{color:var(--mut);font-weight:500}.ftable a{color:var(--fg)}
+#boardList li{display:flex;align-items:center;gap:6px}#boardList li[hidden]{display:none}#boardList li>button:first-child{flex:1}
+.bthumb{width:40px;height:40px;flex:none;margin-right:8px;vertical-align:middle}
+.bpin{all:unset;cursor:pointer;font-size:11px;color:var(--mut);padding:4px 6px}.bpin[aria-pressed=true]{color:var(--fg)}
+#bSearch{width:100%;box-sizing:border-box;margin:6px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--dim);background:transparent;color:var(--fg)}
+@media print{#hud,#outBar,#toast,#orbit,.rail,#upCard,#vInvite{display:none!important}}
+</style>
+<style>
+#void .big{transition:filter .5s}#void .big.fog{filter:blur(4px)}
+.vtime{position:absolute;left:0;right:0;top:500px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.vtime button{all:unset;cursor:pointer;font:12px "Space Mono",monospace;letter-spacing:.08em;padding:7px 14px;border-radius:999px;border:1px solid var(--dim);color:var(--mut)}
+.vtime button[aria-pressed=true]{border-color:var(--fg);color:var(--fg)}.vtime button:focus-visible{outline:2px solid var(--fg)}
+#void #vTpl{top:552px}#void .vstreak{top:600px}
+@media(max-width:700px){.vtime{top:calc(34% + 128px);padding:0 16px}#void #vTpl{top:calc(34% + 214px)}#void .vstreak{top:calc(34% + 290px)}}
+#tRing{position:fixed;z-index:3;pointer-events:none;display:none;overflow:visible;filter:drop-shadow(0 0 5px var(--w))}
+#tRing circle{fill:none;stroke:var(--w);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .3s linear}
+#hud .rail .tbtn{font:600 9px/1.15 "Space Mono",monospace;letter-spacing:.06em;text-align:center}#hud .rail .tbtn[hidden]{display:none}
+.bub.faded{opacity:.18!important;transition:opacity 1.2s}
+@keyframes lglow{0%,100%{box-shadow:0 0 18px 4px color-mix(in srgb,var(--w) 55%,transparent)}50%{box-shadow:0 0 40px 12px color-mix(in srgb,var(--w) 70%,transparent)}}
+.bub.landed{animation:lglow 1.6s ease-in-out infinite;border-radius:50%}
+#simx{position:fixed;inset:0;z-index:29;background:var(--bg);color:var(--fg);display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,1.5fr);gap:32px;align-items:center;padding:40px clamp(16px,5vw,64px);overflow:auto}
+#simx[hidden]{display:none}
+.sxl{display:grid;justify-items:center;gap:12px;text-align:center}.sxl small{color:var(--mut);font-size:13px}
+@keyframes sxin{from{translate:30vw 0;opacity:.3}to{translate:0 0;opacity:1}}
+.sxb{width:min(240px,60vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;padding:28px;box-sizing:border-box;text-align:center;font-weight:700;font-size:20px;line-height:1.2;
+  border:2px solid var(--w);background:color-mix(in srgb,var(--w) 14%,transparent);box-shadow:0 0 36px 6px color-mix(in srgb,var(--w) 45%,transparent);animation:sxin .9s cubic-bezier(.2,.8,.3,1)}
+.sxr h2{margin:0 0 12px;font-size:15px;letter-spacing:.18em;text-transform:uppercase;font-family:"Space Mono",monospace;color:var(--mut)}
+.sxcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:40px}
+.sxc{border:1px solid var(--dim);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 8px;perspective:600px}
+.sxc b{font-size:14px}.sxc i{font-style:normal;font:700 14px "Space Mono",monospace}.sxc p{grid-column:1/-1;margin:0;font-size:13px;color:var(--mut);line-height:1.35}
+.sxc .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--dim);position:relative;overflow:hidden}
+.sxc .bar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--col);border-radius:3px}
+@keyframes flip{from{transform:rotateY(90deg);opacity:0}to{transform:none;opacity:1}}.sxc.flip{animation:flip .55s both}
+.sxodds{display:flex;align-items:baseline;gap:12px;margin:22px 0 6px}.sxodds b{font:700 clamp(40px,7vw,64px)/1 Inter,sans-serif;letter-spacing:-.02em}.sxodds span{color:var(--mut)}
+.sxwhy{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0 18px}.sxwhy li{border:1px solid var(--dim);border-radius:999px;padding:5px 12px;font-size:13px}
+.sxbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sxleft{display:block;color:var(--mut);font-size:12px;margin-top:10px}
+.sxpast{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.sxp{border:1px solid var(--dim);border-radius:10px;padding:8px 10px;font-size:12px;display:grid;gap:2px;max-width:220px}.sxp span{color:var(--mut)}
+@media(max-width:760px){#simx{grid-template-columns:1fr;align-items:start;gap:18px;padding:24px 16px}.sxb{width:150px;font-size:15px;padding:18px}.sxcards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sxb,.sxc.flip,.bub.landed{animation:none}}
+.soc{grid-template-columns:1fr}
+#simx .linkbtn{all:unset;cursor:pointer;color:var(--mut);font:13px "Space Mono",monospace;text-decoration:underline;text-underline-offset:3px;padding:10px 6px}#simx .linkbtn:focus-visible{outline:2px solid var(--fg)}
+@media print{#tRing,#simx{display:none!important}}
+</style>
+</head><body>
 <title>Bubblestorm</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -506,14 +604,89 @@ body:has(#sheet[data-mode=plan]:not([hidden])) #toast{left:auto;right:44px;top:6
  #toast,#toast:not(:has(button)){left:16px;bottom:104px;width:auto;right:16px;max-width:none}
  #void .vhud{right:16px;top:20px}#void .big{font-size:44px;top:34%}#void .vsub{top:calc(34% + 64px);font-size:13px;padding:0 16px}#vseed{top:calc(34% - 10px);height:70px}
  #vMeter,#void .vamb{display:none}#void .legend{bottom:20px;gap:8px 16px;font-size:10px}#void .legend .lf{flex:1 1 100%;text-align:center}}
+
+/* r15: session time top left, a rail of music, add and settings on the right, a music bar along the bottom */
+body.storm #hud .hb{display:none}
+#hud .hses{left:44px;top:30px;display:flex;align-items:baseline;gap:12px;font-size:12px}
+body:not(.storm) #hud .hses,body:not(.storm) #hud .rail{display:none}
+#hud .hses b{font-size:30px;letter-spacing:.04em;color:var(--fg)}
+#hud .hs{top:74px;text-transform:none;letter-spacing:.04em;font-size:13px}
+#hud .rail{right:44px;top:30px;display:flex;flex-direction:column;gap:12px}
+#hud .rail button{all:unset;box-sizing:border-box;width:46px;height:46px;border-radius:50%;border:1px solid var(--dim);display:grid;place-items:center;color:var(--fg);cursor:pointer;background:var(--bg)}
+#hud .rail button:hover,#hud .rail button:focus-visible,#hud .rail button[aria-expanded=true]{border-color:var(--fg);background:color-mix(in srgb,var(--fg) 10%,var(--bg))}
+#hud .rail svg{width:20px;height:20px}
+body:not(.storm) #hud .rail,body:not(.storm) #hud .pop,body.fusing #hud .rail,body.fusing #hud .pop,body.fusing #hud .hses{display:none}
+#hud .pop{right:104px;top:30px;width:300px;box-sizing:border-box;padding:18px;border:1px solid var(--dim);border-radius:16px;background:var(--bg);color:var(--fg);pointer-events:auto;text-transform:none;letter-spacing:0;font:13px/1.5 "Space Mono",monospace;box-shadow:0 24px 60px rgba(0,0,0,.45);z-index:20}
+#hud .pop[hidden]{display:none}
+#hud .pop h4{margin:0 0 12px;font:700 12px "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+#hud .pop small{display:block;margin-top:12px;color:var(--mut);font-size:12px}
+#hud .pop .chips{display:flex;flex-wrap:wrap;gap:8px}
+#hud .pop .chips button,#hud .pop .prow button,#hud .pop form button{all:unset;cursor:pointer;border:1px solid var(--dim);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--mut)}
+#hud .pop .chips button[aria-pressed=true],#hud .pop .prow button[aria-pressed=true]{border-color:var(--fg);color:var(--fg);background:color-mix(in srgb,var(--fg) 12%,transparent)}
+#hud .pop button:hover,#hud .pop button:focus-visible{border-color:var(--fg);color:var(--fg)}
+#hud .pop .prow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;color:var(--mut)}
+#hud .pop input[type=range]{flex:1;accent-color:var(--fg)}
+#hud .pop dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--dim)}
+#hud .pop dt{color:var(--mut)}#hud .pop dd{margin:0;text-align:right;color:var(--fg)}
+#hud .pop form{display:flex;gap:8px}
+#hud .pop form input{flex:1;min-width:0;background:none;border:1px solid var(--dim);border-radius:10px;color:var(--fg);font:14px "Space Mono",monospace;padding:8px 10px}
+#hud .pop form input:focus{outline:none;border-color:var(--fg)}
+#hud .pop form button{color:var(--fg);border-color:var(--fg);border-radius:10px;padding:8px 14px}
+#hud .tll{bottom:70px}#hud .tll span{color:var(--mut)}
+/* Settings, laid out like the iPhone's */
+#acctPage:not([hidden]){display:block;overflow:auto;background:var(--bg);color:var(--fg);text-align:left;padding:0}
+#acctPage .sbody{max-width:620px;margin:0 auto;padding:28px 20px 80px;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
+#acctPage .snav{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+#acctPage .snav h2{margin:0;font:800 32px/1.1 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;color:var(--fg)}
+#acctPage #aClose{all:unset;cursor:pointer;font-weight:600;font-size:17px;color:var(--c);padding:6px 4px}
+#acctPage #aClose:focus-visible{outline:2px solid var(--c);border-radius:6px}
+#acctPage #aMsg{margin:8px 0 0;max-width:none;font-size:14px}
+#acctPage h3{margin:26px 16px 8px;font:500 13px/1 inherit;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+#acctPage .sgrp{background:color-mix(in srgb,var(--fg) 7%,var(--bg));border-radius:14px;overflow:hidden;margin:0;padding:0;list-style:none;width:auto}
+#acctPage .sgrp[hidden],#acctPage.guest .sacc{display:none}
+#acctPage .srow{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 16px;font:inherit;color:var(--fg);cursor:pointer}
+#acctPage .srow+.srow,#acctPage #boardList li+li,#acctPage #boardList+.srow{border-top:1px solid color-mix(in srgb,var(--fg) 10%,transparent)}
+#acctPage button.srow:hover,#acctPage button.srow:focus-visible{background:color-mix(in srgb,var(--fg) 6%,transparent)}
+#acctPage .srow i{font-style:normal;color:var(--mut);font-size:20px}
+#acctPage .srow select{max-width:180px;min-height:34px}
+#acctPage .srow input[type=range]{width:180px;accent-color:var(--c)}
+#acctPage .sout{color:var(--p);justify-content:center;font-weight:600}
+#acctPage .sprof{display:flex;align-items:center;gap:14px;padding:16px;margin-top:18px}
+#acctPage #aAv{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--c);color:#fff;font:700 24px/1 inherit}
+#acctPage .sprof b{display:block;font-size:19px}#acctPage .sprof small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+#acctPage .plan{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;border:0;flex-wrap:wrap}
+#acctPage .plan small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+#acctPage .aform{width:auto;padding:16px;gap:14px}
+#acctPage .aform label{color:var(--mut)}
+#acctPage .aform input,#acctPage .aform select{background:var(--bg);color:var(--fg);border-color:color-mix(in srgb,var(--fg) 18%,transparent)}
+#acctPage .seg{display:inline-flex;padding:2px;border-radius:9px;background:color-mix(in srgb,var(--fg) 10%,transparent)}
+#acctPage .seg button{all:unset;cursor:pointer;padding:5px 16px;border-radius:7px;font-size:14px;color:var(--fg)}
+#acctPage .seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#acctPage .seg button:focus-visible{outline:2px solid var(--c)}
+#acctPage #boardList{margin:0;padding:0;list-style:none}
+#acctPage #boardList button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:8px 16px;cursor:pointer}
+#acctPage #boardList button:hover,#acctPage #boardList button:focus-visible{background:color-mix(in srgb,var(--fg) 6%,transparent)}
+#acctPage #boardList button[aria-current=true] span::after{content:"  · open";color:var(--mut)}
+#acctPage #boardList small{color:var(--mut)}#acctPage #boardList .acct{padding:14px 16px;color:var(--mut);font-size:14px}
+/* sign-up: the opening question sits beside the form */
+#signin .sbrew{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(560px,100%)}
+#signin .sbrew .big{margin:0;font:900 clamp(34px,5vw,64px)/1.05 Doto,"Space Mono",monospace;color:var(--ink);text-align:center;overflow-wrap:anywhere}
+#signin .sbrew .cur{display:inline-block;width:.48em;height:.8em;background:currentColor;margin-left:.1em;vertical-align:-.04em;animation:cur 1.1s steps(2,jump-none) infinite}
+#signin .sbrew input{width:100%;box-sizing:border-box;min-height:48px;font:16px var(--ui);padding:0 16px;border:1px solid var(--graphite);border-radius:12px;background:var(--board);color:var(--ink);text-align:center}
+#signin .sbrew input:focus{outline:none;border-color:var(--ink)}
+#signin .sbrew small{color:var(--soft);font:13px var(--ui)}
+#signin{overflow-y:auto;justify-content:safe center}
+@media (min-width:1000px){#signin{padding-left:50vw}#signin .wmark{font-size:64px}#signin .sbrew{position:fixed;left:0;top:0;bottom:0;width:50vw;justify-content:center;padding:0 5vw;box-sizing:border-box;border-right:1px solid var(--rule)}}
+@media (max-width:700px){#hud .hses{left:16px;top:14px}#hud .hses b{font-size:22px}#hud .hs{left:16px;top:50px;max-width:calc(100% - 90px)}#hud .rail{right:16px;top:14px;gap:8px}#hud .rail button{width:40px;height:40px}
+ #hud .pop{right:16px;left:16px;top:auto;bottom:120px;width:auto}#hud .tll{bottom:60px}#signin .wmark{font-size:40px}#signin .sbrew .big{font-size:34px}}
 </style>
 
 <div id="welcome" class="gate" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="wTitle">Bubblestorm</h1></div><p>Type one idea. Watch it branch into a board you can grow, question, and stress-test.</p><button class="btn primary" id="wGo" type="button">Get started</button></div>
-<div id="signin" class="gate" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="sTitle">Bubblestorm</h1></div><div class="atabs" id="sTabs" role="tablist"><button type="button" role="tab" id="tUp" aria-selected="true">Create account</button><button type="button" role="tab" id="tIn" aria-selected="false">Sign in</button></div><p id="sMsg" aria-live="polite"></p><form id="upForm" class="aform"><label>Full name<input id="uName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="uEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="uPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="uPass" aria-label="Show password">Show</button></div></label><label>What do you brainstorm for?<select id="uPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="uRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><button class="btn primary" type="submit" id="uGo">Create account</button><small>We email you a 6-digit code to confirm. You can change any of this later in Settings.</small></form><form id="codeForm" class="aform" hidden><label>6-digit code<input id="cCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000" data-msg="Enter the 6-digit code from the email." required></label><small class="lhint" id="cTo"></small><button class="btn primary" type="submit" id="cGo">Verify and continue</button><div class="arow"><button type="button" class="linkbtn" id="cResend">Resend code</button><button type="button" class="linkbtn" id="cBack">Change email</button></div></form><form id="inForm" class="aform" hidden><label>Email<input id="iEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="iPass" type="password" autocomplete="current-password" maxlength="72" required><button type="button" data-show="iPass" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="iGo">Sign in</button><button type="button" class="linkbtn" id="iForgot">Forgot password?</button></form><form id="pwForm" class="aform" hidden><label>New password<div class="pw"><input id="pNew" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="pNew" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="pGo">Save password</button></form><button type="button" class="linkbtn" id="sSkip">Not now</button></div>
+<div id="signin" class="gate" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden><div class="sbrew"><h2 class="big" aria-hidden="true"><span id="sEcho">What's brewing?</span><span class="cur"></span></h2><input id="sBrew" maxlength="200" autocomplete="off" placeholder="Your idea in one sentence" aria-label="What's brewing? Your idea in one sentence"><small>Type it now. Your storm starts as soon as you're in.</small></div><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1 id="sTitle">Bubblestorm</h1></div><div class="atabs" id="sTabs" role="tablist"><button type="button" role="tab" id="tUp" aria-selected="true">Create account</button><button type="button" role="tab" id="tIn" aria-selected="false">Sign in</button></div><p id="sMsg" aria-live="polite"></p><form id="upForm" class="aform"><label>Full name<input id="uName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="uEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="uPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="uPass" aria-label="Show password">Show</button></div></label><label>What do you brainstorm for?<select id="uPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="uRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><button class="btn primary" type="submit" id="uGo">Create account</button><small>We email you a 6-digit code to confirm. You can change any of this later in Settings.</small></form><form id="codeForm" class="aform" hidden><label>6-digit code<input id="cCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000" data-msg="Enter the 6-digit code from the email." required></label><small class="lhint" id="cTo"></small><button class="btn primary" type="submit" id="cGo">Verify and continue</button><div class="arow"><button type="button" class="linkbtn" id="cResend">Resend code</button><button type="button" class="linkbtn" id="cBack">Change email</button></div></form><form id="inForm" class="aform" hidden><label>Email<input id="iEmail" type="email" autocomplete="email" required></label><label>Password<div class="pw"><input id="iPass" type="password" autocomplete="current-password" maxlength="72" required><button type="button" data-show="iPass" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="iGo">Sign in</button><button type="button" class="linkbtn" id="iForgot">Forgot password?</button></form><form id="pwForm" class="aform" hidden><label>New password<div class="pw"><input id="pNew" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required><button type="button" data-show="pNew" aria-label="Show password">Show</button></div></label><button class="btn primary" type="submit" id="pGo">Save password</button></form><button type="button" class="linkbtn" id="sSkip">Not now</button></div>
 <div id="hello" class="gate" role="dialog" aria-modal="true" aria-labelledby="hTitle" hidden><div class="wmark"><svg class="wdots" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><h1>Bubblestorm</h1></div><h2 class="gtitle" id="hTitle">Welcome</h2><p>Your account is ready. Take a quick hands-on tour, then keep brainstorming.</p><div class="hbtns"><button class="btn primary" id="hTour" type="button">Take the tour</button><button class="linkbtn" id="hGo" type="button">Skip, start brainstorming</button></div></div>
 <div id="tour" role="dialog" aria-labelledby="tTitle" hidden><span class="tarr" aria-hidden="true"></span><p class="tstep" id="tStep"></p><h2 id="tTitle"></h2><p id="tText"></p><div class="trow"><button type="button" class="linkbtn" id="tSkip">Skip tour</button><button type="button" class="btn" id="tBack">Back</button><button type="button" class="btn primary" id="tNext">Next</button></div></div>
-<div id="acctPage" class="gate" role="dialog" aria-modal="true" aria-labelledby="aTitle" hidden><h2 id="aTitle" class="gtitle">Settings</h2><p id="aMsg" aria-live="polite"></p><section class="plan" aria-labelledby="planName"><div class="ptext"><b id="planName">Free trial</b><small id="planNote"></small></div><button class="btn primary" type="button" id="aUpgrade" hidden>Unlock everything, $9.99</button></section><form id="aForm" class="aform"><label>Full name<input id="aName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="aEmail" type="email" readonly></label><label>What do you brainstorm for?<select id="aPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="aRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><fieldset class="aseg"><legend>Idea style</legend><label><input type="radio" name="aStyle" value="short" checked>Short</label><label><input type="radio" name="aStyle" value="detailed">Detailed</label></fieldset><small class="lhint">How long plans and site prompts are. Bubble ideas stay 2 to 4 words.</small><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><label>New password (optional)<div class="pw"><input id="aPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Leave blank to keep it"><button type="button" data-show="aPass" aria-label="Show password">Show</button></div></label><p class="tzline" id="aTz"></p><button class="btn primary" type="submit" id="aSave">Save changes</button></form><div class="arow"><button class="btn" type="button" id="aTour">Show tutorial</button><button class="btn" type="button" id="aOut">Sign out</button><button class="btn" type="button" id="aClose">Done</button></div></div>
-<div id="payPage" class="gate" role="dialog" aria-modal="true" aria-labelledby="payTitle" hidden><h2 id="payTitle" class="gtitle">Your free trial is used up</h2><p>Unlock everything for $9.99, one time. Keep making boards and pitches, and every board saves to your account.</p><button class="btn primary" type="button" id="payGo">Unlock everything, $9.99</button><button class="linkbtn" type="button" id="payNo">Not now</button><small>Checkout is run by Stripe, so your card never touches Bubblestorm.</small></div>
+<div id="acctPage" class="gate" role="dialog" aria-modal="true" aria-labelledby="aTitle" hidden><div class="sbody"><div class="snav"><h2 id="aTitle">Settings</h2><button type="button" id="aClose">Done</button></div><p id="aMsg" aria-live="polite"></p><div class="sgrp sprof"><span id="aAv" aria-hidden="true">?</span><div><b id="aWho">Guest</b><small id="acct">Saved on this device.</small></div></div><div id="signForm" class="sgrp" hidden><button class="srow" id="pUp" type="button">Create account<i>›</i></button><button class="srow" id="pIn" type="button">Sign in<i>›</i></button></div><h3 class="sacc">Plan</h3><section class="plan sgrp sacc" aria-labelledby="planName"><div class="ptext"><b id="planName">Free trial</b><small id="planNote"></small></div><button class="btn primary" type="button" id="aUpgrade" hidden>Unlock everything, $9.99</button></section><h3 class="sacc">Account</h3><form id="aForm" class="aform sgrp sacc"><label>Full name<input id="aName" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label><label>Email<input id="aEmail" type="email" readonly></label><label>What do you brainstorm for?<select id="aPurpose" required><option value="">Choose one</option><option value="work">Work</option><option value="study">Study</option><option value="business">My business</option><option value="personal">Personal projects</option></select></label><label>Your role<input id="aRole" autocomplete="organization-title" maxlength="80" placeholder="e.g. Founder, student, designer" required></label><fieldset class="aseg"><legend>Idea style</legend><label><input type="radio" name="aStyle" value="short" checked>Short</label><label><input type="radio" name="aStyle" value="detailed">Detailed</label></fieldset><small class="lhint">How long plans and site prompts are. Bubble ideas stay 2 to 4 words.</small><div class="two"><label>Language<select data-loc="lang"></select></label><label>Region<select data-loc="region"></select></label></div><label>New password (optional)<div class="pw"><input id="aPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Leave blank to keep it"><button type="button" data-show="aPass" aria-label="Show password">Show</button></div></label><p class="tzline" id="aTz"></p><button class="btn primary" type="submit" id="aSave">Save changes</button></form><h3>Appearance</h3><div class="sgrp"><div class="srow">Theme<span class="seg" id="aTheme" role="group" aria-label="Theme"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="paper" aria-pressed="false">Paper</button></span></div></div><h3>Sound</h3><div class="sgrp"><label class="srow">Music<select id="aMood"><option value="">Off</option><option value="lofi">Lo-fi</option><option value="ambient">Ambient</option><option value="deep">Deep focus</option><option value="upbeat">Upbeat</option><option value="rain">Rain and café</option></select></label><label class="srow">Volume<input type="range" id="aVol" min="0" max="1" step="0.05" value="0.6"></label><label class="srow">Mute<input type="checkbox" id="aMute" class="switch"></label></div><h3>Boards</h3><div class="sgrp"><ul id="boardList"></ul><button class="srow" id="newBoard" type="button">New board<i>+</i></button></div><h3>General</h3><div class="sgrp"><label class="srow">Fade ideas you don't use<input type="checkbox" id="fadeOn" class="switch"></label><button class="srow" type="button" id="aTour">Show tutorial<i>›</i></button></div><h3 class="sacc">&nbsp;</h3><div class="sgrp sacc"><button class="srow sout" type="button" id="aOut">Sign out</button></div></div></div>
+<div id="payPage" class="gate" role="dialog" aria-modal="true" aria-labelledby="payTitle" hidden><h2 id="payTitle" class="gtitle">Your free trial is used up</h2><p>Unlock everything for $9.99, one time. Keep making boards, and every board saves to your account.</p><button class="btn primary" type="button" id="payGo">Unlock everything, $9.99</button><button class="linkbtn" type="button" id="payNo">Not now</button><small>Checkout is run by Stripe, so your card never touches Bubblestorm.</small></div>
 <div class="app">
   <header>
     <div class="brand"><span class="sr">Bubblestorm</span><svg class="dotb" viewBox="0 0 3 3" aria-hidden="true"><circle cx="0.5" cy="0.5" r=".36" fill="#ff5c82"/><circle cx="1.5" cy="0.5" r=".36" fill="#73b500"/><circle cx="2.5" cy="0.5" r=".36" fill="#00a1ff"/><circle cx="0.5" cy="1.5" r=".36" fill="#73b500"/><circle cx="1.5" cy="1.5" r=".36" fill="#00a1ff"/><circle cx="2.5" cy="1.5" r=".36" fill="#ff5c82"/><circle cx="0.5" cy="2.5" r=".36" fill="#00a1ff"/><circle cx="1.5" cy="2.5" r=".36" fill="#ff5c82"/><circle cx="2.5" cy="2.5" r=".36" fill="#73b500"/></svg><span aria-hidden="true">Bubblestorm</span></div>
@@ -524,17 +697,7 @@ body:has(#sheet[data-mode=plan]:not([hidden])) #toast{left:auto;right:44px;top:6
     <button class="iconbtn" id="themeBtn" type="button" aria-label="Paper white background" aria-pressed="false" title="Switch between black and paper white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
     <button class="iconbtn" id="boardsBtn" type="button" aria-label="Settings" aria-expanded="false" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
     <div id="boards" hidden role="dialog" aria-label="Settings">
-      <div class="set-row"><label>Language</label><select data-loc="lang" aria-label="Language"></select></div>
-      <div class="set-row"><label>Region</label><select data-loc="region" aria-label="Region"></select></div>
-      <hr class="set-sep">
-      <h3>Your boards</h3>
-      <p class="acct" id="acct">Saved on this device.</p>
-      <div id="signForm" hidden><button class="btn primary" id="pUp" type="button">Create account</button><button class="btn" id="pIn" type="button">Sign in</button></div>
-      <ul id="boardList"></ul>
-      <div style="display:flex;gap:8px"><button class="btn" id="newBoard" type="button">New board</button><button class="btn" id="acctBtn" type="button" hidden>Account settings</button></div>
-      <hr class="set-sep">
-      <div class="set-row"><label for="fadeOn">Fade unused ideas</label><input type="checkbox" id="fadeOn" class="switch" checked></div>
-      <div class="set-row"><span>Quick tour</span><button class="btn" id="tourBtn" type="button">Show tutorial</button></div>
+      <button class="btn" id="acctBtn" type="button" hidden>Account settings</button><button class="btn" id="tourBtn" type="button">Show tutorial</button>
     </div>
     <div class="stats"><span><b id="sLive">0</b> open</span><span><b id="sGold">0</b> locked</span></div>
     <button class="btn" id="addBtn" type="button" aria-expanded="false" title="Add your own idea as a bubble">+ Your idea</button>
@@ -546,13 +709,13 @@ body:has(#sheet[data-mode=plan]:not([hidden])) #toast{left:auto;right:44px;top:6
   <main>
     <div class="note" id="note">write one sentence up top to begin</div>
     <canvas id="cv" aria-hidden="true"></canvas>
-    <form id="void" hidden><div class="vhud">session <b id="vSes">00:00</b> · storm not started<br><button type="button" class="kp" data-k="paper">◐ paper</button> &nbsp; <button type="button" class="key" data-k="cmd" aria-label="Open commands">⌘K</button></div>
+    <form id="void" hidden><div class="vhud">Session <b id="vSes">00:00</b> · not started<br><button type="button" class="kp" id="vSet">⚙ Settings</button></div>
       <button type="button" id="vMeter" aria-label="Play or stop the rain ambience" title="Play or stop the rain ambience"><i style="height:30%"></i><i style="height:55%"></i><i style="height:38%"></i><i style="height:72%"></i><i style="height:46%"></i><i style="height:60%"></i><i style="height:28%"></i></button>
-      <div class="vamb">ambient<br><b id="vAmb">rain · 60 bpm</b><br><span id="vAmbS">tap the meter to play</span></div>
-      <h1 class="big" aria-hidden="true"><span id="vEcho">what's brewing?</span><span class="cur"></span></h1>
+      <div class="vamb">Ambient<br><b id="vAmb">rain · 60 bpm</b><br><span id="vAmbS">Tap the meter to play</span></div>
+      <h1 class="big" aria-hidden="true"><span id="vEcho">What's brewing?</span><span class="cur"></span></h1>
       <input id="vseed" maxlength="200" autocomplete="off" aria-label="What's brewing? Type your idea in one sentence and press Return">
       <p class="vsub">Just start typing. No box. Press <b>Return</b> to start the storm.</p>
-      <div class="vseeds" aria-label="Pop one to begin"><button type="button" data-s="a café that doubles as a coworking space" data-l="a café|that…" data-x="300" data-y="690" data-r="52" data-v="--w" data-tx="-1" data-ty=".3"></button><button type="button" data-s="what should my next video be?" data-l="my next|video?" data-x="1150" data-y="640" data-r="58" data-v="--c" data-tx="1" data-ty=".5"></button><button type="button" data-s="fix the onboarding of my app" data-l="fix|onboarding" data-x="1040" data-y="200" data-r="40" data-v="--k" data-tx=".6" data-ty="-1"></button><button type="button" data-s="should I quit my job?" data-l="quit|my job?" data-x="410" data-y="190" data-r="34" data-v="--p" data-tx="-.8" data-ty="-.6"></button></div>
+      <div class="vseeds" aria-label="Pop one to begin"><button type="button" data-s="A café that doubles as a coworking space" data-l="A café|that…" data-x="300" data-y="690" data-r="52" data-v="--w" data-tx="-1" data-ty=".3"></button><button type="button" data-s="What should my next video be?" data-l="My next|video?" data-x="1150" data-y="640" data-r="58" data-v="--c" data-tx="1" data-ty=".5"></button><button type="button" data-s="Fix the onboarding of my app" data-l="Fix|onboarding" data-x="1040" data-y="200" data-r="40" data-v="--k" data-tx=".6" data-ty="-1"></button><button type="button" data-s="Should I quit my job?" data-l="Quit|my job?" data-x="410" data-y="190" data-r="34" data-v="--p" data-tx="-.8" data-ty="-.6"></button></div>
       <div class="legend" id="vLegend"></div></form>
     <div id="tl" hidden><button type="button" class="btn" id="replayBtn" title="Play the ideas back in the order they appeared">Replay</button><div id="tlDots" aria-hidden="true"></div></div>
     <button class="btn" id="demoBtn" type="button" hidden>See an example board</button>
@@ -560,10 +723,10 @@ body:has(#sheet[data-mode=plan]:not([hidden])) #toast{left:auto;right:44px;top:6
     <div id="board"><svg id="links" aria-hidden="true"></svg></div>
     <div id="tbar"></div>
     <div id="typeKey" aria-label="Colour key"><span><i class="k-idea"></i>Idea</span><span><i class="k-question"></i>Question</span><span><i class="k-task"></i>Task</span><span><i class="k-risk"></i>Risk</span></div>
-    <div id="dropAsk" hidden role="dialog" aria-label="Fuse preview"><div class="fside"><h2>FUSION<br>IS YOURS.</h2>You dragged one bubble into another and <b>held</b>. The two notes bend into one chord, the rings interfere, and Bubblestorm shows what the fused idea would be <b>before</b> it exists. Cancel and nothing changes.</div>
-      <div class="frules"><div><b>NEVER AUTOMATIC</b>AI can only whisper a suggestion. Bubbles never merge on their own.</div><div><b>UNDO</b>Changed your mind? Undo splits it back into its parents.</div><div><b>KEEPS THE FAMILY</b>Children of both parents re-orbit the new bubble.</div></div>
+    <div id="dropAsk" hidden role="dialog" aria-label="Merge preview"><div class="fside"><h2>MERGING<br>IS YOURS.</h2>You picked two bubbles to merge. Their notes bend into one chord and Bubblestorm shows what the merged idea would be <b>before</b> it exists. Cancel and nothing changes.</div>
+      <div class="frules"><div><b>NEVER AUTOMATIC</b>AI can only whisper a suggestion. Bubbles never merge on their own.</div><div><b>UNDO</b>Changed your mind? Undo brings both parents back.</div><div><b>KEEPS THE FAMILY</b>Children of both parents re-orbit the new bubble.</div></div>
       <div class="fprev"><span id="fuseTxt"></span><small id="fuseSub"></small></div><small id="fuseChord"></small>
-      <button type="button" data-a="fuse">FUSE<br>↵</button><button type="button" data-a="cancel">ESC · CANCEL</button></div>
+      <button type="button" data-a="fuse">MERGE<br>↵</button><button type="button" data-a="cancel">ESC · CANCEL</button></div>
     <div id="tapMenu" hidden role="dialog" aria-modal="true" aria-labelledby="focusTxt"><button type="button" class="fback" data-a="back">&larr; Board</button><div class="fhead"><p id="focusFrom"></p><h2 id="focusTxt"></h2><p id="focusFull" hidden></p></div><div class="facts"><button type="button" data-a="grow">Grow</button><button type="button" data-a="split">Split</button><button type="button" data-a="lock">Lock</button><button type="button" data-a="trash">Trash</button></div><div class="types" role="group" aria-label="Type">Type<button type="button" data-t="idea" class="k-idea">Idea</button><button type="button" data-t="question" class="k-question">Question</button><button type="button" data-t="task" class="k-task">Task</button><button type="button" data-t="risk" class="k-risk">Risk</button></div><p id="focusKids" hidden></p></div>
     <aside id="sheet" hidden>
       <div class="sheet-head"><h2 id="sheetTitle">Plan card</h2>
@@ -574,11 +737,14 @@ body:has(#sheet[data-mode=plan]:not([hidden])) #toast{left:auto;right:44px;top:6
     </aside>
     <div id="toast" hidden></div>
     <button type="button" id="calm" hidden aria-label="Calm zone: grow a new branch here"></button>
-    <div id="orbit" hidden role="toolbar" aria-label="Bubble actions"><button type="button" data-a="grow">GROW</button><button type="button" data-a="split">SPLIT</button><button type="button" data-a="listen">LISTEN</button><button type="button" data-a="fuse">FUSE</button><button type="button" data-a="lock">LOCK</button><button type="button" data-a="open">OPEN</button></div>
-    <div id="hud"><div class="hb doto">BUBBLESTORM</div><div class="hs">storm · <b id="stTitle"></b> · <span id="stN">0</span> bubbles</div>
-      <div class="hc">focus session<br><b id="hClock">00:00</b><br>of 25:00</div>
-      <div class="inst"><span class="rv">tempo<br><b id="hTempo">SOUND OFF</b><br>energy<br><b id="hEnergy">CALM</b><br>key<br><b id="hKey">C MAJOR</b><br>mood<br><b id="hMood">CURIOUS</b><br><br></span><button type="button" class="key" data-k="paper">◐ PAPER</button><br><button type="button" class="key" data-k="cmd" aria-label="Open commands">⌘K</button></div>
-      <div class="tll"><button type="button" id="tlPlay">▶ REPLAY THE STORM</button><span id="tlR">00:00 ──── 00:00</span></div></div>
+    <div id="orbit" hidden role="toolbar" aria-label="Bubble actions"><button type="button" data-a="grow">GROW</button><button type="button" data-a="merge">MERGE</button></div>
+    <div id="hud"><div class="hb doto">BUBBLESTORM</div><div class="hses">Session<b id="hClock" class="doto">00:00</b></div><div class="hs"><b id="stTitle"></b> · <span id="stN">0</span> ideas</div>
+      <div class="rail"><button type="button" id="musBtn" aria-label="Music" aria-expanded="false" aria-controls="musPop" title="Music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button type="button" id="plusBtn" aria-label="Add your own idea" aria-expanded="false" aria-controls="addPop" title="Add your own idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="setBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+      <div class="pop" id="musPop" hidden role="dialog" aria-label="Music"><h4>Music</h4><div class="chips" role="group" aria-label="Mood"><button type="button" data-m="">Off</button><button type="button" data-m="lofi">Lo-fi</button><button type="button" data-m="ambient">Ambient</button><button type="button" data-m="deep">Deep focus</button><button type="button" data-m="upbeat">Upbeat</button><button type="button" data-m="rain">Rain and café</button></div>
+        <label class="prow">Volume<input type="range" id="mVol" min="0" max="1" step="0.05" value="0.6"></label><div class="prow">Sound<button type="button" id="mMute" aria-pressed="false">Mute</button></div>
+        <dl><dt>Tempo</dt><dd id="hTempo">Sound off</dd><dt>Key</dt><dd id="hKey">C major</dd><dt>Energy</dt><dd id="hEnergy">Calm</dd><dt>Mood</dt><dd id="hMood">Curious</dd></dl><small>Every bubble plays its own note.</small></div>
+      <div class="pop" id="addPop" hidden role="dialog" aria-label="Add your own idea"><h4>Add your own idea</h4><form id="addPopF"><input id="addPopT" maxlength="80" autocomplete="off" placeholder="Your idea in a few words" aria-label="Your idea"><button type="submit">Add</button></form><small>It joins the board as a new bubble.</small></div>
+      <div class="tll"><button type="button" id="tlPlay">▶ REPLAY THE STORM</button><span id="eqL">MUSIC OFF</span></div></div>
     <button id="trash" type="button" aria-label="Trash: drag a circle here to delete it" title="Drag a circle here to delete it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class="lid"><path d="M4 7h16M9 7V4.5h6V7"/></g><path d="M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg><span>Drop to delete</span></button>
   </main>
 </div>
@@ -640,8 +806,8 @@ function make(text,angle,parent,o={}){
     if(a==="open")openMenu(b);else if(a==="grow")expand(b);else if(a==="lock"){toggleGold(b);syncHov(b)}else trash(b)};
   let last=0;
   txt.onclick=e=>{if(b.dragged){b.dragged=false;return}
-    if(e.detail===0){openMenu(b);return} // keyboard Enter opens it
-    const now=performance.now();if(now-last<350){last=0;el.classList.remove("show");hideBar();openMenu(b);return}last=now;
+    if(e.detail===0){sel(b);return} // keyboard Enter shows Grow and Merge
+    const now=performance.now();if(now-last<350){last=0;el.classList.remove("show");hideBar();sel(b);return}last=now;
     if(matchMedia("(hover:none)").matches)sel(b,true)};
   if(!b.root)dragify(b,txt);
   el.querySelector(".lock")?.addEventListener("click",()=>toggleGold(b));
@@ -700,7 +866,7 @@ function toggleGold(b){
 
 function stats(){
   {const on=S.rootId==null;$("void").hidden=!on;$("note").hidden=on;board.classList.toggle("storm",!on);document.body.classList.toggle("storm",!on);$("tl").hidden=on;if(on)unsel();
-   $("stTitle").textContent=S.all.get(S.rootId)?.text||"";$("stN").textContent=[...S.all.values()].filter(b=>!b.root).length;
+   $("stTitle").textContent=nice(S.all.get(S.rootId)?.text||"");$("stN").textContent=[...S.all.values()].filter(b=>!b.root).length;
    const L=[...S.live.values()].filter(b=>!b.root).sort((x,y)=>x.id-y.id).slice(-60),d=$("tlDots");d.replaceChildren(...L.map(b=>{const i=document.createElement("i");i.className="k-"+(b.type||"idea");return i}))}
   const g=[...S.live.values()].filter(b=>b.gold).length;
   $("sLive").textContent=openCount();if(fits(3))board.classList.remove("full");$("sGold").textContent=g;
@@ -764,7 +930,7 @@ function dragify(b,handle){
   const end=e=>{if(sx==null)return;sx=null;if(!on)return;b.drag=false;b.dragged=true;setTimeout(()=>b.dragged=false,300);
     document.body.classList.remove("dragging");b.el?.classList.remove("lifted");bin().classList.remove("hot");
     const t=b.mt&&S.live.has(b.mt.id)?b.mt:null,fz=b.fuse;b.mt=null;clearTimeout(b.holdT);b.ht=null;b.fuse=false;for(const o of S.live.values())o.el?.classList.remove("mergeto","fuse"); // use the circle that was highlighted
-    if(overBin(e.clientX,e.clientY))trash(b,.6);else if(t){TF.drop=true;if(fz)merge(b,t,e.clientX,e.clientY);else{attach(b,t);toast("Attached. Hold it on a circle to fuse instead.")}}else if(b.host!=null){const h=S.live.get(b.host);if(h&&Math.hypot(b.x-h.x,b.y-h.y)>radius(h)+radius(b)*4)detach(b)}};
+    if(overBin(e.clientX,e.clientY))trash(b,.6);else if(t){TF.drop=true;if(fz)merge(b,t,e.clientX,e.clientY);else{attach(b,t);toast("Attached. Hold it on a circle to merge instead.")}}else if(b.host!=null){const h=S.live.get(b.host);if(h&&Math.hypot(b.x-h.x,b.y-h.y)>radius(h)+radius(b)*4)detach(b)}};
   handle.addEventListener("pointerup",end);handle.addEventListener("pointercancel",end);
 }
 function target(b){let best=null,bd=1e9;for(const o of S.live.values()){if(o===b||o.root||o.pendingMerge||o.host===b.id||o.id===b.host)continue;const d=Math.hypot(o.x-b.x,o.y-b.y);if(d<radius(o)+radius(b)*.8&&d<bd){bd=d;best=o}}return best} // nearest overlapping circle
@@ -772,7 +938,7 @@ function target(b){let best=null,bd=1e9;for(const o of S.live.values()){if(o===b
 const HOLD=1200;
 // fuse preview: the whole screen shows both parents and the idea they would make; nothing changes until Fuse is pressed
 function askFuse(a,c,text,x,y){closeDrop();const d=$("dropAsk");a.pin=c.pin=performance.now()+6e4;$("fuseTxt").textContent="\u2192 \u201c"+text+"\u201d";
-  $("fuseSub").textContent=`preview of the fused idea · type: ${S.fzType||"idea"} · keeps ${S.fzKids||0} ${S.fzKids===1?"child":"children"}`;
+  $("fuseSub").textContent=`Preview of the merged idea · type: ${S.fzType||"idea"} · keeps ${S.fzKids||0} ${S.fzKids===1?"child":"children"}`;
   const nm=noteNames(),na=nm[Math.max(0,TYPES.indexOf(a.type))],nc=nm[Math.max(0,TYPES.indexOf(c.type))];$("fuseChord").textContent=`chord  ${na} + ${nc}  \u2192  ${nm[0]}maj7`;
   d.hidden=false;document.body.classList.add("fusing");unsel();d.querySelector("button").focus();if(mz.ac){listen(a);setTimeout(()=>listen(c),140)}
   return new Promise(res=>{S.drop={a,c,res,t:performance.now()}})}
@@ -791,7 +957,7 @@ async function merge(a,c,x,y){
   try{res=await sample.json({mode:"merge",root:pathOf(c)[0],a:big.text,b:small.text})}catch(e){res=null}
   c.waiting=false;c.el?.classList.remove("loading");
   const text=typeof res?.text==="string"&&res.text.trim()?res.text.trim().split(/\s+/).slice(0,5).join(" "):"";
-  if(!text||a.dead||c.dead){w.fail();toast("Couldn't fuse those two. Try again.");return}w.done();
+  if(!text||a.dead||c.dead){w.fail();toast("Couldn't merge those two. Try again.");return}w.done();
   S.fzType=TYPES.includes(res.type)?res.type:big.type;S.fzKids=[...S.live.values()].filter(k=>k.host===a.id||k.host===c.id||k.parent===a.id||k.parent===c.id).length;
   if(!await askFuse(a,c,text,x??innerWidth/2,y??innerHeight/2)||a.dead||c.dead)return;S.fusions=(S.fusions||0)+1;
   const pair=new Set([a.id,c.id]);let p=liveParent(big);if(p&&pair.has(p.id))p=liveParent(p);
@@ -801,7 +967,7 @@ async function merge(a,c,x,y){
   for(const k of S.live.values()){if(pair.has(k.host)){was.kids.push([k.id,k.host]);k.host=n.id}if(pair.has(k.parent)&&k!==n){was.sons.push([k.id,k.parent]);k.parent=n.id}}
   if(!reduced)n.el.animate([{scale:.4,opacity:0},{scale:1,opacity:1}],{duration:500,easing:"cubic-bezier(.2,.8,.3,1)"});
   vanish(a);vanish(c);stats();
-  toast("Fused");const u=document.createElement("button");u.textContent="Undo";$("toast").append(u);
+  toast("Merged");const u=document.createElement("button");u.textContent="Undo";$("toast").append(u);S.didMerge=1;S.undoBtn=u;
   u.onclick=()=>{$("toast").hidden=true;if(!S.live.has(n.id))return;vanish(n);
     for(const o of [was.a,was.c]){const b=make(o.text,o.angle,o.parent,{id:o.id,type:o.type,host:o.host,parent2:o.parent2});Object.assign(b,{x:o.x,y:o.y,born:0});if(o.gold){b.gold=true;b.el.classList.add("gold")}}
     for(const [id,h] of was.kids){const k=S.live.get(id);if(k)k.host=h}for(const [id,q] of was.sons){const k=S.live.get(id);if(k)k.parent=q}stats()};
@@ -883,7 +1049,7 @@ async function expand(b,label){
     finally{b.waiting=false;b.el?.classList.remove("loading");$("sentence").classList.remove("loading")}
     if(!b.next)return;
   }
-  const items=b.next,p2=b.partner&&S.live.has(b.partner)?b.partner:null;b.next=null;b.partner=null;
+  const items=b.max?b.next.slice(0,b.max):b.next,p2=b.partner&&S.live.has(b.partner)?b.partner:null;b.next=null;b.partner=null;
   if(b.dead){const p=liveParent(b);make(b.text,b.angle,p?.id??S.rootId,{id:b.id})}
   const gp=b.root?null:liveParent(b); // fan new circles out on the far side of the tapped one
   const base=gp?Math.atan2(b.y-gp.y,b.x-gp.x):0;
@@ -1030,7 +1196,7 @@ async function simulate(root,gold){
 const PERSONAS=["Skeptical investor","Visionary founder","Penny-pinching operator","Picky customer","Marketing pro","Tech expert"];
 // one nudge per board once it has plenty of ideas, pointing at the next step
 function nudge(g){if(S.nudged===S.rootId||openCount()+g<8||S.busy)return;S.nudged=S.rootId;
-  toast(g?"Nice board. Simulate your locked ideas, then pitch the plan to the board.":"Lots of ideas. Lock your favorites, then pitch them to the board.")}
+  toast("Lots of ideas. Merge the ones that belong together, or grow the strongest.")}
 $("pitchBtn").onclick=()=>{
   const root=S.all.get(S.rootId),gold=S.simGold||[];if(!root||!S.simDone)return;
   $("sheet").hidden=false;$("sheet").dataset.mode="pitch";$("sheetTitle").textContent="Boardroom";
@@ -1135,7 +1301,8 @@ function pal(){const k=document.documentElement.dataset.theme||"";if(PAL&&PK===k
   const cs=getComputedStyle(document.documentElement),g=document.createElement("canvas").getContext("2d",{willReadFrequently:true});PAL={};
   for(const v of["--bg","--fg","--mut","--dim","--w","--c","--k","--p"]){g.clearRect(0,0,1,1);g.fillStyle="#888";g.fillStyle=cs.getPropertyValue(v).trim()||"#888";g.fillRect(0,0,1,1);const d=g.getImageData(0,0,1,1).data;PAL[v]=`${d[0]},${d[1]},${d[2]}`}
   return PAL}
-const ca=(n,a=1)=>`rgba(${pal()[n]},${a})`;
+function hrgb(n){const h=+n.slice(1),dk=!paper(),s=dk?.85:.75,l=dk?.62:.4,a=s*Math.min(l,1-l),f=k=>{const q=(k+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(q-3,9-q,1))))};return `${f(0)},${f(8)},${f(4)}`}
+const ca=(n,a=1)=>{const P=pal();return `rgba(${P[n]??=(n[0]==="h"?hrgb(n):"136,136,136")},${a})`};
 const paper=()=>PK==="paper";
 new ResizeObserver(()=>DIRTY=true).observe(cv.parentElement);addEventListener("resize",()=>DIRTY=true);
 function fitCv(){if(!DIRTY)return;DIRTY=false;const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);
@@ -1154,51 +1321,57 @@ function ring(g,cx,cy,r,v,o={}){const gl=o.glow??.32;
   if(o.trail){const [tx,ty]=o.trail;for(let i=1;i<=8;i++){g.fillStyle=ca(v,.5-i*.05);g.beginPath();g.arc(cx-tx*(r*1.08+i*9),cy-ty*(r*1.08+i*9),2.6-i*.22,0,TAU);g.fill()}}}
 function label(g,t,x,y,s,col,w=700,fam=MONO){g.font=`${w} ${s}px ${fam}`;g.textAlign="center";g.textBaseline="middle";g.fillStyle=col;const L=t.split("|");L.forEach((l,i)=>g.fillText(l,x,y+(i-(L.length-1)/2)*s*1.3))}
 function link(g,a,b){g.strokeStyle=ca("--fg",.22);g.lineWidth=1.2;g.beginPath();g.moveTo(a.x,a.y);g.quadraticCurveTo((a.x+b.x)/2+(a.y-b.y)*.12,(a.y+b.y)/2+(b.x-a.x)*.12,b.x,b.y);g.stroke()}
-function iso(g,cx,cy,radii,v,a,ph=0){g.save();g.setLineDash([1,5]);g.lineCap="round";g.lineWidth=1.4;
-  radii.forEach((r,i)=>{g.strokeStyle=ca(v,Math.max(0,a-i*.015));g.beginPath();for(let j=0;j<=96;j++){const t=j/96*TAU,w=r*(1+.07*Math.sin(3*t+i+ph)+.04*Math.cos(5*t-ph)),x=cx+Math.cos(t)*w,y=cy+Math.sin(t)*w*.82;j?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()});g.restore()}
 function dial(g,cx,cy,R,n,d,p,on="--fg"){for(let i=0;i<n;i++){const t=i/n*TAU-Math.PI/2;g.fillStyle=i/n<p?ca(on):ca("--dim");g.beginPath();g.arc(cx+Math.cos(t)*R,cy+Math.sin(t)*R,d,0,TAU);g.fill()}}
-// bubble labels: lowercase, wrapped to the circle, three lines at most
-const WR=new Map();document.fonts?.ready.then(()=>WR.clear());
+// labels: sentence case with AI, UI, MVP and friends in capitals
+const nice=t=>{t=String(t).trim().replace(/\b(ai|ui|ux|api|apis|seo|mvp|ceo|cto|kpi|kpis|roi|crm|b2b|b2c|faq|sms|usa|uk|eu)\b/gi,m=>m.toUpperCase().replace(/S$/,m.slice(-1)==="s"?"s":"S"));return t.charAt(0).toUpperCase()+t.slice(1)};
+const WR=new Map();document.fonts?.ready.then(()=>{WR.clear();SPR.clear()});
+// the biggest font size whose wrapped lines fit inside a w by h box; no word is ever cut while one size still fits
+function fitText(t,w,h,hi,lo){const k=[t,Math.round(w),Math.round(h),hi,lo].join("|");let v=WR.get(k);if(v)return v;const tx=nice(t),W=tx.split(/\s+/);
+  for(let s=hi;s>=lo-.01;s-=.5){X.font=`700 ${s}px ${MONO}`;const L=[];let cur="",ok=true;
+    for(const x of W){if(X.measureText(x).width>w){ok=false;break}const n=cur?cur+" "+x:x;if(!cur||X.measureText(n).width<=w)cur=n;else{L.push(cur);cur=x}}
+    if(cur)L.push(cur);if(ok&&L.length*s*1.3<=h){v={t:L.join("|"),s};break}}
+  if(!v){X.font=`700 ${lo}px ${MONO}`;const n=Math.max(1,Math.floor(h/(lo*1.3))),L=[];let cur=""; // shortcut: a very long label at the smallest size breaks mid-word and ends in "…"
+    for(const ch of tx){if(cur&&X.measureText(cur+ch).width>w){L.push(cur.trimEnd());cur=ch.trimStart()}else cur+=ch}if(cur)L.push(cur);if(L.length>n){L.length=n;L[n-1]=L[n-1].slice(0,-1)+"…"}v={t:L.join("|"),s:lo}}
+  if(WR.size>600)WR.clear();WR.set(k,v);return v}
 function wrap(t,s,w){const k=s+"|"+Math.round(w)+"|"+t;let v=WR.get(k);if(v)return v;X.font=`700 ${s}px ${MONO}`;const L=[];let cur="";
-  for(const x of String(t).toLowerCase().split(/\s+/)){const n=cur?cur+" "+x:x;if(!cur||X.measureText(n).width<=w)cur=n;else{L.push(cur);cur=x}}if(cur)L.push(cur);
+  for(const x of nice(t).split(/\s+/)){const n=cur?cur+" "+x:x;if(!cur||X.measureText(n).width<=w)cur=n;else{L.push(cur);cur=x}}if(cur)L.push(cur);
   if(L.length>3){L.length=3;L[2]+="…"}for(let i=0;i<L.length;i++)while(L[i].length>2&&X.measureText(L[i]).width>w*1.08)L[i]=L[i].slice(0,-2)+"…";
   v=L.join("|");if(WR.size>600)WR.clear();WR.set(k,v);return v}
 const pos=b=>({x:BX+b.x,y:BY+b.y});
 // each bubble is painted once into a sprite and stamped every frame; glows are the expensive part
-const SPR=new Map();let ISO=null;
+const SPR=new Map();
 function sprite(key,R,fn){let c=SPR.get(key);if(c&&c.dpr===DPR)return c;c=document.createElement("canvas");c.width=c.height=Math.ceil(2*R*DPR);c.R=R;c.dpr=DPR;const g=c.getContext("2d");g.setTransform(DPR,0,0,DPR,0,0);fn(g,R);if(SPR.size>400)SPR.clear();SPR.set(key,c);return c}
 function stamp(c,x,y){X.drawImage(c,x-c.R,y-c.R,2*c.R,2*c.R)}
-const tv=b=>TV[b.type]||"--w";
+const tv=b=>"h"+Math.round(((b.id||0)*137.508+40)%360);
 // ---------- notes: every bubble has its own pitch ----------
 const NN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 const keyRoot=()=>MOODS[mz.mood]?.root??60;
 function noteNames(){const r=keyRoot();return [0,4,7,11].map(x=>NN[(r+x)%12])}
 function listen(b){try{mzInit();mz.ac.resume();tone(hz(keyRoot()+12+[0,4,7,11][Math.max(0,TYPES.indexOf(b.type))]),mz.ac.currentTime+.02,1.3,{vol:.09,att:.005})}catch{}}
 // ---------- selection: hovering or tapping a bubble shows its moons ----------
-function sel(b){if(!b||b.dead||S.drop||S.rootId==null)return;clearTimeout(unT);SEL=b;const o=$("orbit");o.hidden=false;
-  for(const x of o.children)x.hidden=!!b.root&&!["grow","open"].includes(x.dataset.a);o.querySelector('[data-a=lock]').textContent=b.gold?"UNLOCK":"LOCK"}
+function sel(b){if(!b||b.dead||S.drop||S.mpick||S.rootId==null)return;clearTimeout(unT);SEL=b;const o=$("orbit");o.hidden=false;
+  for(const x of o.children)x.hidden=!!b.root&&x.dataset.a!=="grow"}
 function unsel(){clearTimeout(unT);SEL=null;$("orbit").hidden=true}
 function unselSoon(){clearTimeout(unT);unT=setTimeout(()=>{if(!$("orbit").matches(":hover,:focus-within")&&!SEL?.el?.matches(":hover,:focus-within"))unsel()},600)}
 $("orbit").onpointerenter=()=>clearTimeout(unT);$("orbit").onpointerleave=unselSoon;$("orbit").addEventListener("focusout",unselSoon);
 $("orbit").onclick=e=>{const a=e.target.closest("button")?.dataset.a,b=SEL;if(!a||!b||b.dead)return;
-  if(a==="grow")expand(b);else if(a==="split")split(b);else if(a==="listen")listen(b);else if(a==="lock"){toggleGold(b);sel(b)}else if(a==="open"){unsel();openMenu(b)}
-  else if(a==="fuse")toast("Drag it onto another bubble and hold until the ring closes. Nothing merges unless you do it.")};
-document.addEventListener("pointerdown",e=>{lastAct=now();if(SEL&&!e.target.closest(".bub,#orbit"))unsel();
-  const h=document.querySelector("header");if(h.classList.contains("open")&&!e.target.closest("header,[data-k=cmd]"))h.classList.remove("open")},true);
-// ---------- ⌘K palette: every header command lives here ----------
-function palette(on){const h=document.querySelector("header");h.classList.toggle("open",on??!h.classList.contains("open"));if(h.classList.contains("open"))$("seed").focus()}
+  if(a==="grow")expand(b);else if(a==="merge"){unsel();S.mpick=b;toast("Now tap a second bubble to merge it in. Esc or Cancel stops.")}};
+// second tap of Merge: the bubble it lands on is the partner; anywhere else cancels
+document.addEventListener("click",e=>{const a=S.mpick;if(!a)return;const el=e.target.closest?.(".bub"),c=el&&[...S.live.values()].find(x=>x.el===el);
+  if(c===a)return;S.mpick=null;e.stopPropagation();e.preventDefault();
+  if(!c||c.root||a.dead){toast(c?.root?"The main idea can't be merged. Nothing changed.":"Merge cancelled. Nothing changed.");return}
+  TF.drop=true;$("toast").hidden=true;merge(a,c)},true);
+document.addEventListener("pointerdown",e=>{lastAct=now();if(SEL&&!e.target.closest(".bub,#orbit"))unsel();if(!e.target.closest(".rail,.pop"))pops()},true);
 document.addEventListener("keydown",e=>{lastAct=now();
-  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();palette();return}
-  if(e.key==="Escape"){document.querySelector("header").classList.remove("open");unsel();return}
-  if(!$("void").hidden&&e.key.length===1&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.closest("input,textarea,select,[contenteditable]")&&document.querySelector("header:not(.open)")&&$("welcome").hidden)$("vseed").focus()});
-for(const b of document.querySelectorAll("[data-k]"))b.addEventListener("click",()=>b.dataset.k==="cmd"?palette():$("themeBtn").click());
+  if(e.key==="Escape"){if(S.mpick){S.mpick=null;toast("Merge cancelled. Nothing changed.")}unsel();pops();return}
+  if(!$("void").hidden&&e.key.length===1&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.closest("input,textarea,select,[contenteditable]")&&$("welcome").hidden&&$("signin").hidden&&$("acctPage").hidden)$("vseed").focus()});
 // ---------- void: the opening screen ----------
-function echo(){const v=$("vseed").value,e=$("vEcho");e.textContent=v||"what's brewing?";const n=Math.max(14,e.textContent.length);
+function echo(){const v=$("vseed").value,e=$("vEcho");e.textContent=v||"What's brewing?";const n=Math.max(14,e.textContent.length);
   e.parentElement.style.fontSize=(CW<700?44:96)*Math.max(.34,14/n)+"px"}
 $("vseed").addEventListener("input",echo);
 function placeSeeds(){const sx=CW/1440,sy=CH/900,s=Math.max(.6,Math.min(sx,sy));for(const b of $("void").querySelectorAll(".vseeds button")){const d=b.dataset,r=d.r*s;
   b.style.left=d.x*sx+"px";b.style.top=d.y*sy+"px";b.style.width=b.style.height=2*r+"px";b.setAttribute("aria-label",d.s)}echo()}
-$("vMeter").onclick=()=>{const m=$("mood"),on=mz.mood!=="rain";m.value=on?"rain":"";m.dispatchEvent(new Event("change"));document.body.classList.toggle("music",on);$("vAmbS").textContent=on?"reacts as you think":"tap the meter to play"};
+$("vMeter").onclick=()=>{const m=$("mood"),on=mz.mood!=="rain";m.value=on?"rain":"";m.dispatchEvent(new Event("change"));document.body.classList.toggle("music",on);$("vAmbS").textContent=on?"Reacts as you think":"Tap the meter to play"};
 function drawVoid(t){const cx=CW/2,cy=CH*400/900,s=CW/1440;
   layer("void",g=>{dots(g,(x,y)=>{const d=Math.hypot(x-cx,(y-cy)*1.25)/s,rip=.5+.5*Math.sin(d/26),fall=Math.max(0,1-d/760),q=rip**3*fall,R=(Math.sin(x*12.9898+y*78.233)*43758.5453)%1;
       return q*.9*(.8+Math.abs(R)*.4)+(y<CH*.89&&Math.abs(R)<.006?.5:0)},12,1.2);
@@ -1216,43 +1389,38 @@ function drawStorm(t){const P=PAD(),root=S.live.get(S.rootId),live=[...S.live.va
   if(rp){const p=(t-rp.t0)/rp.dur;if(p>1)S.replay=null;else cut=rp.a+(rp.z-rp.a)*p}
   const vis=b=>b.root||(b.t0??0)<=cut,L=live.filter(vis);
   if(rp)for(const b of L)if(!b.root&&!b.rpl){b.rpl=1;listen(b)}
-  stormDots();const ph=t/4000;
-  if(root){const k=radius(root)/88,q=Math.round(ph*20)/20;const key=`${PK}|${Math.round(k*88)}|${q}|${DPR}`;if(ISO?.key!==key){SPR.delete(ISO?.key);ISO=sprite(key,375*k,(g,R)=>iso(g,R,R,[150,210,270,330].map(r=>r*k),"--fg",.16,q));ISO.key=key}stamp(ISO,pos(root).x,pos(root).y)}
-  // a contour around every branch with three or more bubbles
-  const fam=new Map();for(const b of L)if(!b.root){const h=branch(b);if(h!=null){(fam.get(h)||fam.set(h,[]).get(h)).push(b)}}
-  for(const [h,m] of fam)if(m.length>=3){let x=0,y=0;for(const b of m){const p=pos(b);x+=p.x;y+=p.y}x/=m.length;y/=m.length;let d=0;for(const b of m){const p=pos(b);d=Math.max(d,Math.hypot(p.x-x,p.y-y)+radius(b))}
-    const hb=S.live.get(h);iso(X,x,y,[Math.max(90,d*.8),Math.max(130,d*.8+40)],hb?tv(hb):"--fg",.22,ph+h)}
+  stormDots();
   // calm zone: the emptiest open space, re-found every 1.5 seconds
   if(t-calmT>1500){calmT=t;CALM=S.drop?null:calmSpot(P);const c=$("calm");c.hidden=!CALM;if(CALM){c.style.left=CALM.x+"px";c.style.top=CALM.y+"px"}}
   if(CALM){const {x,y}=CALM;X.save();X.setLineDash([3,7]);X.strokeStyle=ca("--mut",.7);X.lineWidth=1.4;X.beginPath();X.ellipse(x,y,140,82,0,0,TAU);X.stroke();X.restore();
-    label(X,"CALM ZONE",x,y-18,11,ca("--mut"));label(X,"nobody has explored here yet",x,y+4,12,ca("--fg"),400);label(X,"tap to grow a new branch",x,y+24,12,ca("--mut"),400)}
+    label(X,"CALM ZONE",x,y-18,11,ca("--mut"));label(X,"Nobody has explored here yet",x,y+4,12,ca("--fg"),400);label(X,"Tap to grow a new branch",x,y+24,12,ca("--mut"),400)}
   for(const b of L){const pa=b.root?null:S.live.get(b.host??b.parent)||liveParent(b);if(pa&&vis(pa))link(X,pos(pa),pos(b))}
   if(root){const p=pos(root),R=radius(root);stamp(sprite(`root|${PK}|${Math.round(R)}|${root.text}`,222*R/88,(g,c)=>{const gr=g.createRadialGradient(c,c,10*R/88,c,c,220*R/88);gr.addColorStop(0,ca("--fg",paper()?.12:.22));gr.addColorStop(1,ca("--fg",0));
     g.fillStyle=gr;g.beginPath();g.arc(c,c,220*R/88,0,TAU);g.fill();g.fillStyle=ca("--fg");g.beginPath();g.arc(c,c,R,0,TAU);g.fill();
-    label(g,wrap(root.text,19*R/88,R*1.55),c,c,19*R/88,ca("--bg"))}),p.x,p.y)}
-  for(const b of L){if(b.root)continue;const p=pos(b),r=radius(b),n=Math.max(8,Math.round(r*1.15)),pa=S.live.get(b.host??b.parent),v=tv(b);
-    let tr=[0,1];if(pa){const q=pos(pa),dx=p.x-q.x,dy=p.y-q.y,l=Math.hypot(dx,dy)||1;tr=[dx/l,dy/l]}
+    const f=fitText(root.text,R*1.6,R*1.12,Math.min(24,R*.26),10);label(g,f.t,c,c,f.s,ca("--bg"))}),p.x,p.y)}
+  for(const b of L){if(b.root)continue;const p=pos(b),r=radius(b),n=Math.max(8,Math.round(r*1.15)),v=tv(b);
     const k=Math.ceil(n*(b.prog!=null?b.prog:Math.max(0,Math.min(1,b.life??1))));
-    const rr=Math.round(r*2)/2;stamp(sprite(`b|${PK}|${rr}|${k}|${b.gold?1:0}|${b.type}|${b.text}`,rr*1.9+2,(g,c)=>{ring(g,c,c,rr,v,{k,glow:b.gold?.5:.32});
-      label(g,(TAGS[b.type]||"IDEA")+(b.gold?" · LOCKED":""),c,c-rr*.42-6,9.5,ca(v));const s=rr>50?12.5:11;label(g,wrap(b.text,s,rr*1.6),c,c+6,s,ca("--fg"))}),p.x,p.y);
-    if(!b.drag)for(let i=1;i<=8;i++){X.fillStyle=ca(v,.5-i*.05);X.beginPath();X.arc(p.x-tr[0]*(r*1.08+i*9),p.y-tr[1]*(r*1.08+i*9),2.6-i*.22,0,TAU);X.fill()}}
-  // the selected bubble's orbit and its six moons
+    const rr=Math.round(r*2)/2;stamp(sprite(`b|${PK}|${rr}|${k}|${b.gold?1:0}|${v}|${b.type}|${b.text}|${b.angle==="mine"?1:0}`,rr*1.9+2,(g,c)=>{ring(g,c,c,rr,v,{k,glow:b.gold?.5:.32});
+      label(g,(b.angle==="mine"?"YOURS · ":"")+(TAGS[b.type]||"IDEA"),c,c-rr*.5,Math.min(9.5,rr*.2),ca(v));const f=fitText(b.text,rr*1.42,rr*.92,rr>50?13:12,7.5);label(g,f.t,c,c+rr*.2,f.s,ca("--fg"))}),p.x,p.y)}
+  if(S.mpick&&!S.mpick.dead){const p=pos(S.mpick),r=radius(S.mpick);X.save();X.setLineDash([2,5]);X.strokeStyle=ca(tv(S.mpick));X.lineWidth=1.6;X.beginPath();X.arc(p.x,p.y,r+14+Math.sin(t/300)*3,0,TAU);X.stroke();X.restore();label(X,"TAP ANOTHER BUBBLE TO MERGE",p.x,p.y+r+32,10,ca("--fg"))}
+  // the selected bubble's orbit and its two moons
   const o=$("orbit");if(SEL&&(SEL.dead||!S.live.has(SEL.id)))unsel();
   const drag=live.find(b=>b.drag);if(drag&&!o.hidden)unsel();
   if(SEL){const p=pos(SEL),r=radius(SEL);X.save();X.setLineDash([1,4]);X.strokeStyle=ca("--fg",.9);X.lineWidth=1;X.beginPath();X.arc(p.x,p.y,r+34,0,TAU);X.stroke();X.restore();
-    const A={grow:-2.4,split:-1.7,listen:-.95,fuse:.25,lock:1.45,open:2.6},R=r+50,fx=p.x+R+30>CW?-1:1,fy=p.y-R-30<0?-1:1;
+    const A={grow:-2.2,merge:-.95},R=r+50,fx=p.x+R+30>CW?-1:1,fy=p.y-R-30<0?-1:1;
     for(const btn of o.children){if(btn.hidden)continue;let a=A[btn.dataset.a];if(fx<0)a=Math.PI-a;if(fy<0)a=-a;btn.style.translate=`${p.x+Math.cos(a)*R}px ${p.y+Math.sin(a)*R}px`}}
   // hold to fuse: rings interfere and a dial fills
   if(drag?.ht&&!drag.ht.dead){const q=pos(drag.ht),r=radius(drag.ht),pr=Math.min(1,(t-(drag.hts||t))/HOLD);X.save();X.setLineDash([1,6]);X.lineWidth=1.5;
     for(let k=1;k<=8;k++){X.strokeStyle=ca(tv(drag.ht),.32-k*.03);X.beginPath();X.arc(q.x,q.y,r+k*14,0,TAU);X.stroke()}X.restore();
-    const dy=Math.min(CH-50,q.y+r+70);dial(X,q.x,dy,30,40,2,pr);label(X,drag.fuse?"LET GO: FUSE":`HOLD ${Math.round(pr*100)}%`,q.x,dy+48,10,ca("--fg"))}
-  // focus session dial and the timeline
-  if(CW>=700){const el=S.t0?(S.took||Date.now()-S.t0):0;dial(X,CW-80,74,34,50,2.2,el/15e5);X.fillStyle=ca("--k");X.beginPath();X.arc(CW-80,74,5,0,TAU);X.fill()}
-  const ty=CH-(CW<700?44:22),N=64,x0=CW<700?16:60,st=(CW-x0*2+16)/N;X.fillStyle=ca("--dim");X.fillRect(x0-16,ty-1,CW-2*x0+32,1);
-  const B=live.filter(b=>!b.root);if(B.length){const a=Math.min(...B.map(b=>b.t0??0)),z=Math.max(...B.map(b=>b.t0??0)),span=Math.max(1,z-a),col=Array.from({length:N},()=>[]);
-    for(const b of B)col[Math.min(N-1,Math.floor(((b.t0??0)-a)/span*(N-1)))].push(b);
-    col.forEach((c,i)=>{const h=Math.min(8,c.length),x=x0+i*st;for(let j=0;j<h;j++){X.fillStyle=ca(tv(c[j]),.25+(j+1)/h*.75);X.beginPath();X.arc(x,ty-8-j*6,2.1,0,TAU);X.fill()}});
-    const cx=rp&&S.replay?x0+Math.min(1,(t-rp.t0)/rp.dur)*(N-1)*st:x0+(N-1)*st;X.fillStyle=ca("--fg");X.fillRect(cx,ty-62,2,64)}}
+    const dy=Math.min(CH-50,q.y+r+70);dial(X,q.x,dy,30,40,2,pr);label(X,drag.fuse?"LET GO: MERGE":`HOLD ${Math.round(pr*100)}%`,q.x,dy+48,10,ca("--fg"))}
+  eqBar()}
+// the music bar: live levels from the sound itself, one coloured dot column per band
+function eqBar(){const ph=CW<700,ty=CH-(ph?40:26),x0=ph?16:44,st=ph?9:10,N=Math.floor((CW-2*x0)/st)+1;let fd=null;
+  if(mz.ac&&mz.out&&!mz.an){mz.an=mz.ac.createAnalyser();mz.an.fftSize=128;mz.an.smoothingTimeConstant=.82;mz.out.connect(mz.an);mz.fd=new Uint8Array(mz.an.frequencyBinCount)}
+  if(mz.an&&mz.mood&&!CFG.muted){mz.an.getByteFrequencyData(mz.fd);fd=mz.fd}
+  for(let i=0;i<N;i++){const x=x0+i*st;let h=1;
+    if(fd){const k=Math.min(fd.length-1,1+Math.floor((i%Math.ceil(N/2))/Math.ceil(N/2)*44)),v=fd[k]/255;h=Math.max(1,Math.round(v*v*9))}
+    X.fillStyle=fd?ca("h"+Math.round(40+i/N*300),.9):ca("--dim");X.beginPath();for(let j=0;j<h;j++){X.moveTo(x+2,ty-j*6);X.arc(x,ty-j*6,2,0,TAU)}X.fill()}}
 function replay(){const B=[...S.live.values()].filter(b=>!b.root);if(!B.length||reduced)return;const T=B.map(b=>b.t0??0);
   for(const b of B)b.rpl=0;S.replay={t0:now(),dur:Math.max(3000,Math.min(15000,B.length*250)),a:Math.min(...T),z:Math.max(...T)};unsel()}
 // ---------- fuse: the whole screen is the decision ----------
@@ -1263,7 +1431,7 @@ function drawFuse(t){const {a,c}=S.drop,ph=CW<700,r=ph?70:120,ax=CW/2-(ph?60:100
   X.save();X.beginPath();X.arc(ax,cy,r,0,TAU);X.clip();X.fillStyle=ca("--fg",.12);X.beginPath();X.arc(bx,cy,r,0,TAU);X.fill();X.restore();
   label(X,TAGS[a.type]||"IDEA",ax-40,cy-50,9.5,ca(tv(a)));label(X,wrap(a.text,13,r*1.1),ax-40,cy-14,13,ca("--fg"));
   label(X,TAGS[c.type]||"IDEA",bx+40,cy-50,9.5,ca(tv(c)));label(X,wrap(c.text,13,r*1.1),bx+40,cy-14,13,ca("--fg"));
-  dial(X,CW/2,cy+205,44,60,2.6,Math.min(1,(t-S.drop.t)/600))}
+  dial(X,CW/2,cy+205,44,60,2.6,Math.min(1,(t-S.drop.t)/600));eqBar()}
 // ---------- one frame ----------
 function draw(t){fitCv();pal();X.setTransform(DPR,0,0,DPR,0,0);X.clearRect(0,0,CW,CH);
   if(S.rootId==null){if(!$("void").hidden)drawVoid(t);return}
@@ -1271,21 +1439,20 @@ function draw(t){fitCv();pal();X.setTransform(DPR,0,0,DPR,0,0);X.clearRect(0,0,C
 // ---------- HUD numbers ----------
 const p2=n=>String(n).padStart(2,"0"),clk=ms=>{const s=Math.floor(ms/1e3);return s>=3600?`${Math.floor(s/3600)}:${p2(Math.floor(s/60)%60)}:${p2(s%60)}`:`${p2(Math.floor(s/60))}:${p2(s%60)}`};
 const KEYS={lofi:"A MINOR",ambient:"E MAJOR",deep:"A MINOR",upbeat:"C MAJOR",rain:"G MAJOR"},MOODW={idea:"INVENTIVE",question:"CURIOUS",task:"FOCUSED",risk:"WARY"};
-let legendK="";
-setInterval(()=>{const el=S.t0?(S.took||Date.now()-S.t0):0,c=clk(el);$("hClock").textContent=$("vSes").textContent=c;$("tlR").textContent=`00:00 ──── ${c}`;
+setInterval(()=>{const el=S.t0?(S.took||Date.now()-S.t0):0,c=clk(S.limit&&!S.took?Math.max(0,S.limit-el):el);$("hClock").textContent=$("vSes").textContent=c;
+  $("eqL").textContent=!mz.mood?"MUSIC OFF · TAP ♪ TO PLAY":CFG.muted?"MUTED":`${$("mood").selectedOptions[0].text} · ${MOODS[mz.mood].bpm} BPM`;
   $("hTempo").textContent=mz.mood?MOODS[mz.mood].bpm+" BPM":"SOUND OFF";
   const B=[...S.live.values()].filter(b=>!b.root),tn=now(),r1=B.filter(b=>tn-(b.t0??0)<3e4).length,r2=B.filter(b=>tn-(b.t0??0)>=3e4&&tn-(b.t0??0)<6e4).length;
   $("hEnergy").textContent=r1>r2+1?"RISING ▲":r1+1<r2?"FALLING ▼":r1?"STEADY ●":"CALM";$("hKey").textContent=KEYS[mz.mood]||"C MAJOR";
   const cnt={};for(const b of B)cnt[b.type]=(cnt[b.type]||0)+1;const top=Object.entries(cnt).sort((x,y)=>y[1]-x[1])[0];$("hMood").textContent=MOODW[top?.[0]]||"CURIOUS";
-  const nm=noteNames(),k=nm.join();if(k!==legendK){legendK=k;$("vLegend").replaceChildren(...TYPES.map((ty,i)=>{const s=document.createElement("span"),e=document.createElement("em");e.style.background=`var(${TV[ty]})`;s.append(e,`${TAGS[ty]} · ${nm[i]}`);return s}),Object.assign(document.createElement("span"),{className:"lf",textContent:"every bubble has its own note"}))}
   document.body.classList.toggle("music",!!mz.mood)},500);
 // ---------- the AI may whisper a suggestion; it never acts ----------
-setInterval(()=>{const tn=now();if(S.rootId==null||S.drop||!$("sheet").hidden||!$("toast").hidden||tn-lastAct<2e4||tn-lastWhisper<6e4||[...S.live.values()].some(b=>b.drag))return;
+setInterval(()=>{const tn=now();if(S.rootId==null||S.drop||S.mpick||!$("sheet").hidden||!$("toast").hidden||tn-lastAct<2e4||tn-lastWhisper<6e4||[...S.live.values()].some(b=>b.drag))return;
   const B=[...S.live.values()].filter(b=>!b.root&&!b.dead);if(B.length<6)return;let best=null,bd=1e9;
   for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],c=B[j];if(branch(a)===branch(c))continue;const d=Math.hypot(a.x-c.x,a.y-c.y)-radius(a)-radius(c);if(d<bd){bd=d;best=[a,c]}}
   if(!best)return;lastWhisper=tn;const t=$("toast"),m=document.createElement("span"),btn=document.createElement("button"),tail=document.createElement("span");
-  m.className="tmsg";m.textContent=`“${best[0].text}” and “${best[1].text}” keep drifting together. `;btn.type="button";btn.textContent="Want to fuse them?";tail.className="tail";tail.textContent=" Nothing merges unless you do it.";
-  btn.onclick=()=>toast("Drag one onto the other and hold until the ring closes. You'll see the fused idea before anything changes.");
+  m.className="tmsg";m.textContent=`“${best[0].text}” and “${best[1].text}” keep drifting together. `;btn.type="button";btn.textContent="Want to merge them?";tail.className="tail";tail.textContent=" Nothing merges unless you do it.";
+  btn.onclick=()=>toast("Hover one, press Merge, then tap the other. You'll see the merged idea before anything changes.");
   t.replaceChildren(m,btn,tail);t.classList.add("ai");t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,9000)},5e3);
 // ---------- report: receipt, DNA print and the replay phone ----------
 function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
@@ -1333,6 +1500,37 @@ function drawPhone(c){const W=282,H=602,g=sizeCv(c,W,H),B=[...S.live.values()].f
   label(g,"BUBBLESTORM",141,55,22,ca("--fg"),900,"Doto,monospace");const rs=Math.round(Math.max(3,Math.min(15,B.length*.25))),ms=S.took||(S.t0?Date.now()-S.t0:0);label(g,wrap((root?.text||"")+" · "+(inWords(ms)||"")+" in "+rs+" s",10,250).split("|")[0],141,77,10,ca("--mut"),400);
   g.fillStyle=ca("--fg",.8);for(let i=0;i<34;i++){const h=3+Math.abs(Math.sin(i*.7)*12);g.fillRect(25+i*7,540-h,4,h)}
   g.fillStyle=ca("--fg");g.fillRect(25,559,160,2);g.fillStyle=ca("--dim");g.fillRect(185,559,80,2);label(g,`▶ 0:00 / 0:${String(rs).padStart(2,"0")}`,70,583,10.5,ca("--fg"));label(g,"REPLAY ↗",222,583,10.5,ca("--fg"))}
+// ---------- r15: the right rail: music, add an idea, settings ----------
+function pops(k){for(const [b,p] of [["musBtn","musPop"],["plusBtn","addPop"]]){const on=k===p&&$(p).hidden;$(p).hidden=!on;$(b).setAttribute("aria-expanded",on)}}
+function syncMus(){const m=$("mood").value;for(const c of document.querySelectorAll("[data-m]"))c.setAttribute("aria-pressed",c.dataset.m===m);
+  $("mVol").value=$("aVol").value=CFG.vol??.6;$("mMute").textContent=CFG.muted?"Unmute":"Mute";$("mMute").setAttribute("aria-pressed",!!CFG.muted);$("aMood").value=m;$("aMute").checked=!!CFG.muted}
+function setMood(v){const s=$("mood");if(s.value!==v){s.value=v;s.dispatchEvent(new Event("change"))}syncMus()}
+$("musBtn").onclick=()=>{pops("musPop");syncMus()};
+$("plusBtn").onclick=()=>{pops("addPop");if(!$("addPop").hidden)$("addPopT").focus()};
+$("setBtn").onclick=$("vSet").onclick=()=>openSettings();
+document.querySelectorAll("[data-m]").forEach(c=>c.onclick=()=>setMood(c.dataset.m));
+$("aMood").onchange=e=>setMood(e.target.value);
+for(const id of ["mVol","aVol"])$(id).oninput=e=>{$("vol").value=e.target.value;$("vol").dispatchEvent(new Event("input"));syncMus()};
+$("mMute").onclick=$("aMute").onchange=()=>{$("muteBtn").click();syncMus()};
+$("addPopF").onsubmit=e=>{e.preventDefault();const v=$("addPopT").value.trim();if(!v)return;$("addText").value=v;$("addForm").requestSubmit();if(!$("addText").value){$("addPopT").value="";pops()}};
+// Settings: one page, like the iPhone's
+function openSettings(){unsel();pops();paintBoards();const a=$("acctPage");a.classList.toggle("guest",!user);
+  if(user)$("acctBtn").onclick();else{$("aMsg").textContent="";a.hidden=false;$("aClose").focus()}
+  const n=(PROFILE?.name||user?.user_metadata?.name||"").trim();$("aWho").textContent=n||user?.email||"Guest";$("aAv").textContent=(n||user?.email||"?").charAt(0).toUpperCase();
+  for(const b of document.querySelectorAll("#aTheme button"))b.setAttribute("aria-pressed",b.dataset.t===(paper()?"paper":"dark"));syncMus()}
+document.querySelectorAll("#aTheme button").forEach(b=>b.onclick=()=>{pal();if((b.dataset.t==="paper")!==paper())$("themeBtn").click();for(const x of document.querySelectorAll("#aTheme button"))x.setAttribute("aria-pressed",x===b)});
+// New board: save this one and go back to the opening screen
+function toVoid(){saveBoard(true);endSession();closeDrop();unsel();S.mpick=null;for(const b of S.all.values())b.el?.remove();S.all.clear();S.live.clear();
+  S.rootId=null;boardId=null;S.t0=0;S.took=0;$("seed").value=$("vseed").value="";$("sentence").hidden=true;stats();echo();$("vseed").focus()}
+// fading needs Lock, and Lock is gone: switch fading off once (still in Settings)
+if(!CFG.r15){CFG.fade=false;CFG.r15=1;saveCfg()}
+// (6) leaving or quitting the site ends that person's storm; coming back starts fresh
+addEventListener("pagehide",()=>{try{endSession()}catch{}saveBoard(true);mz.ac?.suspend()});
+addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+// (18) What's brewing? on the sign-up page: the idea typed there starts the storm once they're in
+$("sBrew").oninput=e=>{S.brew=e.target.value.trim();$("sEcho").textContent=e.target.value||"What's brewing?"};
+setInterval(()=>{if(!S.brew||!user||S.rootId!=null||tourI>=0)return;for(const g of ["signin","hello","welcome","acctPage","payPage"])if(!$(g).hidden)return;
+  $("vseed").value=S.brew;S.brew="";echo();$("vseed").focus()},400);
 
 stats();requestAnimationFrame(frame);
 $("seed").focus();if(S.rootId==null)$("vseed").focus();
@@ -1438,17 +1636,17 @@ async function paintBoards(){
   const ul=$("boardList");ul.innerHTML="";const list=await listBoards();
   if(!list.length){const li=document.createElement("li");li.className="acct";li.textContent="No boards yet. Write a sentence and press Start.";ul.append(li)}
   for(const b of list){const li=document.createElement("li"),bt=document.createElement("button"),t=document.createElement("span"),d=document.createElement("small");
-    t.textContent=b.title;d.textContent=new Date(b.updated).toLocaleDateString(undefined,{month:"short",day:"numeric"});bt.append(t,d);
+    t.textContent=nice(b.title);d.textContent=new Date(b.updated).toLocaleDateString(undefined,{month:"short",day:"numeric"});bt.append(t,d);
     if(b.id===boardId)bt.setAttribute("aria-current","true");
-    bt.onclick=()=>{saveBoard(true);restore(b.id,b.data);togBoards(false)};li.append(bt);ul.append(li)}
-}
+    bt.onclick=()=>{saveBoard(true);restore(b.id,b.data);togBoards(false);aP.hidden=true};li.dataset.id=b.id;li.dataset.t=String(b.title||"").toLowerCase();bt.prepend(bThumb(b.data));li.append(bt,pinBtn(b.id));ul.append(li)}
+  boardsExtra(ul)}
 const bBtn=$("boardsBtn"),bP=$("boards");
 function togBoards(on){bP.hidden=!on;bBtn.setAttribute("aria-expanded",String(on));if(on)paintBoards()}
 bBtn.onclick=e=>{e.stopPropagation();togBoards(bP.hidden)};
 document.addEventListener("pointerdown",e=>{if(!bP.hidden&&!bP.contains(e.target)&&!bBtn.contains(e.target))togBoards(false)});
-$("newBoard").onclick=()=>{saveBoard(true);togBoards(false);$("seed").value="";$("seed").focus();toast("Write a sentence and press Start. This board stays saved.")};
-$("pUp").onclick=()=>{togBoards(false);showSignin()};$("pIn").onclick=()=>{togBoards(false);showSignin("",false,true)};
-const sP=$("signin"),aP=$("acctPage"),S_HI="Create an account to start your free trial: 1 board and 1 pitch.";
+$("newBoard").onclick=()=>{aP.hidden=true;toVoid();toast("This board stays saved in Settings. What's next?")};
+$("pUp").onclick=()=>{aP.hidden=true;showSignin()};$("pIn").onclick=()=>{aP.hidden=true;showSignin("",false,true)};
+const sP=$("signin"),aP=$("acctPage"),S_HI="Create an account to start your free trial: 1 free board.";
 const busy=(b,on,t)=>{b.disabled=on;b.textContent=t};
 // free stand-in for Supabase's paid leaked-password check: k-anonymity range lookup, only the first 5 SHA-1 hex characters leave the browser.
 // shortcut: runs in the page, so a direct API call skips it; it only protects people from their own breached passwords. Fails open if the service is down.
@@ -1515,7 +1713,7 @@ $("pwForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;con
   if(error)return sNote(authErr(error),true);sP.hidden=true;toast("Password saved. You're signed in.")};
 $("acctBtn").onclick=()=>{if(!user)return;togBoards(false);const p=PROFILE||{};$("aName").value=p.name||user.user_metadata?.name||"";$("aEmail").value=user.email;$("aPurpose").value=p.purpose||"";$("aRole").value=p.role||"";
   document.querySelector(`input[name=aStyle][value=${p.idea_style==="detailed"?"detailed":"short"}]`).checked=true;$("aPass").value="";$("aTz").textContent=TZ?`Time zone: ${TZ.replace(/_/g," ")}, set from this device.`:"";
-  $("aForm").querySelectorAll("[aria-invalid]").forEach(x=>fieldErr(x,""));aNote(PROFILE?"":"Couldn't load your details. Check your connection.",!PROFILE);paintPlan();aP.hidden=false;$("aName").focus()};
+  $("aForm").querySelectorAll("[aria-invalid]").forEach(x=>fieldErr(x,""));aNote(PROFILE?"":"Couldn't load your details. Check your connection.",!PROFILE);paintPlan();aP.hidden=false;$("aClose").focus()};
 $("aForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const b=$("aSave"),pw=$("aPass").value,style=document.querySelector("input[name=aStyle]:checked").value;busy(b,true,"Saving…");
   if(pw&&await leaked(pw)){busy(b,false,"Save changes");return aNote(LEAKED,true)}
   let {error}=await saveProfile({name:$("aName").value.trim(),purpose:$("aPurpose").value,role:$("aRole").value.trim(),idea_style:style,lang:CFG.lang,region:CFG.region,time_zone:TZ||null});
@@ -1529,7 +1727,7 @@ function trialUsed(k){if(!sb||paid()||!CFG[k])return false;paywall();return true
 function paywall(){$("payGo").textContent="Unlock everything, "+proPrice();$("payPage").hidden=false;$("payGo").focus()}
 function paintPlan(){const p=paid();$("planName").textContent=p?"Full access":"Free trial";
   const pr=proPrice(),where="";
-  $("planNote").textContent=p?"Everything is unlocked and your boards save to your account. Thanks for backing Bubblestorm.":`Your trial includes 1 board and 1 pitch. ${pr}${where}, once, unlocks everything and saves your boards to your account. Checkout is run by Stripe, so your card never touches Bubblestorm.`;$("aUpgrade").textContent="Unlock everything, "+pr;
+  $("planNote").textContent=p?"Everything is unlocked and your boards save to your account. Thanks for backing Bubblestorm.":`Your trial includes 1 free board. ${pr}${where}, once, unlocks everything and saves your boards to your account. Checkout is run by Stripe, so your card never touches Bubblestorm.`;$("aUpgrade").textContent="Unlock everything, "+pr;
   $("aUpgrade").hidden=p||!PAY.link}
 function checkout(){if(!PAY.link)return;if(!user){$("payPage").hidden=true;showSignin();return}const u=new URL(PAY.link);
   u.search=new URLSearchParams({client_reference_id:user.id,prefilled_email:user.email});location.assign(u)} // the link's after-payment redirect is /?checkout=paid
@@ -1539,13 +1737,10 @@ $("aUpgrade").onclick=$("payGo").onclick=checkout;$("payNo").onclick=()=>{$("pay
     if(paid()){toast("You're unlocked. Your boards now save to your account.");saveBoard(true);return}}toast("Payment received. The unlock is taking longer than usual: refresh in a minute.")})()):toast("The payment didn't go through. You can try again from Settings.")}}
 // first-run tour: every step can be skipped with Next; replayed from Settings
 const TAP=matchMedia("(hover:none)").matches,TF={},TOUR=[
-  {t:"Start with one idea",x:"Type a sentence and press Start (or just type on the opening screen and press Return). Ideas grow out of it as circles.",el:"#seed",ok:()=>S.rootId!=null},
-  {t:"Add your own idea",x:"Tap + Your idea, type an idea of your own and press Add. It joins the board as a bubble.",el:"#addBtn",ok:()=>TF.mine},
-  {t:TAP?"Tap a circle":"Hover a circle",x:`${TAP?"Tap":"Hover"} any idea and its moons appear: Grow, Split, Listen, Fuse, Lock and Open.`,el:".bub:not(.root)",top:1,ok:()=>TF.peek},
-  {t:"Lock what you like",x:"Press Lock on an idea you like. Locked and attached ideas stay; the rest fade away after about 3 minutes.",el:".bub:not(.root):not(.gold)",top:1,ok:()=>[...S.live.values()].some(b=>b.gold)},
-  {t:"Attach or fuse",x:"Drag one circle onto another to attach it as a satellite. Hold it there until the ring closes, then let go to fuse them. You see the fused idea before anything changes.",el:".bub:not(.root)",top:1,ok:()=>TF.drop},
-  {t:"Simulate the idea",x:"Press Simulate idea, pick the ideas that matter most, and get a one-page plan. A simulation is final.",el:"#simBtn"},
-  {t:"Pitch it to the board",x:"Then press Pitch to board. A panel of AI experts scores it out of 10 and says why.",el:"#pitchBtn"}];
+  {t:"Start with one idea",x:"Type your idea on the opening screen and press Return. Ideas grow out of it as circles.",el:"#void .big",ok:()=>S.rootId!=null},
+  {t:"Add your own idea",x:"Tap + on the right, type an idea of your own and press Add. It joins the board as a bubble.",el:"#plusBtn",ok:()=>TF.mine},
+  {t:TAP?"Tap a circle":"Hover a circle",x:`${TAP?"Tap":"Hover"} any idea and two moons appear: Grow makes new ideas from it, Merge joins it with another.`,el:".bub:not(.root)",top:1,ok:()=>TF.peek},
+  {t:"Merge two ideas",x:`${TAP?"Tap":"Hover"} an idea, press Merge, then tap a second idea. You see the merged idea before anything changes.`,el:".bub:not(.root)",top:1,ok:()=>TF.drop}];
 document.addEventListener("pointerover",e=>{if(e.target.closest?.(".bub"))TF.peek=true});
 let tourI=-1,tourT=0;
 // sit the card beside its target with an arrow; no visible target keeps the old top/bottom spot
@@ -1556,7 +1751,7 @@ function tourPlace(el){const t=$("tour"),r=el?.getBoundingClientRect();
   t.style.left=x+"px";t.style.top=Math.max(8,below?r.bottom+g:r.top-g-h)+"px";t.querySelector(".tarr").style.left=Math.min(Math.max(14,r.left+r.width/2-x-7),w-28)+"px"}
 function tour(i){document.querySelector(".tour-hi")?.classList.remove("tour-hi");clearInterval(tourT);
   if(i<0||i>=TOUR.length){tourI=-1;$("tour").hidden=true;CFG.tourSeen=true;saveCfg();$("seed").focus();return}
-  tourI=i;const s=TOUR[i];{const h=document.querySelector("header");h.classList.toggle("open",!!(s.el&&h.querySelector(s.el)))}$("tTitle").textContent=s.t;$("tText").textContent=s.x;$("tour").classList.toggle("top",!!s.top);
+  tourI=i;const s=TOUR[i];$("tTitle").textContent=s.t;$("tText").textContent=s.x;$("tour").classList.toggle("top",!!s.top);
   $("tBack").hidden=!i;$("tNext").textContent=i===TOUR.length-1?"Start brainstorming":"Next";$("tour").hidden=false;
   const hi=()=>{const el=s.el&&document.querySelector(s.el),o=document.querySelector(".tour-hi");if(o!==el){o?.classList.remove("tour-hi");el?.classList.add("tour-hi")}tourPlace(el)};
   const gate=()=>{const done=!s.ok||s.ok();$("tNext").disabled=false;$("tStep").textContent=`${i+1} of ${TOUR.length}`+(done?"":" · try it, or press Next to skip");return done};
@@ -1564,10 +1759,14 @@ function tour(i){document.querySelector(".tour-hi")?.classList.remove("tour-hi")
   // re-place every 300ms (bubbles move, re-renders drop the class); move on by itself once the step is done
   tourT=setInterval(()=>{hi();if(!done&&gate()){done=true;setTimeout(()=>{if(tourI===i)tour(i+1)},700)}},300)}
 $("tNext").onclick=()=>tour(tourI+1);$("tBack").onclick=()=>tour(tourI-1);$("tSkip").onclick=()=>tour(-1);
-$("tourBtn").onclick=()=>{togBoards(false);tour(0)};$("aTour").onclick=()=>{aP.hidden=true;tour(0)};
+$("tourBtn").onclick=()=>{togBoards(false);tour(0)};$("aTour").onclick=()=>{aP.hidden=true;if(S.rootId!=null)toVoid();tour(0)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&tourI>=0)tour(-1)});
-$("aOut").onclick=async()=>{await sb?.auth.signOut();user=null;aP.hidden=true;toast("Signed out. Your boards stay on this device.")};
-$("aClose").onclick=()=>{aP.hidden=true;$("seed").focus()};
+$("aOut").onclick=async()=>{const m=$("mood");if(m.value){m.value="";m.dispatchEvent(new Event("change"))}mz.ac?.suspend();document.body.classList.remove("music");$("vAmbS").textContent="Tap the meter to play";
+ let r;try{r=await sb?.auth.signOut()}catch(e){r={error:e}}
+ if(r?.error)await sb?.auth.signOut({scope:"local"}).catch(()=>{}); // a failed server call must still end the session here
+ try{for(const k of Object.keys(localStorage))if(/^sb-.+-auth-token/.test(k))localStorage.removeItem(k)}catch{}
+ user=null;PROFILE=null;aP.hidden=true;showSignin("Signed out. Your boards stay on this device.",false,true)};
+$("aClose").onclick=()=>{aP.hidden=true;(S.rootId==null?$("vseed"):$("setBtn")).focus()};
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!aP.hidden)$("aClose").click();else if(!sP.hidden&&!$("sSkip").hidden&&$("pwForm").hidden)$("sSkip").click()});
 $("sSkip").onclick=()=>{sP.hidden=true;$("seed").focus()};
 {// a sign-in link that failed comes back with error_code in the hash or query
@@ -1576,7 +1775,7 @@ $("sSkip").onclick=()=>{sP.hidden=true;$("seed").focus()};
 sb?.auth.onAuthStateChange((e,s)=>{/* later tick: auth calls inside this callback can deadlock */user=s?.user||null;$("demoBtn").hidden=!!user||S.rootId!=null;
   if(e==="PASSWORD_RECOVERY")setTimeout(showNewPw);else if(user&&!sP.hidden){sP.hidden=true;$("seed").focus()}
   if(user&&(e==="SIGNED_IN"||e==="INITIAL_SESSION"))setTimeout(()=>loadProfile(user));if(!user){PROFILE=null;aP.hidden=true}if(!bP.hidden)paintBoards()});
-{const last=(()=>{try{return localStorage.getItem("bs-last")}catch{return null}})(),d=last&&localBoards()[last];if(d)restore(last,d.data);else $("demoBtn").hidden=!!user} // reopen the last board
+{const last=(()=>{try{return localStorage.getItem("bs-last")}catch{return null}})(),d=last&&localBoards()[last];$("demoBtn").hidden=!!user}
 // example board: no AI, not saved (no board id); growing it asks the visitor to sign up
 const DEMO={v:1,seq:9,simDone:true,simGold:["Quiet zones you can book","Day pass with fast Wi-Fi"],
   plan:"# Concept\nA café built for people who work from it: bookable quiet zones and a day pass, so laptop guests pay for the hours they stay.\n# Who it's for\n- Remote workers and freelancers within a 15-minute walk\n- Small teams who need a place to meet once a week\n# First 30 days\n1. Turn the back room into 3 bookable quiet zones\n2. Sell a day pass with fast Wi-Fi and unlimited drip coffee\n3. Track seat hours against coffee sales each week\n# Risks\n- Laptop campers who buy one drink and stay all day\n- Noise from the coffee bar reaching the quiet zones\n# Next step\nTest the day pass for two weeks at one price, then adjust.",
@@ -1594,7 +1793,345 @@ const DEMO={v:1,seq:9,simDone:true,simGold:["Quiet zones you can book","Day pass
     {id:7,text:"Phone booths for calls",angle:"wild",parent:2,type:"idea",x:-300,y:10},
     {id:8,text:"Monthly membership tier",angle:"practical",parent:3,type:"idea",x:300,y:10},
     {id:9,text:"Free first hour",angle:"wild",parent:3,type:"idea",x:120,y:180}]};
-$("demoBtn").onclick=()=>{restore(null,DEMO);toast("This is an example board. Sign up to grow your own and run Simulate and Pitch on it.")};
+$("demoBtn").onclick=()=>{restore(null,DEMO);toast("This is an example board. Sign up to grow your own.")};
+
+
+// ================= round 15b: Sir's 24 change requests =================
+const mk2=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const PRICE=()=>{try{return proPrice()}catch{return "$9.99"}};
+const MAIL="admin@bubblestormai.com"; // shortcut: contact address awaits Sir's confirm before going live
+const OAUTH={google:false,apple:false}; // flip once each provider is switched on in Supabase
+const PROOF=""; // e.g. "Join 1,000+ thinkers" - only once it is true
+const FOOT=()=>mk2("footer",{className:"lfoot",innerHTML:`<a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:${MAIL}">Contact</a> · © 2026 Bubblestorm`});
+CFG.gr??={};CFG.pins??=[];
+
+// ---------- the clarity line, animated as a 15-second storm replay: Fog > Storm > Simulate > Clarity ----------
+const STATIONS=["Fog","Storm","Simulate","Clarity"];
+const REEL={root:"Should I start a food truck?",kids:["Office park lunches","Pre-order by app","Weekend markets","Catering for gyms","Breakfast bowls","Instagram menu drops"],merged:"Pre-order office lunches",odds:"62–70%"};
+function clarityAnim(cv,{line=true,loop=15000}={}){const g=cv.getContext("2d");let t0=performance.now();
+  const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||"#888";
+  const ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
+  const wrap=(t,w)=>{const L=[];let l="";for(const x of t.split(" ")){const n=l?l+" "+x:x;if(g.measureText(n).width>w&&l){L.push(l);l=x}else l=n}L.push(l);return L};
+  // a glowing, labelled bubble like the real board's
+  const bub=(x,y,r,c,txt,a=1,glow=14)=>{if(a<=0)return;g.globalAlpha=a;g.shadowColor=c;g.shadowBlur=glow;g.beginPath();g.arc(x,y,r,0,7);g.globalAlpha=a*.18;g.fillStyle=c;g.fill();g.globalAlpha=a;g.lineWidth=2;g.strokeStyle=c;g.stroke();g.shadowBlur=0;
+    if(txt){g.fillStyle=col("--fg");g.textAlign="center";g.font=`600 ${Math.max(9,Math.round(r*.27))}px Inter,sans-serif`;const L=wrap(txt,r*1.6),lh=r*.32;L.forEach((s,i)=>g.fillText(s,x,y+(i-(L.length-1)/2)*lh+lh*.33))}g.globalAlpha=1};
+  function draw(t){if(!cv.isConnected)return;if(!cv.offsetParent){setTimeout(()=>requestAnimationFrame(draw),400);return}
+    const d=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*d){cv.width=W*d;cv.height=H*d}
+    g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+    const fg=col("--fg"),C=[col("--p"),col("--w"),col("--c"),col("--k")];
+    const N=STATIONS.length,T=((t-t0)%loop)/loop*N,ph=Math.floor(T),u=T-ph,sh=line?H-26:H,cx=W/2,cy=sh/2,R=Math.min(W*.9,sh)*.13;
+    if(ph===0){g.save();g.filter=`blur(${(1-ease(u*1.4))*7}px)`;g.fillStyle=fg;g.textAlign="center";g.font=`700 ${Math.round(R*.5)}px Inter,sans-serif`;g.fillText(REEL.root,cx,cy);g.restore()}
+    else{const n=ph===1?Math.ceil(ease(u*1.2)*6):6,m=ph>=2?ease(ph===2?u*2:1):0,mx=cx+R*2.4,my=cy-R*.9;
+      bub(cx,cy,R,fg,REEL.root,1,18);
+      if(ph===1){g.globalAlpha=.9;g.lineWidth=2;g.strokeStyle=C[1];g.shadowColor=C[1];g.shadowBlur=10;g.beginPath();g.arc(cx,cy,R+9,-1.571,-1.571+6.283*(1-u));g.stroke();g.shadowBlur=0;g.globalAlpha=1}
+      for(let i=0;i<n;i++){const a=i/6*6.283+.5;let x=cx+Math.cos(a)*R*2.6,y=cy+Math.sin(a)*R*1.75;
+        if(i<2&&m){x+=(mx-x)*m;y+=(my-y)*m}if(i<2&&m>=1)continue;bub(x,y,R*.62,C[i%4],REEL.kids[i],ph>=2&&i>=2?.35:1)}
+      if(m>=1)bub(mx,my,R*.85,C[1],REEL.merged,1,26);
+      if(ph===2&&u>.45){const k=ease((u-.45)*3);g.globalAlpha=k;g.fillStyle=fg;g.textAlign="center";g.font=`700 ${Math.round(R*.5)}px Inter,sans-serif`;g.fillText(REEL.odds,mx,my+R*1.55);
+        g.font=`500 ${Math.round(R*.2)}px Inter,sans-serif`;g.fillText("chance of success",mx,my+R*1.85);g.globalAlpha=1}
+      if(ph===3){const k=ease(u*1.6),cw=Math.min(W*.7,340),chh=Math.min(sh*.52,200),x=cx-cw/2,y=sh-chh*k-4;g.globalAlpha=.97*k;g.fillStyle=col("--bg");g.strokeStyle=fg;g.lineWidth=1.5;g.beginPath();g.roundRect(x,y,cw,chh,12);g.fill();g.stroke();
+        g.fillStyle=fg;g.textAlign="left";g.font=`700 ${Math.round(chh*.11)}px Inter,sans-serif`;g.fillText("Clarity card",x+16,y+chh*.2);g.font=`400 ${Math.round(chh*.085)}px Inter,sans-serif`;
+        [REEL.merged,"Odds "+REEL.odds,"✓ Top 3 next steps"].forEach((s,i)=>g.fillText(s,x+16,y+chh*(.42+i*.18)));g.globalAlpha=1}}
+    // a small station line: the current step is bright
+    if(line){g.font=`600 ${W<520?10:11}px "Space Mono",monospace`;g.textAlign="center";const txt=STATIONS.join("  ›  "),w=g.measureText(txt).width;let x=cx-w/2;
+      STATIONS.forEach((s,i)=>{g.textAlign="left";g.fillStyle=i===ph?fg:col("--mut");g.globalAlpha=i===ph?1:.6;g.fillText(s.toUpperCase(),x,H-8);x+=g.measureText(s.toUpperCase()+"  ›  ").width});g.globalAlpha=1}
+    requestAnimationFrame(draw)}
+  requestAnimationFrame(draw)}
+
+// ---------- (op3tgo, tmy6qk) public landing page, before sign-up ----------
+const LAND=mk2("div",{id:"landing",className:"lgate",hidden:true});LAND.setAttribute("role","dialog");LAND.setAttribute("aria-modal","true");LAND.setAttribute("aria-labelledby","lTitle");
+LAND.innerHTML=`<div class="lnav"><b class="doto">BUBBLESTORM</b></div>
+<h1 id="lTitle">Turn a foggy idea into a clear plan.</h1>
+<p class="lsub">For founders, creators and teams. Type a hunch, storm it on a timer, simulate how it would do, and leave with a Clarity card.</p>
+<canvas id="lAnim" role="img" aria-label="Should I start a food truck? The idea storms into glowing bubbles, two merge, a simulation gives 62 to 70 percent odds, and a Clarity card slides up"></canvas>
+<div class="lbtns"><button type="button" class="btn primary" id="lGo">Start free</button><button type="button" class="btn" id="lIn2">Sign in</button></div>
+<p class="lproof" id="lProof" hidden></p>
+<div class="lplans"><div><h3>Free</h3><ul><li>1 board</li><li>5 grows per board</li><li>3 simulations</li><li>2 music tracks</li><li>Share as image</li></ul></div>
+<div class="pro"><h3>Founding member · <span class="lp"></span> lifetime</h3><small>One payment, only for the first 500 members</small><ul><li>Unlimited boards, grows and simulations</li><li>All music</li><li>Clarity card and PDF export</li><li>Clean replay videos</li></ul></div></div>`;
+LAND.append(FOOT());document.body.append(LAND);
+if(PROOF){$("lProof").textContent=PROOF;$("lProof").hidden=false}
+let landT=0;const landIv=setInterval(()=>{landT+=300;if(user){LAND.hidden=true;clearInterval(landIv);return}
+  if((!sP.hidden||!$("welcome").hidden)&&!sessionStorage.getItem("landed")){sessionStorage.setItem("landed","1");LAND.querySelector(".lp").textContent=PRICE();LAND.hidden=false;$("lGo").focus();clearInterval(landIv)}
+  if(landT>8000)clearInterval(landIv)},300);
+clarityAnim($("lAnim"));
+$("lGo").onclick=()=>{LAND.hidden=true;if(!$("welcome").hidden)return $("wGo").focus();sTab(true);$("uName").focus()};
+$("lIn2").onclick=()=>{LAND.hidden=true;if(!$("welcome").hidden)$("wGo").click();sTab(false);$("iEmail").focus()};
+
+// ---------- (op3tgo, 7h682q) sign-up / sign-in ----------
+$("sBrew").placeholder="e.g. a weekend food truck for healthy breakfasts";
+document.querySelector("#signin .wmark").after(mk2("p",{className:"sfor",textContent:"For anyone with an idea: founders, creators, teams and students."}));
+$("uGo").before(mk2("label",{className:"consent",innerHTML:`<input type="checkbox" id="uAgree" required data-msg="Tick this to create your account."><span>I agree to the <a href="terms.html" target="_blank">Terms</a> (including payments, refunds and limits of liability) and the <a href="privacy.html" target="_blank">Privacy Policy</a>, and I understand my ideas are processed by an AI service to make suggestions.</span>`}));
+const soc=mk2("div",{className:"soc"});for(const [p,l] of [["google","Continue with Google"]]){const b=mk2("button",{type:"button",className:"btn",textContent:l});
+  b.onclick=async()=>{if(!OAUTH[p])return toast(`${l.slice(14)} sign-in is coming soon. Use email for now.`);await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+location.pathname}})};soc.append(b)}
+$("sTabs").after(soc);
+// passwordless: an emailed code or link, no password needed
+const otpF=mk2("form",{className:"aform",id:"otpForm",hidden:true,innerHTML:`<label>Code from the email<input id="oCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000" required data-msg="Enter the 6-digit code from the email."></label><small class="lhint">Or tap the link in that email.</small><button class="btn primary" type="submit">Sign in</button><button type="button" class="linkbtn" id="oBack">Use my password</button>`});
+$("inForm").after(otpF);
+$("iForgot").before(mk2("button",{type:"button",className:"linkbtn",id:"iCode",textContent:"Email me a sign-in code instead"}));
+$("iCode").onclick=async()=>{const em=$("iEmail").value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){fieldErr($("iEmail"),"Enter your email first.");$("iEmail").focus();return}
+  const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});
+  if(error)return sNote("We couldn't send a code to that email. Check it, or create an account.",true);
+  otpF.dataset.em=em;$("inForm").hidden=true;otpF.hidden=false;sNote(`We emailed a code to ${em}.`);$("oCode").focus()};
+otpF.onsubmit=async e=>{e.preventDefault();if(!check(otpF))return;const {error}=await sb.auth.verifyOtp({email:otpF.dataset.em,token:$("oCode").value.trim(),type:"email"});
+  if(error)sNote("That code didn't work. Check it, or ask for a new one.",true)};
+$("oBack").onclick=()=>{otpF.hidden=true;$("inForm").hidden=false};
+for(const id of ["tUp","tIn"])$(id).addEventListener("click",()=>otpF.hidden=true);
+$("sSkip").after(mk2("small",{className:"sskip",textContent:"Not now: you land on the opening screen as a guest. Boards save on this device."}));
+$("sSkip").addEventListener("click",()=>setTimeout(()=>toast("You're in as a guest. Type an idea to look around."),300));
+$("signin").append(FOOT());
+
+// ---------- (e6maiy) welcome: 3-step tour, a sample storm, templates by purpose ----------
+TOUR.splice(1,1); // Start, Tap a circle, Merge
+const TPL={"Startup idea":"A startup that ","YouTube video":"A YouTube video about ","Product launch":"A launch plan for ","Side hustle":"A side hustle doing ","Event plan":"An event for "};
+const tplOrder=()=>{const p=PROFILE?.purpose,o=Object.keys(TPL);const first={business:["Startup idea","Product launch","Side hustle"],work:["Product launch","Event plan","Startup idea"],personal:["Side hustle","YouTube video","Event plan"],study:["Side hustle","Startup idea","Event plan"]}[p]||[];return [...new Set([...first,...o])]};
+function useTpl(k){$("vseed").value=TPL[k];echo();$("vseed").focus()}
+{const h=$("hello");h.querySelector("p").textContent="Your account is ready. Here's the idea in 20 seconds:";h.querySelector("p").after(mk2("canvas",{id:"hAnim"}));
+  const row=mk2("div",{className:"vtpl",id:"hTpl"});h.querySelector(".hbtns").before(row);clarityAnim($("hAnim"))}
+const _hello=hello;hello=u=>{_hello(u);const r=$("hTpl");r.replaceChildren(mk2("small",{textContent:"Or start from one:"}));
+  for(const k of tplOrder().slice(0,3)){const b=mk2("button",{type:"button",textContent:k});b.onclick=()=>{$("hGo").click();setTimeout(()=>useTpl(k),60)};r.append(b)}};
+
+// ---------- (gx8wl1) the idea-entry screen: prefill, never auto-start ----------
+document.querySelector("#void .vsub").innerHTML="A full idea or just a hunch. Press <b>Return</b> to start the storm. Once it starts, the centre idea stays as you typed it.";
+{const r=mk2("div",{className:"vtpl",id:"vTpl"});for(const k of Object.keys(TPL)){const b=mk2("button",{type:"button",textContent:k});b.onclick=()=>useTpl(k);r.append(b)}
+  document.querySelector("#void .vsub").after(r,mk2("p",{className:"vstreak",id:"vStreak",hidden:true}),mk2("button",{type:"button",className:"kp",id:"vInvite",textContent:"Invite a friend"}))}
+// the typed words fly into the centre as the storm starts
+$("void").addEventListener("submit",()=>{const v=$("vseed").value.trim();if(!v||reduced)return;const g=mk2("div",{className:"ghost",textContent:v});g.style.fontSize=getComputedStyle($("vEcho").parentElement).fontSize;document.body.append(g);
+  g.animate([{scale:1,opacity:1,filter:"blur(7px)"},{scale:1,opacity:1,filter:"blur(0px)",offset:.5},{scale:.2,opacity:0,filter:"blur(0px)"}],{duration:1300,easing:"cubic-bezier(.2,.8,.3,1)"}).onfinish=()=>g.remove();
+  $("cv")?.animate([{scale:.92,opacity:.2},{scale:1,opacity:1}],{duration:700,easing:"cubic-bezier(.2,.8,.3,1)"})},true);
+
+// ---------- (3rbu9i, 0k35eq) streak, trial note, invite ----------
+let voidWas=true;setInterval(()=>{const on=!$("void").hidden;if(on&&!voidWas){paintTpl();paintStreak()}voidWas=on},500);
+function paintTpl(){const r=$("vTpl");for(const k of tplOrder())r.append([...r.children].find(b=>b.textContent===k))}
+async function paintStreak(){let n=0;try{n=(await listBoards()).length}catch{}const e=$("vStreak"),used=user&&!paid()&&CFG.trialBoards;
+  e.textContent=(n?`You've cleared ${n} foggy idea${n===1?"":"s"}. `:"")+(used?`Your free board is used. New boards come with founding membership (${PRICE()}).`:"");e.hidden=!e.textContent}
+paintStreak();
+$("vInvite").onclick=async()=>{const url="https://bubblestormai.com/?ref="+(user?.id||"").slice(0,8),text="Turn a foggy idea into a clear plan with me on Bubblestorm.";
+  try{if(navigator.share)await navigator.share({title:"Bubblestorm",text,url});else{await navigator.clipboard.writeText(url);toast("Invite link copied.")}}catch{}};
+
+// ---------- (zi73b0) first-time hint ----------
+setInterval(()=>{if(CFG.hint1||S.rootId==null||S.live.size<3||!$("toast").hidden)return;CFG.hint1=1;saveCfg();toast(TAP?"Tap a bubble to grow or merge it.":"Hover or tap a bubble to grow or merge it.")},700);
+
+// ---------- (xall9e) free plan: 5 grows per board ----------
+const GMAX=5,grLeft=()=>paid()?Infinity:Math.max(0,GMAX-(CFG.gr[boardId]||0));
+const UP=mk2("div",{id:"upCard",hidden:true,innerHTML:`<p id="upMsg"></p><button type="button" class="btn primary" id="upGo"></button><button type="button" class="linkbtn" id="upX">Not now</button>`});document.body.append(UP);
+const PT0=$("payTitle").textContent;const _pw=paywall;paywall=()=>{$("payTitle").textContent=PT0;_pw()};
+function upCard(msg){$("upMsg").textContent=msg;$("upGo").textContent="Become a founding member – "+PRICE();UP.hidden=false;$("upGo").focus()}
+$("upGo").onclick=()=>{UP.hidden=true;paywall();$("payTitle").textContent="Become a founding member"};$("upX").onclick=()=>UP.hidden=true;
+function spendGrow(){if(paid())return true;if(grLeft()<=0){upCard(`You've used your ${GMAX} free grows on this board. Your storm is just getting good.`);return false}
+  CFG.gr[boardId]=(CFG.gr[boardId]||0)+1;saveCfg();return true}
+document.addEventListener("click",e=>{if(!e.target.closest?.('#orbit [data-a=grow],#tapMenu [data-a=grow],#calm'))return;if(!spendGrow()){e.stopImmediatePropagation();e.preventDefault()}},true);
+document.querySelector("#hud .hs").append(mk2("span",{id:"grLeft"}));
+setInterval(()=>{const l=grLeft();$("grLeft").textContent=S.rootId==null||l===Infinity?"":` · ${l} free grow${l===1?"":"s"} left`},500);
+
+// ---------- (0yg7en) merge: a visible Cancel ----------
+const MC=mk2("button",{type:"button",id:"mCancel",hidden:true,textContent:"Cancel merge"});document.body.append(MC);
+MC.onclick=()=>{S.mpick=null;MC.hidden=true;toast("Merge cancelled. Nothing changed.")};
+setInterval(()=>MC.hidden=!S.mpick,150);
+
+// ---------- (ij5rw0) merge preview: before → after ----------
+$("fuseTxt").before(mk2("small",{id:"fuseBA"}));
+const _af=askFuse;askFuse=(a,c,text,x,y)=>{const p=_af(a,c,text,x,y);$("fuseBA").textContent=`“${nice(a.text)}” + “${nice(c.text)}”  →  merged`;return p};
+
+// ---------- (rpm7kh) after a merge: take the result away ----------
+const _merge=merge;merge=async(...a)=>{const d=snapshot();if(d)(S.hist??=[]).push({t:Date.now(),d,n:d.nodes.length});S.hist=S.hist?.slice(-10);const r=await _merge(...a);paintOut();return r};
+const OUT=mk2("div",{id:"outBar",hidden:true});document.body.append(OUT);
+const outBtns=[["Clarity card","pro",()=>$("simBtn").onclick()],["Export PDF","pro",()=>print()],["Task list","",()=>copyTxt(tasks(),"Task list copied. Paste it anywhere.")],
+  ["Google Docs","",()=>{copyTxt(tasks("doc"),"Copied. Paste it into the new Google Doc.");open("https://docs.new","_blank","noopener")}],["Share link","",shareLink],
+  ["Undo merge","",()=>{if(S.undoBtn?.isConnected!==false&&S.undoBtn?.onclick){S.undoBtn.onclick();S.undoBtn=null;paintOut()}else toast("Nothing to undo.")}],["History","",histPop]];
+for(const [l,pro,f] of outBtns){const b=mk2("button",{type:"button",textContent:l});if(pro)b.className="pro";b.onclick=()=>{if(pro&&!paid()){paywall();$("payTitle").textContent=l+" comes with founding membership";return}f()};OUT.append(b)}
+function paintOut(){OUT.hidden=!S.didMerge||S.rootId==null||!$("sheet").hidden}
+setInterval(paintOut,600);
+function tasks(doc){const R=S.all.get(S.rootId),L=[...S.live.values()].filter(b=>!b.root).sort((a,b)=>(b.gold|0)-(a.gold|0));
+  return (doc?`${nice(R?.text||"")}\n\n`:"")+L.map(b=>(doc?"• ":"☐ ")+nice(b.text)).join("\n")}
+async function copyTxt(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch{toast("Couldn't copy here. Try again.")}}
+function shareLink(){const d=snapshot();if(!d)return;const lite={v:1,nodes:d.nodes.map(n=>({id:n.id,text:n.text,angle:n.angle,parent:n.parent,type:n.type,root:n.root,host:n.host,parent2:n.parent2}))};
+  const h=btoa(unescape(encodeURIComponent(JSON.stringify(lite)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");copyTxt("https://bubblestormai.com/#b="+h,"Share link copied. Anyone with it sees a copy of this board.")}
+function histPop(){const h=S.hist||[];if(!h.length)return toast("No earlier versions yet.");const t=$("toast"),m=mk2("span",{className:"tmsg",textContent:"Go back to:"});t.replaceChildren(m);
+  h.slice(-3).reverse().forEach(v=>{const b=mk2("button",{textContent:new Date(v.t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+` · ${v.n}`});b.onclick=()=>{t.hidden=true;restore(boardId,v.d);toast("Board restored to that version.")};t.append(b)});t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,8000)}
+// a shared link opens a sanitised copy
+if(/^#b=/.test(location.hash))setTimeout(()=>{try{const j=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3).replace(/-/g,"+").replace(/_/g,"/")))));
+  const num=v=>Number.isFinite(+v)?+v:null,str=(v,n)=>String(v??"").slice(0,n);
+  const nodes=(j.nodes||[]).slice(0,200).map(n=>({id:num(n.id),text:str(n.text,120),angle:str(n.angle,20),parent:num(n.parent),type:TYPES.includes(n.type)?n.type:"idea",root:!!n.root,host:num(n.host),parent2:num(n.parent2)})).filter(n=>n.id!=null&&n.text);
+  if(nodes.some(n=>n.root)){history.replaceState(null,"",location.pathname);restore(null,{v:1,nodes});toast("A shared board. This is your own copy.")}}catch{toast("That share link is broken.")}},1800);
+
+// ---------- (y0ywml) music: 2 free tracks ----------
+const FREEM=["","lofi","rain"],lockedM=v=>!paid()&&!FREEM.includes(v);
+document.addEventListener("click",e=>{const c=e.target.closest?.("#musPop [data-m]");if(c&&lockedM(c.dataset.m)){e.stopImmediatePropagation();upCard("Lo-fi and Rain are free. The full music library comes with founding membership.")}},true);
+$("aMood").addEventListener("change",e=>{if(lockedM(e.target.value)){e.stopImmediatePropagation();e.target.value=mz.mood||"";upCard("Lo-fi and Rain are free. The full music library comes with founding membership.")}},true);
+setInterval(()=>{document.body.classList.toggle("paid",paid());for(const c of document.querySelectorAll("#musPop [data-m]"))c.classList.toggle("pro",!FREEM.includes(c.dataset.m))},1000);
+
+// ---------- (vhr0gq) your own bubble gets 2 follow-ups on offer ----------
+$("addForm").addEventListener("submit",()=>setTimeout(()=>{const b=[...S.live.values()].filter(b=>b.angle==="mine").sort((x,y)=>y.id-x.id)[0];if(!b||b.offered)return;b.offered=1;
+  toast(`Added “${nice(b.text)}”.`);const u=mk2("button",{textContent:"Grow 2 follow-ups"});u.onclick=()=>{$("toast").hidden=true;if(spendGrow()){b.max=2;expand(b)}};$("toast").append(u)},60));
+
+// ---------- (r7dspa, 1iuk0c) share as image, 9:16, Dark or Paper ----------
+const SHB=mk2("button",{type:"button",id:"shareBtn",title:"Share as image",innerHTML:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>`});
+SHB.setAttribute("aria-label","Share as image");$("setBtn").before(SHB);
+const SP=mk2("div",{className:"pop",id:"sharePop",hidden:true,innerHTML:`<h4>Share as image</h4><div class="chips"><button type="button" data-sh="dark">Dark</button><button type="button" data-sh="paper">Paper</button></div><small>A 9:16 picture for Stories, TikTok and X.</small>`});$("musPop").before(SP);
+SHB.onclick=()=>{const on=SP.hidden;pops();SP.hidden=!on};
+SP.onclick=e=>{const b=e.target.closest("[data-sh]");if(b){SP.hidden=true;shareImg(b.dataset.sh==="paper")}};
+const frames=n=>new Promise(r=>{const f=()=>--n?requestAnimationFrame(f):r();requestAnimationFrame(f)});
+function compose(g,W,H,top,wm){const cs=getComputedStyle(document.documentElement),fg=cs.getPropertyValue("--fg").trim();g.fillStyle=cs.getPropertyValue("--bg").trim()||"#000";g.fillRect(0,0,W,H);
+  const cv=$("cv"),o=cv.getBoundingClientRect();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const e of document.querySelectorAll(".bub")){const r=e.getBoundingClientRect();if(!r.width)continue;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)}
+  if(x0>x1){x0=o.left;y0=o.top;x1=o.right;y1=o.bottom}x0=Math.max(o.left,x0-40)-o.left;y0=Math.max(o.top,y0-40)-o.top;x1=Math.min(o.right,x1+40)-o.left;y1=Math.min(o.bottom,y1+40)-o.top; // crop to the bubbles
+  const bw=x1-x0,bh=y1-y0,sc=Math.min(W*.94/bw,(H-top*2)/bh),dw=bw*sc,dh=bh*sc;
+  for(const k of cv.parentElement.querySelectorAll(":scope > canvas"))if(k.width){const d=k.width/cv.clientWidth;g.drawImage(k,x0*d,y0*d,bw*d,bh*d,(W-dw)/2,top+(H-top*2-dh)/2,dw,dh)}
+  g.fillStyle=fg;g.textAlign="center";g.font=`700 ${W*.03}px "Space Mono",monospace`;g.fillText("BUBBLESTORM",W/2,top*.38);
+  g.font=`600 ${W*.045}px Inter,sans-serif`;g.fillText(nice(S.all.get(S.rootId)?.text||"").slice(0,48),W/2,top*.75);
+  if(wm){g.globalAlpha=.75;g.font=`500 ${W*.026}px Inter,sans-serif`;g.fillText("Made with Bubblestorm · bubblestormai.com",W/2,H-top*.35);g.globalAlpha=1}}
+async function shareImg(paper){if(S.rootId==null)return;const was=!!CFG.paper;unsel();if(was!==paper){CFG.paper=paper;theme();await frames(3)}
+  const c=mk2("canvas",{width:1080,height:1920});compose(c.getContext("2d"),1080,1920,230,true);if(was!==paper){CFG.paper=was;theme()}
+  c.toBlob(b=>showOut(b,"bubblestorm-storm.png","img"),"image/png")}
+const SO=mk2("div",{id:"shareOut",hidden:true,innerHTML:`<div class="sobox"><div id="soMedia"></div><div class="sorow"><button type="button" class="btn primary" id="soShare">Share</button><a class="btn" id="soDl">Download</a><button type="button" class="linkbtn" id="soX">Close</button></div></div>`});document.body.append(SO);
+function showOut(blob,name,kind){const url=URL.createObjectURL(blob),m=mk2(kind==="img"?"img":"video",{src:url,alt:"Your storm"});if(kind!=="img"){m.controls=true;m.muted=true;m.loop=true;m.autoplay=true;m.playsInline=true}
+  $("soMedia").replaceChildren(m);$("soDl").href=url;$("soDl").download=name;const f=new File([blob],name,{type:blob.type});
+  $("soShare").hidden=!navigator.canShare?.({files:[f]});$("soShare").onclick=()=>navigator.share({files:[f],title:"Bubblestorm"}).catch(()=>{});SO.hidden=false;$("soDl").focus()}
+$("soX").onclick=()=>{SO.hidden=true;URL.revokeObjectURL($("soDl").href)};
+// prints and PDFs always use Paper
+let prP=null;addEventListener("beforeprint",()=>{prP=!!CFG.paper;CFG.paper=true;theme()});addEventListener("afterprint",()=>{if(prP!==null){CFG.paper=prP;theme();prP=null}});
+
+// ---------- (x0ac8m) replay as a 15-second vertical video ----------
+const VB=mk2("button",{type:"button",id:"vidBtn",textContent:"● SAVE VIDEO"});$("tlPlay").after(VB);
+VB.onclick=()=>{if(VB.disabled||S.rootId==null)return;if(!window.MediaRecorder)return toast("This browser can't record video. Try Chrome or Safari.");
+  const c=mk2("canvas",{width:720,height:1280}),g=c.getContext("2d"),st=c.captureStream(30),wm=!paid();let dest=null;
+  if(mz.ac&&mz.out&&mz.mood){dest=mz.ac.createMediaStreamDestination();mz.out.connect(dest);for(const t of dest.stream.getAudioTracks())st.addTrack(t)}
+  const type=["video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>MediaRecorder.isTypeSupported(t)),rec=new MediaRecorder(st,type?{mimeType:type}:{}),parts=[];
+  rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+  rec.onstop=()=>{VB.disabled=false;VB.textContent="● SAVE VIDEO";if(dest)try{mz.out.disconnect(dest)}catch{}showOut(new Blob(parts,{type:rec.mimeType}),"bubblestorm-replay."+(/mp4/.test(rec.mimeType)?"mp4":"webm"),"video")};
+  const t0=performance.now(),draw=()=>{compose(g,720,1280,150,wm);const s=15-Math.floor((performance.now()-t0)/1000);VB.textContent=`● REC ${Math.max(0,s)}s`;if(rec.state==="recording")requestAnimationFrame(draw)};
+  VB.disabled=true;rec.start();replay();draw();setTimeout(()=>rec.stop(),15000)};
+
+// ---------- (g3mf9t) Settings: free vs the unlock, receipt, refunds ----------
+$("planNote").after(mk2("div",{className:"ftable",innerHTML:`<table><thead><tr><th></th><th>Free</th><th>Founding member</th></tr></thead><tbody>
+<tr><td>Boards</td><td>1</td><td>Unlimited</td></tr><tr><td>Grows per board</td><td>5</td><td>Unlimited</td></tr><tr><td>Simulations</td><td>3</td><td>Unlimited</td></tr><tr><td>Music</td><td>2 tracks</td><td>All 6</td></tr>
+<tr><td>Clarity card, PDF</td><td>–</td><td>Yes</td></tr><tr><td>Replay video</td><td>Watermark</td><td>Clean</td></tr></tbody></table>
+<small class="lhint">Founding member: one payment for life, only for the first 500 members. Stripe emails your receipt. <a href="terms.html#refunds" target="_blank">Refund policy</a></small>`}));
+// ---------- (w21oug) language ----------
+document.querySelector("#aForm .two").after(mk2("small",{className:"lhint",textContent:"Ideas and plans come back in the language you pick. Menus stay in English for now."}));
+// ---------- (wfqnfm) system theme, your data, delete, feedback ----------
+{const b=mk2("button",{type:"button",textContent:"System"});b.dataset.t="system";b.setAttribute("aria-pressed",String(!!CFG.themeSys));$("aTheme").append(b);
+  const mq=matchMedia("(prefers-color-scheme: light)"),sys=()=>{if(!CFG.themeSys)return;CFG.paper=mq.matches;saveCfg();theme()};mq.addEventListener("change",sys);
+  $("aTheme").addEventListener("click",e=>{const t=e.target.closest("[data-t]");if(!t)return;CFG.themeSys=t.dataset.t==="system";saveCfg();sys();for(const x of $("aTheme").children)x.setAttribute("aria-pressed",String(x===t))},true);
+  $("aTour").after(mk2("button",{className:"srow",type:"button",id:"aData",innerHTML:"Download my data<i>↓</i>"}),mk2("a",{className:"srow",id:"aDel",href:`mailto:${MAIL}?subject=Delete%20my%20Bubblestorm%20account`,innerHTML:"Delete my account<i>›</i>"}),
+    mk2("a",{className:"srow",id:"aRate",href:`mailto:${MAIL}?subject=Bubblestorm%20feedback`,innerHTML:"Rate us / Send feedback<i>›</i>"}));
+  $("aData").onclick=async()=>{let boards=[];try{boards=await listBoards()}catch{}const j={exported:new Date().toISOString(),account:user?{email:user.email,profile:PROFILE}:null,settings:CFG,boards};
+    const a=mk2("a",{href:URL.createObjectURL(new Blob([JSON.stringify(j,null,2)],{type:"application/json"})),download:"bubblestorm-my-data.json"});a.click();toast("Your data is downloading.")}}
+
+// ---------- (n32izi) boards: search, pin, thumbnail ----------
+function bThumb(d){const c=mk2("canvas",{width:96,height:96,className:"bthumb"}),g=c.getContext("2d"),N=(d?.nodes||[]).filter(n=>!n.root).slice(0,24),cs=getComputedStyle(document.documentElement);
+  const C=[cs.getPropertyValue("--p"),cs.getPropertyValue("--w"),cs.getPropertyValue("--c"),cs.getPropertyValue("--k")];g.lineWidth=3;
+  g.strokeStyle=cs.getPropertyValue("--fg");g.beginPath();g.arc(48,48,10,0,7);g.stroke();N.forEach((n,i)=>{const a=i*2.4,r=22+(i%3)*9;g.strokeStyle=C[i%4];g.beginPath();g.arc(48+Math.cos(a)*r,48+Math.sin(a)*r,5,0,7);g.stroke()});c.setAttribute("aria-hidden","true");return c}
+function pinBtn(id){CFG.pins??=[];const on=CFG.pins.includes(id),b=mk2("button",{type:"button",className:"bpin",textContent:on?"Pinned":"Pin"});b.setAttribute("aria-pressed",String(on));
+  b.onclick=e=>{e.stopPropagation();CFG.pins=on?CFG.pins.filter(x=>x!==id):[...CFG.pins,id];saveCfg();paintBoards()};return b}
+function boardsExtra(ul){CFG.pins??=[];for(const li of [...ul.children].filter(li=>CFG.pins.includes(li.dataset.id)).reverse())ul.prepend(li);
+  if(!$("bSearch")){const i=mk2("input",{id:"bSearch",type:"search",placeholder:"Search boards",autocomplete:"off"});i.setAttribute("aria-label","Search boards");ul.before(i);
+    i.oninput=()=>{const q=i.value.trim().toLowerCase();for(const li of $("boardList").children)li.hidden=!!q&&!!li.dataset.t&&!li.dataset.t.includes(q)}}
+  $("bSearch").dispatchEvent(new Event("input"))}
+
+// ---------- (ufl0kn) after sign-out: how useful was today? ----------
+const RATE=mk2("div",{id:"rateBox",hidden:true,innerHTML:`<p>How useful was today?</p><div class="rate"></div><small id="rateMsg"></small>`});
+for(let i=1;i<=5;i++){const b=mk2("button",{type:"button",textContent:i});b.setAttribute("aria-label",`${i} of 5`);b.onclick=()=>{(CFG.rates??=[]).push({n:i,at:Date.now()});saveCfg();
+  for(const x of RATE.querySelectorAll(".rate button"))x.disabled=true;$("rateMsg").innerHTML=i===5?`Thank you. Would you write two lines we can quote? <a href="mailto:${MAIL}?subject=My%20Bubblestorm%20review">Write a review</a>`:"Thanks, that helps us improve."};RATE.querySelector(".rate").append(b)}
+$("sMsg").after(RATE);
+$("aOut").addEventListener("click",()=>setTimeout(()=>{RATE.hidden=false;for(const x of RATE.querySelectorAll(".rate button"))x.disabled=false;$("rateMsg").textContent=""},900));
+for(const id of ["upForm","inForm"])$(id).addEventListener("submit",()=>RATE.hidden=true);
+
+// ================= round 16: Fog > Storm > Simulate > Clarity (desk 68eaf58, lw4l9bm, fi1awlj) =================
+CFG.mins??=10;CFG.sims??=0;CFG.justBoard??=false;
+const SMAX=3; // shortcut: free simulations are counted on this device; move the count server-side with the AI allowance if people reset it
+S.limit=0;S.sims=[];
+
+// ---------- Fog: pick a timer (or just a board); the typed idea sits big and blurred ----------
+const VT=mk2("div",{className:"vtime",id:"vTime"});VT.setAttribute("role","group");VT.setAttribute("aria-label","Session timer");
+for(const m of [5,10,20]){const b=mk2("button",{type:"button",textContent:m+" min"});b.dataset.min=m;VT.append(b)}
+VT.append(mk2("button",{type:"button",id:"vBoard",textContent:"Just a board"}));
+$("vTpl").before(VT);
+function paintTime(){for(const b of VT.children){const on=b.id==="vBoard"?CFG.justBoard:!CFG.justBoard&&+b.dataset.min===CFG.mins;b.setAttribute("aria-pressed",String(on))}}
+VT.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="vBoard")CFG.justBoard=!CFG.justBoard;else{CFG.mins=+b.dataset.min;CFG.justBoard=false}saveCfg();paintTime()};paintTime();
+const fog=()=>$("vEcho").parentElement.classList.toggle("fog",!!$("vseed").value.trim());
+$("vseed").addEventListener("input",fog);const _echo=echo;echo=()=>{_echo();fog()};
+
+// ---------- Storm: a draining ring round the centre, time left, +5 min and Finish now ----------
+$("seedForm").addEventListener("submit",()=>{if(!S.t0||S.took||Date.now()-S.t0>1500)return; // the board did not start
+  S.limit=CFG.justBoard?0:CFG.mins*6e4;S.sims=[];S.lastMerge=null;S.ended=false;SX.hidden=true});
+const NS="http://www.w3.org/2000/svg",RING=document.createElementNS(NS,"svg");RING.id="tRing";RING.setAttribute("aria-hidden","true");
+const RC=document.createElementNS(NS,"circle");RC.setAttribute("pathLength","100");RING.append(RC);document.body.append(RING);
+const PLUS=mk2("button",{type:"button",id:"tPlus",className:"tbtn",innerHTML:"+5<br>MIN"}),FIN=mk2("button",{type:"button",id:"tFin",className:"tbtn"});
+PLUS.setAttribute("aria-label","Add 5 minutes");$("plusBtn").before(PLUS,FIN);
+PLUS.onclick=()=>{S.limit+=3e5;toast("5 more minutes.")};
+FIN.onclick=()=>S.took?openSim():finish();
+const timed=()=>S.limit>0&&S.rootId!=null,left=()=>Math.max(0,S.limit-(S.took||Date.now()-S.t0));
+let rk="";
+(function ring(){requestAnimationFrame(ring);
+  const r=timed()&&!S.took&&SX.hidden&&S.live.get(S.rootId)?.el?.getBoundingClientRect();
+  if(!r||!r.width||!document.body.classList.contains("storm")){if(rk){RING.style.display="none";rk=""}return}
+  const R=r.width/2+10,k=`${Math.round(r.left)},${Math.round(r.top)},${Math.round(R)},${(left()/S.limit).toFixed(3)}`;if(k===rk)return;rk=k;
+  Object.assign(RING.style,{display:"block",left:r.left+r.width/2-R-4+"px",top:r.top+r.height/2-R-4+"px",width:2*R+8+"px",height:2*R+8+"px"});RING.setAttribute("viewBox",`0 0 ${2*R+8} ${2*R+8}`);
+  for(const [a,v] of [["cx",R+4],["cy",R+4],["r",R]])RC.setAttribute(a,v);RC.style.strokeDashoffset=100*(1-left()/S.limit)})();
+setInterval(()=>{const t=timed(),run=t&&!S.took;PLUS.hidden=!run;FIN.hidden=!t;FIN.innerHTML=S.took?"SIMU<br>LATE":"FINISH<br>NOW";FIN.setAttribute("aria-label",S.took?"Open Simulate":"Finish now");
+  document.querySelector("#hud .hses").firstChild.nodeValue=run?"Time left":"Session";
+  if(run&&left()<=0)finish()},250);
+
+// the idea the storm landed on: the newest merge, else a locked idea, else the start
+const _m16=merge;merge=async(...a)=>{const f=S.fusions||0,r=await _m16(...a);if((S.fusions||0)>f)S.lastMerge=[...S.live.values()].reduce((x,y)=>y.id>x.id?y:x).id;return r};
+function landed(){return S.live.get(S.lastMerge)||[...S.live.values()].find(b=>b.gold&&!b.root)||S.all.get(S.rootId)}
+function finish(){if(S.ended||S.rootId==null)return;S.ended=true;endSession();unsel?.();
+  const m=landed();for(const b of S.live.values())if(b!==m&&!b.root)b.el?.classList.add("faded");m?.el?.classList.add("landed");
+  saveBoard(true);setTimeout(openSim,1600)}
+
+// ---------- Simulate: the merged idea slides left, scenario cards flip in, odds as a range ----------
+const SX=mk2("div",{id:"simx",hidden:true,innerHTML:`<div class="sxl"><div class="sxb" id="sxIdea"></div><small>The idea your storm landed on</small></div>
+<div class="sxr"><h2 id="sxT">Simulate</h2><div class="sxcards" id="sxCards"></div>
+<div class="sxodds"><b id="sxRange">–</b><span>chance of success</span></div><ul class="sxwhy" id="sxWhy"></ul>
+<div class="sxbtns"><button type="button" class="btn" id="sxAgain">Run again</button><button type="button" class="btn primary" id="sxCard">Get Clarity card</button><button type="button" class="linkbtn" id="sxBack">Back to board</button></div>
+<small class="sxleft" id="sxLeft"></small><div class="sxpast" id="sxPast"></div></div>`});
+SX.setAttribute("role","dialog");SX.setAttribute("aria-modal","true");SX.setAttribute("aria-labelledby","sxT");document.body.append(SX);
+const SCOL={Market:"--p",Pricing:"--w",Competition:"--c",Cost:"--k"};
+function openSim(){if(S.rootId==null)return;$("sxIdea").textContent=nice(landed().text);SX.hidden=false;paintSim();if(!S.sims.length)runSim();else $("sxAgain").focus()}
+function paintSim(fresh){const r=S.sims.at(-1),c=$("sxCards");c.replaceChildren();$("sxWhy").replaceChildren();
+  $("sxRange").textContent=r?`${r.low}–${r.high}%`:"–";
+  if(r){r.scenarios.forEach((s,i)=>{const d=mk2("div",{className:"sxc"+(fresh?" flip":"")},mk2("b",{textContent:s.name}),mk2("i",{textContent:s.score}),mk2("span",{className:"bar"}),mk2("p",{textContent:s.note}));
+      d.style.animationDelay=i*.18+"s";const f=d.querySelector(".bar");f.style.setProperty("--v",s.score+"%");f.style.setProperty("--col",`var(${SCOL[s.name]||"--fg"})`);c.append(d)});
+    for(const w of r.reasons)$("sxWhy").append(mk2("li",{textContent:w}))}
+  $("sxPast").replaceChildren(...S.sims.slice(0,-1).map((p,i)=>mk2("div",{className:"sxp"},mk2("b",{textContent:`Run ${i+1} · ${p.low}–${p.high}%`}),mk2("span",{textContent:p.reasons.join(", ")}))));
+  const l=paid()?"":`${Math.max(0,SMAX-CFG.sims)} of ${SMAX} free simulations left`;$("sxLeft").textContent=(S.sims.length?`Run ${S.sims.length}. `:"")+l}
+let simBusy=false;
+async function runSim(){if(simBusy)return;if(!paid()&&CFG.sims>=SMAX)return upCard(`You've used your ${SMAX} free simulations. Founding members simulate as often as they like.`);
+  const sample=await getSample();if(!sample){SX.hidden=true;noAI();return}
+  simBusy=true;$("sxAgain").disabled=true;$("sxRange").textContent="…";const w=waitUI($("sxCards"),"Simulating…");
+  const root=S.all.get(S.rootId),m=landed(),gold=[...S.live.values()].filter(b=>b.gold&&b!==m).map(b=>b.text).slice(0,12);
+  let r=null;try{r=clean(await sample.json({mode:"odds",root:root.text,idea:m.text,gold,runs:S.sims.map(p=>`${p.low}-${p.high}%: ${p.reasons.join(", ")}`)}))}catch(e){}
+  simBusy=false;$("sxAgain").disabled=false;
+  if(!r){w.fail("Didn't finish. Tap Run again.");$("sxRange").textContent=S.sims.at(-1)?`${S.sims.at(-1).low}–${S.sims.at(-1).high}%`:"–";return}
+  w.done();if(!paid()){CFG.sims++;saveCfg()}S.sims.push(r);S.sims=S.sims.slice(-10);saveBoard(true);setTimeout(()=>paintSim(true),400)}
+// the AI's answer is untrusted: keep a 5-plus point range, 4 scored scenarios, 3 short reasons
+function clean(j){const n=v=>Math.round(Math.min(100,Math.max(0,+v)));if(!j||!Number.isFinite(+j.low)||!Number.isFinite(+j.high))return null;
+  let lo=n(Math.min(j.low,j.high)),hi=n(Math.max(j.low,j.high));if(hi-lo<5){hi=Math.min(100,lo+5);lo=hi-5}
+  const sc=(Array.isArray(j.scenarios)?j.scenarios:[]).filter(s=>SCOL[s?.name]&&Number.isFinite(+s.score)).slice(0,4).map(s=>({name:s.name,score:n(s.score),note:String(s.note??"").slice(0,140)}));
+  const why=(Array.isArray(j.reasons)?j.reasons:[]).map(x=>String(x).slice(0,40)).filter(Boolean).slice(0,3);
+  return sc.length&&why.length?{low:lo,high:hi,scenarios:sc,reasons:why,t:Date.now()}:null}
+$("sxAgain").onclick=runSim;
+$("sxBack").onclick=()=>{SX.hidden=true;for(const b of S.live.values())b.el?.classList.remove("faded","landed")};
+SX.addEventListener("keydown",e=>{if(e.key==="Escape")$("sxBack").click()});
+// the Clarity card is written from the best run
+$("sxCard").onclick=()=>{if(!S.sims.length)return;if(!paid()){paywall();$("payTitle").textContent="The Clarity card comes with founding membership";return}
+  const best=S.sims.reduce((a,b)=>b.low+b.high>a.low+a.high?b:a),root=S.all.get(S.rootId);$("sxBack").click();
+  $("sheet").hidden=false;$("sheet").dataset.mode="pick";$("sheetTitle").textContent="Clarity card";
+  if(S.simDone)return renderSim(S.plan,S.simGold||[]);
+  simulate(root,[landed().text,...best.reasons,`Odds of success ${best.low}–${best.high}% (best of ${S.sims.length} run${S.sims.length>1?"s":""})`])};
+
+// a board keeps its timer and its runs
+const _snap=snapshot;snapshot=()=>{const d=_snap();if(d){d.limit=S.limit||0;d.sims=S.sims;d.landed=S.lastMerge??null}return d};
+const _rest=restore;restore=(id,d)=>{_rest(id,d);S.limit=+d?.limit||0;S.ended=!!S.took;S.lastMerge=d?.landed??null;S.sims=(Array.isArray(d?.sims)?d.sims:[]).map(clean).filter(Boolean).slice(-10);SX.hidden=true};
+
+// ---------- tour and plan wording ----------
+TOUR[0].x="Type your idea, pick a timer (5, 10 or 20 min) and press Return. Ideas grow out of it as circles.";
+TOUR.at(-1).x+=" When the timer ends, your merged idea goes to Simulate.";
+const _pp=paintPlan;paintPlan=()=>{_pp();if(paid())return;const pr=PRICE();
+  $("planNote").textContent=`Free: 1 board, 5 grows and ${SMAX} simulations. Founding members pay ${pr} once, for life, for everything and boards saved to their account. Only the first 500 members get this. Checkout is run by Stripe, so your card never touches Bubblestorm.`;
+  $("aUpgrade").textContent="Become a founding member, "+pr};
+const _pw2=paywall;paywall=()=>{_pw2();$("payGo").textContent="Become a founding member, "+PRICE()};
 
 </script>
 
